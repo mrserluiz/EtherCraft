@@ -1,0 +1,24 @@
+// Fragmento para revisão, NÃO publicar isoladamente nem substituir regras existentes.
+// Inserir dentro de match /databases/{database}/documents.
+// Exige custom claim admin atribuída por ambiente confiável.
+match /eventos/{eventId} {
+ allow read: if request.auth != null;
+ allow write: if false;
+ match /participantes/{uid} {
+  allow read: if request.auth != null && (request.auth.uid == uid || request.auth.token.admin == true);
+  allow write: if false;
+ }
+ match /resultados/{uid} {
+  allow get: if request.auth != null && request.auth.uid == uid;
+  allow list, write: if false;
+ }
+}
+match /zio_cadastros/{id} {
+ allow read: if request.auth != null && request.auth.token.admin == true;
+ allow write: if false;
+}
+match /zio_status/{id} {
+ allow read: if request.auth != null && request.auth.token.admin == true;
+ allow write: if false;
+}
+// Verificar regras sobrepostas: allow é cumulativo. Testar no emulador.
