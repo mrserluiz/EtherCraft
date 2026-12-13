@@ -1,4 +1,15 @@
 (() => {
+  function mergeGuides(type, saved, guides) {
+    const keep = saved.filter(e => {
+      if (type === 'dimensoes') {
+        if (/aether/i.test([e.id,e.titulo,e.nome].join(' '))) return false;
+        if (guides.some(g=>g.id===e.id) && /^Área (dedicada|destinada)/i.test(e.descricao || '')) return false;
+      }
+      return !(e.id === 'mecanicas-gerais' && e.descricao?.startsWith('Área para documentar'));
+    });
+    return keep.concat(guides.filter(g=>!keep.some(e=>e.id===g.id)));
+  }
+
   const root = document.getElementById('wiki-content-list');
   if (!root) return;
 
@@ -126,10 +137,9 @@
       const storage = await ensureWikiStorage();
       entries = await storage.loadEntries(type, dataUrl);
       if (!entries.length) entries = await loadJsonFallback();
-      else if (type === 'mecanicas') {
+      else if (['mecanicas','dimensoes'].includes(type)) {
         const guides = await loadJsonFallback().catch(() => []);
-        entries = entries.filter(e => !(e.id === 'mecanicas-gerais' && e.descricao?.startsWith('Área para documentar')));
-        entries.push(...guides.filter(g => !entries.some(e => e.id === g.id)));
+        entries = mergeGuides(type, entries, guides);
       }
       render();
     } catch (error) {
