@@ -305,9 +305,40 @@
     return `<article class="wiki-entry enchant-entry" data-entry-id="${escapeHtml(entry.id)}"><header class="wiki-entry-heading"><p class="article-kicker">Encantamento</p><h2>${escapeHtml(entry.nome)}</h2></header><div class="enchant-image-box">${imageOrFallback(entry.imagem, entry.nome, { className: 'enchant-placeholder', text: '✨' })}</div><div class="enchant-copy"><p>${escapeHtml(entry.descricao)}</p><div class="enchant-materials">${materialIcons || '<span class="enchant-no-materials">Compatibilidade ainda não cadastrada.</span>'}</div>${adminEditButton(entry.id)}</div><div class="wiki-entry-continuation" aria-hidden="true"></div></article>`;
   }
 
+  // Texturas de itens do Minecraft disponíveis via PrismarineJS/minecraft-assets.
+  const itemArt = {
+    "envelhecimento-em-barril": "potion",
+    "theosis-despertar": "experience_bottle",
+    "as-calendario": "clock_00",
+    "theosis-po": "glowstone_dust",
+    "as-verao": "melon_slice",
+    "theosis-remocao": "iron_pickaxe",
+    "as-lua": "redstone",
+    "as-outono": "sweet_berries",
+    "theosis-cinzel": "hopper",
+    "caldeirao-da-taverna": "cauldron",
+    "as-calor": "blaze_powder",
+    "as-frio": "snowball",
+    "theosis-gemas": "emerald",
+    "regresso-portal": "compass_00",
+    "frost-realm": "snowball",
+    "portal-gelado": "quartz",
+    "portal-purgatorio": "flint_and_steel",
+    "as-inverno": "carrot",
+    "theosis-tomos": "enchanted_book",
+    "theosis-fusao": "diamond",
+    "theosis-raridade": "diamond_chestplate",
+    "as-primavera": "wheat",
+    "heat-realm": "blaze_rod",
+    "theosis-nucleo": "amethyst_shard",
+    "theosis-bigorna": "ender_eye",
+    "as-migracao": "egg"
+};
   function renderArticle(entry) {
+    const item = Object.hasOwn(itemArt,entry.id) ? itemArt[entry.id] : '';
+    const art = entry.imagem || (item ? 'https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/'+item+'.png' : '');
     const chips = (Array.isArray(entry.destaques) ? entry.destaques : []).map(fact => `<span class="article-chip">${escapeHtml(fact)}</span>`).join('');
-    return `<article class="wiki-entry article-entry" data-entry-id="${escapeHtml(entry.id)}"><header class="wiki-entry-heading"><p class="article-kicker">${escapeHtml(entry.subtitulo || '')}</p><h2>${escapeHtml(entry.titulo)}</h2></header><div class="article-image-box">${imageOrFallback(entry.imagem, entry.titulo, { className: 'article-placeholder', text: entry.icone || '📖' })}</div><div class="article-copy"><p>${escapeHtml(entry.descricao)}</p>${chips ? `<div class="article-chips">${chips}</div>` : ''}${adminEditButton(entry.id)}</div><div class="wiki-entry-continuation" aria-hidden="true"></div></article>`;
+    return `<article class="wiki-entry article-entry" data-entry-id="${escapeHtml(entry.id)}"><header class="wiki-entry-heading"><p class="article-kicker">${escapeHtml(entry.subtitulo || '')}</p><h2>${escapeHtml(entry.titulo)}</h2></header><div class="article-image-box">${imageOrFallback(art, entry.titulo, { className: 'article-placeholder', text: entry.icone || '📖' })}</div><div class="article-copy"><p>${escapeHtml(entry.descricao)}</p>${chips ? `<div class="article-chips">${chips}</div>` : ''}${adminEditButton(entry.id)}</div><div class="wiki-entry-continuation" aria-hidden="true"></div></article>`;
   }
 
   const narrators = {
@@ -350,7 +381,7 @@
     const key = topicFor(entry);
     const [name] = narrators[key];
     const title = key === 'lindisei' ? 'Conselho da Deusa Lindisei' : 'Conselho do ' + name.split(',')[0];
-    const tip = entry.conselho ? `<p><strong>${title}</strong><br>${escapeHtml(entry.conselho)}</p>` : '';
+    const tip = entry.conselho ? `<p><strong>${title}</strong>${escapeHtml(entry.conselho)}</p>` : '';
     const note = entry.notaMargem ? `<p><em>À margem do livro — ${escapeHtml(entry.notaMargem)}</em></p>` : '';
     return (tip || note) ? `<div class="reading-aside">${tip}${note}</div>` : "";
   }
@@ -410,8 +441,21 @@
     @media(min-width:56rem){
       .reading-leaf .wiki-entry > :is(.article-image-box,.mob-image-box,.enchant-image-box){width:28%;margin-right:20px}
     }
-    .reading-aside {clear:both;padding-top:.75rem}
-    .reading-aside strong {display:block}
+    .reading-leaf .reading-aside {
+      clear:both;padding-top:.75rem;break-inside:avoid; -webkit-column-break-inside:avoid;
+    }
+    .wiki-category-reading .reading-aside :is(p,em) {
+      color:#53381f!important;text-shadow:none;margin:0;line-height:1.5;
+    }
+    .reading-aside p + p {padding-top:.6rem}
+    .wiki-category-reading .reading-aside strong {
+      display:block;width:fit-content;max-width:100%;padding:.28rem .55rem;
+      margin:0 0 .45rem;background:#623675;color:#fff!important;border-radius:.28rem;
+      font-size:.9em;line-height:1.4;break-after:avoid;
+    }
+    .reading-leaf .article-image-box img[src*="PrismarineJS/minecraft-assets/"] {
+      width:clamp(3.5rem,16vw,5rem);height:auto;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;
+    }
     .reading-controls[hidden]{display:none}
     .reading-signature {grid-row:3;border-top:1px solid #79573766;padding:.55rem 0 .25rem;text-align:left;font-size:.9em}
     .reading-controls:not([hidden]) {display:flex;align-items:center;justify-content:space-between;gap:.3rem;padding:.35rem 0;flex-wrap:wrap;font-size:.85em}
