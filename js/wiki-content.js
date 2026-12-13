@@ -309,7 +309,7 @@
     return `<article class="wiki-entry recipe-entry" data-entry-id="${escapeHtml(entry.id)}">
       <header class="wiki-entry-heading"><p class="article-kicker">Receita especial</p><h2>${escapeHtml(entry.titulo)}</h2></header>
       <div class="crafting-table" aria-label="Receita de ${escapeHtml(entry.titulo)}"><div class="crafting-title">Crafting</div><div class="crafting-layout"><div class="crafting-grid">${slots}</div><div class="crafting-arrow" aria-hidden="true">➜</div><div class="crafting-result" title="${escapeHtml(result.nome || 'Resultado')}">${imageOrFallback(result.icone, result.nome || 'Resultado', { className: 'crafting-empty', text: '★' })}</div></div></div>
-      <div class="recipe-copy"><p>${escapeHtml(entry.descricao)}</p><p class="recipe-result-name">Resultado: ${escapeHtml(result.nome || 'Item')}</p>${adminEditButton(entry.id)}</div>
+      <div class="recipe-copy"><p>${escapeHtml(entry.descricao)}</p><p class="recipe-result-name">Resultado: ${escapeHtml(result.nome || 'Item')}</p>${entry.id==="berrante-de-cavalo" ? '<a href="mecanicas.html#berrante">Como usar o berrante</a>' : ""}${adminEditButton(entry.id)}</div>
       <div class="wiki-entry-continuation" aria-hidden="true"></div>
     </article>`;
   }
@@ -369,6 +369,7 @@
   const anvilPNG = 'https://minecraft.wiki/images/thumb/Anvil_%28N%29_JE3.png/150px-Anvil_%28N%29_JE3.png?d438e';
   function bookExtras(entry,horse) {
     if (type==='receitas' && String(entry.id).startsWith('taverna-')) return '<div class="book-extra"><strong>Aprenda com o Taberneiro</strong><br><a href="mecanicas.html#caldeirao-da-taverna">Como usar o caldeirão</a> · <a href="mecanicas.html#envelhecimento-em-barril">Como envelhecer em barril</a></div>';
+    if(type==='mecanicas' && entry.id==='berrante') return '<div class="book-extra"><strong>Artigos relacionados</strong><br><a href="receitas.html#berrante-de-cavalo">Como criar o berrante</a> · <a href="#cavalo-companheiro" data-related="'+escapeHtml(entries.find(e=>slugify(e.titulo)==='cavalo-companheiro')?.id||'')+'">Cavalo Companheiro</a></div>';
     if (type !== 'mecanicas') return '';
     const links = {
       berrante:['cavalo-companheiro'],
@@ -461,7 +462,7 @@
   }
 
   function renderEntry(entry) {
-    if (type === 'receitas') return String(entry.id).startsWith('taverna-') ? renderArticle(entry) : renderRecipe(entry);
+    if (type === 'receitas') return /^(taverna|corte)-/.test(entry.id) ? renderArticle(entry) : renderRecipe(entry);
     if (type === 'mobs') return renderMob(entry);
     if (type === 'encantamentos') return renderEnchantment(entry);
     return renderArticle(entry);
