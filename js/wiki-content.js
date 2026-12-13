@@ -571,7 +571,7 @@
       </section>
       <aside class="wiki-category-page wiki-category-page-right">
         <header class="wiki-category-menu-heading"><small>Índice da categoria</small><h2>Menu</h2></header>
-        <nav class="wiki-category-menu" aria-label="Conteúdos de ${escapeHtml(categoryMeta.title)}">
+        <nav class="wiki-category-menu" style="grid-template-rows:auto minmax(0,1fr) auto;row-gap:.45rem" aria-label="Conteúdos de ${escapeHtml(categoryMeta.title)}">
           <input type="search" aria-label="Pesquisar neste livro" placeholder="Pesquisar neste livro…" style="display:block;box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:16px;color:#472d19;background:#fff6d880;border:1px solid #947953;border-radius:6px;padding:7px 12px">
           <div data-results style="display:contents"></div>
         </nav>
@@ -585,43 +585,43 @@
       refreshMenu();
     };
     function refreshMenu() {
-    const words = foldSearch(menuQuery).split(/\s+/).filter(w=>!['de','do','da','dos','das','no','na','em','e'].includes(w));
-    const matches = sortedEntries.filter(row=>{
-      const terms = foldSearch(searchTerms(row));
-      return words.every(w=>terms.includes(w));
-    });
-    const totalMenuPages = Math.max(1, Math.ceil(matches.length / MENU_ITEMS_PER_PAGE));
-    const activeMenuIndex = matches.findIndex(item => String(item.id) === String(activeEntryId));
-    const activeMenuPage = Math.max(0, Math.floor(activeMenuIndex / MENU_ITEMS_PER_PAGE));
-    if (menuPageIndex === null) menuPageIndex = activeMenuPage;
-    menuPageIndex = Math.min(Math.max(0, menuPageIndex), totalMenuPages - 1);
-    const menuPageEntries = matches.slice(menuPageIndex * MENU_ITEMS_PER_PAGE, (menuPageIndex + 1) * MENU_ITEMS_PER_PAGE);
-    const menuItems = menuPageEntries.map(item => {
-      const label = item.nome || item.titulo || 'Conteúdo';
-      const slug = slugify(label);
-      const isActive = String(item.id) === String(activeEntryId);
-      return `<li><a href="#${escapeHtml(slug)}" class="wiki-category-menu-link${isActive ? ' is-active' : ''}" data-entry-select="${escapeHtml(item.id)}"${isActive ? ' aria-current="page"' : ''}>${escapeHtml(label)}</a></li>`;
-    }).join('');
-    const menuPagination = totalMenuPages > 1 ? `<div class="wiki-category-menu-pagination" aria-label="Paginação do índice">
-      <button type="button" data-menu-page="previous" aria-label="Página anterior"${menuPageIndex === 0 ? ' disabled' : ''}>‹</button>
-      <span>Página ${menuPageIndex + 1} de ${totalMenuPages}</span>
-      <button type="button" data-menu-page="next" aria-label="Próxima página"${menuPageIndex === totalMenuPages - 1 ? ' disabled' : ''}>›</button>
-    </div>` : '';
-
-    root.querySelector('[data-results]').innerHTML = `
-          <ol data-menu-page-number="${menuPageIndex + 1}">${menuItems || '<li role="status">Nenhum artigo encontrado.</li>'}</ol>
-          ${menuPagination}
-    `;
-    root.querySelectorAll('[data-entry-select]').forEach(link => link.addEventListener('click', event => {
-      event.preventDefault();
-      activeEntryId = link.dataset.entrySelect;
-      const selected = entries.find(item => String(item.id) === String(activeEntryId));
-      history.replaceState(null, '', `#${slugify(selected?.nome || selected?.titulo || activeEntryId)}`);
-      render();
-    }));
-    root.querySelectorAll('[data-menu-page]').forEach(button => button.addEventListener('click', () => {
-      turnMenuPage(button.dataset.menuPage);
-    }));
+      const words = foldSearch(menuQuery).split(/\s+/).filter(w=>!['de','do','da','dos','das','no','na','em','e'].includes(w));
+      const matches = sortedEntries.filter(row=>{
+        const terms = foldSearch(searchTerms(row));
+        return words.every(w=>terms.includes(w));
+      });
+      const totalMenuPages = Math.max(1, Math.ceil(matches.length / MENU_ITEMS_PER_PAGE));
+      const activeMenuIndex = matches.findIndex(item => String(item.id) === String(activeEntryId));
+      const activeMenuPage = Math.max(0, Math.floor(activeMenuIndex / MENU_ITEMS_PER_PAGE));
+      if (menuPageIndex === null) menuPageIndex = activeMenuPage;
+      menuPageIndex = Math.min(Math.max(0, menuPageIndex), totalMenuPages - 1);
+      const menuPageEntries = matches.slice(menuPageIndex * MENU_ITEMS_PER_PAGE, (menuPageIndex + 1) * MENU_ITEMS_PER_PAGE);
+      const menuItems = menuPageEntries.map(item => {
+        const label = item.nome || item.titulo || 'Conteúdo';
+        const slug = slugify(label);
+        const isActive = String(item.id) === String(activeEntryId);
+        return `<li><a href="#${escapeHtml(slug)}" class="wiki-category-menu-link${isActive ? ' is-active' : ''}" data-entry-select="${escapeHtml(item.id)}"${isActive ? ' aria-current="page"' : ''}>${escapeHtml(label)}</a></li>`;
+      }).join('');
+      const menuPagination = totalMenuPages > 1 ? `<div class="wiki-category-menu-pagination" aria-label="Paginação do índice">
+        <button type="button" data-menu-page="previous" aria-label="Página anterior"${menuPageIndex === 0 ? ' disabled' : ''}>‹</button>
+        <span>Página ${menuPageIndex + 1} de ${totalMenuPages}</span>
+        <button type="button" data-menu-page="next" aria-label="Próxima página"${menuPageIndex === totalMenuPages - 1 ? ' disabled' : ''}>›</button>
+      </div>` : '';
+  
+      root.querySelector('[data-results]').innerHTML = `
+            <ol style="overflow-y:auto;min-height:0" data-menu-page-number="${menuPageIndex + 1}">${menuItems || '<li role="status">Nenhum artigo encontrado.</li>'}</ol>
+            ${menuPagination}
+      `;
+      root.querySelectorAll('[data-entry-select]').forEach(link => link.addEventListener('click', event => {
+        event.preventDefault();
+        activeEntryId = link.dataset.entrySelect;
+        const selected = entries.find(item => String(item.id) === String(activeEntryId));
+        history.replaceState(null, '', `#${slugify(selected?.nome || selected?.titulo || activeEntryId)}`);
+        render();
+      }));
+      root.querySelectorAll('[data-menu-page]').forEach(button => button.addEventListener('click', () => {
+        turnMenuPage(button.dataset.menuPage);
+      }));
     }
     refreshMenu();
     root.querySelectorAll('[data-edit-id]').forEach(button => button.addEventListener('click', () => openEditor(button.dataset.editId)));
