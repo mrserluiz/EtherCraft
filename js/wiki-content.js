@@ -1,5 +1,10 @@
 (() => {
   function mergeGuides(type, saved, guides) {
+    if(type==='encantamentos'){
+      const byId=new Map(guides.map(g=>[g.id,g]));
+      for(const e of saved) if(e.id!=='encantamento-exemplo') byId.set(e.id,{...byId.get(e.id),...e});
+      return [...byId.values()];
+    }
     const keep = saved.filter(e => {
       if (type==='receitas' && (e.id==='receita-exemplo' || /^Receita de Exemplo$/i.test(e.titulo))) return false;
       if (type === 'dimensoes') {
@@ -56,6 +61,7 @@
   }
   let menuQuery = '', selectedTopic = '';
   function topics(row) {
+    if(type==='encantamentos')return [...new Set([row.grupo,row.subtitulo,...(row.materiais||[]).map(m=>m.nome)].filter(Boolean))];
     const title=foldSearch(row.titulo || row.nome || '');
     const extra = title==='cavalo companheiro' ? ['Montarias','Cavalos','Animais'] :
       title==='sono comunitario' ? ['Tempo'] : [];
@@ -96,10 +102,14 @@
   }
   function indexPages(rows){
     const pages=[];
+    const counts=new Map();
+    if(grouped && type==='encantamentos')for(const row of rows) counts.set(row.familia,(counts.get(row.familia)||0)+1);
     for(const row of rows){
       const group=grouped?sectionOf(row):'Todos os artigos';
       let page=pages.at(-1);
-      if(!page||page.group!==group||page.items.length===MENU_ITEMS_PER_PAGE){
+      const size=counts.get(row.familia);
+      const split=row.familia && size<=MENU_ITEMS_PER_PAGE && page?.items.at(-1)?.familia!==row.familia && page?.items.length+size>MENU_ITEMS_PER_PAGE;
+      if(!page||page.group!==group||page.items.length===MENU_ITEMS_PER_PAGE||split){
         page={group,items:[]};pages.push(page);
       }
       page.items.push(row);
@@ -210,7 +220,7 @@
       const storage = await ensureWikiStorage();
       entries = await storage.loadEntries(type, dataUrl);
       if (!entries.length) entries = await loadJsonFallback();
-      else if (['mecanicas','dimensoes','receitas'].includes(type)) {
+      else if (['mecanicas','dimensoes','receitas','encantamentos'].includes(type)) {
         const guides = await loadJsonFallback().catch(() => []);
         entries = mergeGuides(type, entries, guides);
       }
@@ -405,6 +415,17 @@
   }
 
   function renderEnchantment(entry) {
+    if(entry.familia){
+      const related=entries.filter(r=>r.familia===entry.familia && r.id!==entry.id)
+        .map(r=>`<a style="color:#532c70" href="#${escapeHtml(r.id)}" data-related="${escapeHtml(r.id)}">${escapeHtml(r.nome)}</a>`).join(' · ');
+      const equipment=(entry.materiais||[]).map(m=>escapeHtml(m.nome)).join(', ');
+      return `<article class="wiki-entry article-entry" data-entry-id="${escapeHtml(entry.id)}">
+        <header class="wiki-entry-heading"><p class="article-kicker">${escapeHtml(entry.grupo)} · ${escapeHtml(entry.subtitulo)}</p><h2>${escapeHtml(entry.nome)}</h2></header>
+        <div class="article-image-box"><img alt="" style="image-rendering:pixelated" src="${escapeHtml(entry.imagem||window.etherEnchantBooks?.[entry.id]||window.etherEnchantBooks?.base||bookIcons.enchanted_book)}"></div>
+        <div class="article-copy"><p>${escapeHtml(entry.descricao)}</p><p>Aplica-se a ${equipment}.</p>
+        ${related?'<p>Runas afins · '+related+'</p>':''}</div>
+        <div class="wiki-entry-continuation" aria-hidden="true"></div></article>`;
+    }
     const materials = Array.isArray(entry.materiais) ? entry.materiais : [];
     const materialIcons = materials.map(material => `<span class="enchant-material" title="${escapeHtml(material.nome || 'Equipamento')}">${imageOrFallback(material.icone, material.nome || 'Equipamento', { className: 'enchant-material-fallback', text: material.fallback || '◆' })}<span class="sr-only">${escapeHtml(material.nome || 'Equipamento')}</span></span>`).join('');
     return `<article class="wiki-entry enchant-entry" data-entry-id="${escapeHtml(entry.id)}"><header class="wiki-entry-heading"><p class="article-kicker">Encantamento</p><h2>${escapeHtml(entry.nome)}</h2></header><div class="enchant-image-box">${imageOrFallback(entry.imagem, entry.nome, { className: 'enchant-placeholder', text: '✨' })}</div><div class="enchant-copy"><p>${escapeHtml(entry.descricao)}</p><div class="enchant-materials">${materialIcons || '<span class="enchant-no-materials">Compatibilidade ainda não cadastrada.</span>'}</div></div><div class="wiki-entry-continuation" aria-hidden="true"></div></article>`;
@@ -779,7 +800,8 @@
     const hashEntry = entries.find(item => String(item.id) === hashId || slugify(item.nome || item.titulo) === hashId);
     const menuRows = window.EtherHud ? window.EtherHud.menu(entries) : entries;
     const sortedEntries = menuRows.slice().sort((first, second) => {
-      if(grouped){const diff=compareIndex(sectionOf(first),sectionOf(second));if(diff)return diff;}
+      if(grouped){const diff=compareIndex(sectionOf(first),sectionOf(second));if(diff)return diff;
+        if(type==="encantamentos" && first.ordem && second.ordem)return first.ordem-second.ordem;}
       const firstLabel = first.nome || first.titulo || 'Conteúdo';
       const secondLabel = second.nome || second.titulo || 'Conteúdo';
       return String(firstLabel).localeCompare(String(secondLabel), 'pt-BR', { sensitivity: 'base', numeric: true });
