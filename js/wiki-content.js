@@ -443,7 +443,7 @@
   let gemTimer;
   function gemGallery(entry) {
     if(entry.niveis) {
-      const images=entry.niveis.map((src,i)=>`<div><img width="56" height="56" style="image-rendering:pixelated;max-width:100%;height:auto" alt="${escapeHtml(entry.titulo)}" src="${escapeHtml(src)}"><br>Nível ${i+1}</div>`).join('');
+      const images=entry.niveis.map((src,i)=>`<div class="gem-tier"><img width="56" height="56" style="image-rendering:pixelated;max-width:100%;height:auto" alt="${escapeHtml(entry.titulo)}" src="${escapeHtml(src)}"><span>Nível ${i+1}</span></div>`).join('');
       return `<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;break-inside:avoid;margin-bottom:1rem">${images}</div>`;
     }
     if(entry.id==='theosis-gemas' && entries.some(g=>g.niveis)) return `<div style="text-align:center;break-inside:avoid;margin-bottom:1em"><a data-gem-link data-related style="display:block;color:inherit"><img width="64" height="64" alt="" style="display:block;margin:auto;image-rendering:pixelated"><span></span></a><button type="button" class="article-chip" data-gem-pause></button></div>`;
@@ -477,7 +477,7 @@
   }
   function renderArticle(entry) {
     const gallery=gemGallery(entry);
-    const levels=entry.niveis ? `<div style="break-inside:avoid;margin:1em 0"><strong>Valores padrão do Theosis</strong>${entry.valores.map((v,i)=>'<div>Nível '+(i+1)+' · '+escapeHtml(v)+'</div>').join('')}<a style="color:inherit" data-related="theosis-gemas" href="#theosis-gemas">Como encaixar uma gema</a></div>` : '';
+    const levels=entry.niveis ? `<div style="break-inside:avoid;margin:1em 0"><strong style="color:#513019">Valores padrão do Theosis</strong>${entry.valores.map((v,i)=>'<div>Nível '+(i+1)+' · '+escapeHtml(v)+'</div>').join('')}<a style="color:inherit" data-related="theosis-gemas" href="#theosis-gemas">Como encaixar uma gema</a></div>` : '';
     const item = Object.hasOwn(itemArt,entry.id) ? itemArt[entry.id] : '';
     const book = bookIcons[/encantamento|magia|ritual/i.test(entry.titulo) ? 'enchanted_book' : /diário|registro|caderno/i.test(entry.titulo) ? 'writable_book' : 'book'];
     const horse = /^cavalo companheiro$/i.test(entry.titulo?.trim()) || /^pet[ _-]?horse$/i.test(entry.subtitulo?.trim());
@@ -552,7 +552,7 @@
       return;
     }
 
-    const scale = frame.clientWidth / BOOK_WIDTH;
+    const scale = frame.getBoundingClientRect().width / BOOK_WIDTH;
     book.style.setProperty('--wiki-book-scale', String(scale));
     frame.style.height = `${BOOK_HEIGHT * scale}px`;
   }
@@ -560,6 +560,27 @@
   let readingObserver;
   const readingStyle = document.createElement('style');
   readingStyle.textContent = `
+    .wiki-detail-main > section.container {box-sizing:border-box; margin-inline:auto}
+    .wiki-detail-main {overflow-x:clip}
+    @media (min-width:56rem) {
+      /* Logical coordinates of the 1412 × 833 page artwork, before scaling. */
+      .wiki-category-book-frame > .wiki-category-book {
+        box-sizing:border-box; padding:37px 132px 49px;
+        grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px;
+      }
+      .wiki-category-book .wiki-category-page-left {margin-inline:0}
+      .wiki-category-book .wiki-category-page-left .wiki-category-reading {padding:12px 16px 0 4px}
+      .wiki-category-book .wiki-category-page-right {padding:3px 4px 0 16px}
+      .wiki-category-book .wiki-category-identity {transform:translateY(10px)}
+      .wiki-category-book .wiki-category-menu-heading::after {width:480px}
+    }
+    .reading-leaf .gem-tier {display:flex;flex-direction:column;align-items:center;gap:.5rem;min-width:0}
+    .reading-leaf .gem-tier img,.reading-leaf [data-gem-link] img {
+      display:block;float:none;margin:0 auto;object-fit:contain;align-self:center
+    }
+    .reading-leaf .gem-tier span {text-align:center;color:#513019}
+    .reading-leaf [data-gem-link] {text-align:center}
+
     .wiki-category-book {grid-template-rows:minmax(0,1fr)}
     .wiki-category-book .wiki-category-page-left {min-height:0}
     .wiki-category-page-left .wiki-category-reading {
