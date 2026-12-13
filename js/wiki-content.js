@@ -332,7 +332,13 @@
     "heat-realm": "blaze_rod",
     "theosis-nucleo": "amethyst_shard",
     "theosis-bigorna": "ender_eye",
-    "as-migracao": "egg"
+    "as-migracao": "egg",
+    "as-celeiro": "wheat",
+    "as-reproducao": "egg",
+    "as-estufa": "wheat_seeds",
+    "as-colheita": "beetroot",
+    "as-cavalos": "saddle",
+    "as-produtos": "feather"
 };
   function renderArticle(entry) {
     const item = Object.hasOwn(itemArt,entry.id) ? itemArt[entry.id] : '';
