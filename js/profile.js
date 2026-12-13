@@ -249,6 +249,29 @@ document.fonts.ready.then(fitProfileName);
 document.fonts.addEventListener('loadingdone', fitProfileName);
 
 let stopXP;
+// Dígitos de 5 × 7. O contorno ocupa um pixel em cada lado.
+const xpDigits = [
+  [14,17,19,21,25,17,14], [4,12,4,4,4,4,31], [14,17,1,2,4,8,31],
+  [30,1,1,14,1,1,30], [2,6,10,18,31,2,2], [31,16,30,1,1,17,14],
+  [6,8,16,30,17,17,14], [31,1,2,4,8,8,8], [14,17,17,14,17,17,14],
+  [14,17,17,15,1,2,12]
+];
+function paintLevel(canvas, value) {
+  const digits = String(value);
+  if (canvas.dataset.level === digits) return;
+  canvas.dataset.level = digits;
+  canvas.width = digits.length * 6 + 1;
+  canvas.height = 9;
+  const ctx = canvas.getContext('2d');
+  for (const pad of [1,0]) {
+    ctx.fillStyle = pad ? '#101708' : '#aaff39';
+    [...digits].forEach((digit,i) => xpDigits[digit].forEach((row,y) => {
+      for (let x=0;x<5;x++) if (row & (16 >> x))
+        ctx.fillRect(i*6+x+1-pad,y+1-pad,1+2*pad,1+2*pad);
+    }));
+  }
+}
+
 function watchXP(uid) {
   const levelText = document.getElementById('xp-level');
   const fill = document.getElementById('xp-fill');
@@ -257,13 +280,76 @@ function watchXP(uid) {
     const {level, progress} = data || {};
     const valid = Number.isSafeInteger(level) && level >= 0 &&
       Number.isFinite(progress) && progress >= 0 && progress <= 1;
-    levelText.textContent = valid ? String(level) : '0';
+    paintLevel(levelText, valid ? level : 0);
     fill.style.width = valid ? progress * 100 + '%' : '0%';
     info.textContent = valid ? 'Nível ' + level + ' · ' + Math.floor(progress * 100) + '% até o próximo nível' : '0 XP · Aguardando sincronização';
   }
-  draw();
-  // Documento por UID do Firebase, a ser escrito exclusivamente pela integração do servidor.
-  return onSnapshot(doc(db,'minecraftProgress',uid), snap => draw(snap.data()), () => draw());
+  let live, preview, frame, dialog;
+  const admin = () => currentProfile?.role === 'admin' && auth.currentUser?.uid === uid;
+  function reset() {
+    cancelAnimationFrame(frame);
+    preview = undefined;
+    draw(live);
+  }
+  reset();
+  const unsubscribe = onSnapshot(doc(db,'minecraftProgress',uid), snap => {
+    live = snap.data();
+    if (!preview) draw(live);
+  }, () => {
+    live = undefined;
+    if (!preview) draw();
+  });
+  function simulate(target, instant) {
+    const start = preview ?? {level:Number(levelText.dataset.level),progress:parseFloat(fill.style.width)/100};
+    const from = start.level + start.progress;
+    const duration = instant ? 0 : Math.max(1600,Math.abs(target-from)*600);
+    const time = performance.now();
+    cancelAnimationFrame(frame);
+    function tick(now) {
+      if (!admin()) return reset();
+      const t = duration ? Math.min(1,Math.max(0,(now-time)/duration)) : 1;
+      const n = t===1 ? target : from+(target-from)*t;
+      preview = {level:Math.floor(n),progress:n-Math.floor(n)};
+      draw(preview);
+      info.textContent = 'Debug temporário · ' + info.textContent;
+      if (t<1) frame = requestAnimationFrame(tick);
+    }
+    tick(time);
+  }
+  function openConsole(event) {
+    if (!event.ctrlKey || event.key !== 'Enter' || event.repeat || !admin()) return;
+    event.preventDefault();
+    if (dialog.open) return;
+    dialog.showModal();
+    dialog.querySelector('input').select();
+  }
+  if (admin()) {
+    dialog = document.createElement('dialog');
+    dialog.id = 'xp-console';
+    dialog.setAttribute('aria-label','Debug temporário de XP');
+    dialog.innerHTML = '<form><label>Debug de XP · só nesta tela<input autocomplete="off" spellcheck="false" value="/xp set mrserluiz 100L"></label><small>Sem L, a barra avança aos poucos. Com L, o nível muda na hora. Use /xp reset para sair do teste.</small><p role="alert"></p><button>Executar</button> <button type="button">Fechar</button></form>';
+    document.body.append(dialog);
+    dialog.querySelector('[type=button]').onclick = () => dialog.close();
+    dialog.querySelector('form').onsubmit = e => {
+      e.preventDefault();
+      if (!admin()) return dialog.close();
+      const cmd = dialog.querySelector('input').value.trim();
+      const match = /^\/xp\s+set\s+mrserluiz\s+(\d{1,3})\s*(L)?$/i.exec(cmd);
+      const error = dialog.querySelector('p');
+      error.textContent = '';
+      if (/^\/xp\s+reset$/i.test(cmd)) reset();
+      else if (match) simulate(Number(match[1]),Boolean(match[2]));
+      else return error.textContent = 'Use /xp set mrserluiz 0 a 999, com L opcional.';
+      dialog.close();
+    };
+    document.addEventListener('keydown',openConsole);
+  }
+  return () => {
+    unsubscribe();
+    cancelAnimationFrame(frame);
+    document.removeEventListener('keydown',openConsole);
+    dialog?.remove();
+  };
 }
 
 function renderUser(user) {
