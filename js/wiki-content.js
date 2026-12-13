@@ -49,7 +49,14 @@
       row.materiais?.map?.(m=>m.nome||m),row.resultado?.nome,row.drop?.nome,related[row.id],
       /^sono comunitário$/i.test(name) ? 'cama dormir noite descanso ronco' : ''].flat().join(' ');
   }
-  let menuQuery = '';
+  let menuQuery = '', selectedTopic = '';
+  function topics(row) {
+    const title=foldSearch(row.titulo || row.nome || '');
+    const extra = title==='cavalo companheiro' ? ['Montarias','Cavalos','Animais'] :
+      title==='sono comunitario' ? ['Tempo'] : [];
+    return [...new Set([...(Array.isArray(row.destaques)?row.destaques:[]),...extra]
+      .map(x=>String(x).trim()).filter(Boolean).map(x=>foldSearch(x)==='relogio'?'Tempo':x))];
+  }
   const MENU_ITEMS_PER_PAGE = 7;
   const foldSearch = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
   const isSleep = entry => /^sono comunit[aá]rio$/i.test(entry.titulo?.trim()) || /^one[ _-]?player[ _-]?sleeper$/i.test(entry.subtitulo?.trim());
@@ -401,7 +408,7 @@
     const oak = /^derrubada de [áa]rvores$/i.test(entry.titulo?.trim()) || /^tree[ _-]?timber$/i.test(entry.subtitulo?.trim());
     // Minecraft Wiki · https://minecraft.wiki/w/Oak · Oak_JE14.png
     const art = entry.id==="theosis-bigorna" ? anvilPNG : isSleep(entry) ? "https://minecraft.wiki/images/thumb/Red_Bed_%28N%29_JE3.png/150px-Red_Bed_%28N%29_JE3.png?4d561" : oak ? 'https://minecraft.wiki/images/thumb/Oak_JE14.png/199px-Oak_JE14.png?720ef' : horse ? 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAMAAAC8EZcfAAABU1BMVEX///9rKA50Kw5eIgxoJgx9LxGINRJ9MRF6LhBlKhMjHx+oRhuWPBWGNBNTHQmdQRlaJBBcIgubQht2LRAjICEXFRY5HREiGxlKIgsYFhYnJSYyLS05NDRJNC0zLzAhHyAdHB1XKxlIJRYlIyU+IBQxIRpHGQhCOjq+s6nEuKy2p5qMW0ZlLhcTEBBTTUvl2M716+Py6N/FeVWyTR6zTiDJhWOuUii6VSTb0cju49rlz8LkybnXu6u5ZjUuKSnOwrevSx8sFQmWSyrUyL3RqZSccVychXh1aWOxnI/29vbo3dR6TTlaKhRCHhCeYTWPUDSIRimHQCV0OiJpNSFkNB5dMho3HRI4HRM/KiNhIgt5RSSWVC6NUyyYWjKnZzk3GAmFThVwRCDnozbPiyu0bxzCaSSik4Wuopbe1MqdkIW/s6eNc2PJvbKpm47Hu68uKyvHu7Dn86dGAAAAAXRSTlMAQObYZgAAECpJREFUeNrt3PtfEukaAHAaZmcmmIVmD3dYcNAoEEXDNWkrFrByLYsEaiOVbqvmenbP///TeZ7nfd+5AJbFIJ7z8enzqaCEr897v4jPdxVXcRVXcRVX8b8S1yQKv/WELMkYP8wa9gWgJF0moF9RVU3TrovHAUmjuBxAvywrwWBQ1/Uf2ROhkKyHdYwbs7ZxoMGBP9lAeBgMhi8VUFGUf9HjCAHDOjxxSYrYIKBkyEYUI0ZFHFSgkdyYtY0BWQah1TqAwUsCjESj8YSVwUScgImQoYfDlwOYBKBBwDAWcQojncn8jHF5gLIbmM1QXBJgLvcl4Gxb8RwEgiygwYCpdDqNSNM0A7P0BXKMA0BZg146H4vFUiJ4FucjkcjsgOBAYxqB0CkvQANmulwOG0omk82m4dFssgiZmePJAqBhA9NpBOYYMDMzYICKMUspEsB8PH4TeQTkVTE1YyARBBCqYTgczlsFnYqymDEQAlqvpuDkBePSALEhpBkkEQqpkDs3EHqa1CyB+M5Q1WjsLRQKSlCEyYC3bheLpcVyuRxfmoVPAFmKxgGXKysrq3fg8Y8z8VkZtIFYwtW1tTXFLJs3c1EArq7+sr4eDF6bCTDiBBoGdtQ68O7evRuEyf7NaDSzUaut3Pv1/oNq8IJpyWRybn7+Ie/uGJCNJAxYheUSAusVKOSV2p1q8LeLBfLhAntADozDIh2BQQKuwXLOzOd/BuAqr4bXJ3/XbwSy7g97EWzFDQ6EpTF217TeVJotAq7c0cPKLIExIwQ1UJIQCGsSSVMVnQE379drAHwky43kbIBZBjRwC8YCUgphSazo6+sP7gHwsWwszQJIbYQBYZzDoiUghCGpqkoD3/qvCJRmBIROJiqAwFEkDZnlpeyTJ6mlhqIrYQbcgqXopQBqGkyqw9rS8u+/Z5aiAOQZLC4uzgjIupiYDJXQAuoA3N4gIBbxJnSFqysbqQsFRthQy0dhAGLLcGQQ/jGKRRyGce/BgzvQkCtPn10ULsnnebmo8EVjuG2JQJqwhtUlikaYxuVq9cE2DibBGxcEnONz+FT8K8CoXq2CEIDQWeNgckFCC5j7GlAJVikQuPJL8KKEc+m0WBQhrpFIhAwCKlgHJQAq+UQ+kdhJKHqwipPDtc1arXZ/c/PBxQiTPG050YKxhRAQemlKJGWSBZu+rt+vVLa3a5vrFzLpEsDoeYB8DfXgPvhqtc27v10kMOUGahwYdgJRCBPstTv3YGq9unohQhuYcgFDxpgMAvAuxS+Vyr3W/a3n682p4gKRQCRnr3WtFoxhFAzxV3cG0be+vrj44kX75cv2yxvTBM7x7YycDcxjxlAlFwoheQio00K+2W63X+6+hN8wZgKEuZUKwAJLoub26btAg19tEranDXTuZ8RjsZjB6xwDFsTE2gFUdnfbPF7udjpT3WKYSzEhz94OFKxKGQQNA/JipiM6Dtzt7LLodLr5WGzKQGfpRvNAcQJDXCizoJ2uYBhkJqQ63+32erGLBe4IoJjrG7yYKSS2ctIBmGfA7myBkgBCEh1AZUpA/zOMnVevXr12AnPjgdCKsafhwMIffhSyxacKwBgHlvP5vDdAf5cCv+PYKwcwZwEXEomEDDJFADXqrFn4fNdofFGohBnQRGC53PUCeL0D0e10e/lhoLuB8Eqm036CG+i7AUDZ0BgQEpfvse/ZA+AzsCGQ8SB2/DxeRb8ClEOhEAf6fG9gcNkpKwjsmabweQA0WeRjjQYD5q04G6gomsS6l5AA+vwA3DE7LmB5krXTNQo/x8QaQmealjkejzsaiMKHOYIq7IaHA+jz7+zs5EHY6VHAC+QnyVxA0uCXVLaAIBQ1p4e9LPzZ6eDzLiAfMsYBXyMQhF2k5Xfw+/0uGB+6+MTJBgKvI2oO+jrUozUYMDYClIeL2BdgQNDFRHyHLyLG1piqhCFUAaSOweYxH/AacWcdVDRVAOXhDKIwYfLcYWuLvf5235wY/OPdNZr77lKdgwpDXQ21Zwr8C/kYMAH1gddBO4M0cQ3ZQJ8PM5jfQeGr19984hlIPXxozZ7MJpubN5HUbrad0Ww22zAXYfmDqnnz5s34KJBPp2XDCDneZAdK+DtsovJZx1UmW8Li5KjT6b+FaDIk/N7ER/h8jHz5vf39fdMGaqobKMuurmSCfg+AaT7458UJzEtMYJOAInlNfNiGp3vkM98eHOx3BwY2Dur/NO2LwAkighv1bGClI7ZqtRpE324T82cnsMkTSCVs7h8cPO8OAMimzuoY4BsPcIFkMjmP28zUfsOsfKtrbWy/ZscdOFhhw4lxH+RvMJB0tp+v2o2ELT89AiZp+cOAcfuMTckvLFi9syN6vOs2n7P8DWRYjwfpZpaqTQfIVxfYgPN8gQPvVibgMA+qHwPmMX897qOAWhHmY/H0gAk3cCE/4oMekIC9g+cHffAZwgdd5xqezLmBsgdAsT7LuYES8ABIY7sLyYDm3t4eFHAibPEAuFalS3k20JB/8gIoNnJdRSyBY8E9xaKBJe8CalXbB/mD1hV0A8PvJtMFAgFxUDkEVBOxHo24TqGIBgcWoGfGs38GXOPNS5NFADA4UQ7nxG0RDjQdG1KJQRcMjcbCEA4eL1hAvnWgV20fuygogMGgPsl9rXFANm1yAhdI5YzYMDDoiLANxMM61RMgnxy7ge8JGHPWRPw7eXtnAuHr+XxQggoAfaMXRZxzAWlcsIBs2sJmhCZ/CN3PGUBdrEkkTYXqOTnQGkScQF4H+3t770WZErBj8tWT2YV/238/AgzTI5VvvNFiXZuwiMcBRSPpHxzs9WH4xWW7AML8lbrF9sHBQdsCsntGYT6S4Bpe8QY4z4vYBeSRGOwBEHx9B5D+7AtgYeDY49WDOs+g2JzGIlYmuB7P70s6dvmiZngU2B8BYvRZBoeAuhvIWtx3A/ntTfskKx4vOzJoIPBtHwLKGGEwEEMRO4D9IWBwOINslj0RkI6yODCBl9YUdwZhSvX8+du9PgA7BOwCeA/jOU4WCo5tXifQdsIU0StgnG7VKRbRSLRhxkLG/b0YW9mZMdTRk2/39mE2I9Ou2zBQZdv7fLdrMiDdO7WAkgOoK2XZ6NvA7iiwMOAba7pox1Y3Y2XQC2AuNRaoy6GQyoEJLGLoqBG4T0BYz7EMMqDuzCDuZnIqLPQ8yCABG04gvbwcMsrtNjaTTsxkWz4NbB977fYePtulOzzi/+tsmNNsIG3yT5jB1FeAoQGPfI8mg42BIxKSJA0BNWkIOGkR5+xLaw1nI+HA0BeBhTHAkQxK0nev11n1c7ViaQSI92CMgvmu339PazoTXAaLhHEGULOANLP2AGg3ElyDW0CcNGm42jXeffjwEePDh3dQsipOyMR5pgWkRosXjuifVIVPrL3MIM6RnECNKjlgnMDGwKATQya0NhMIqCjs5IuK1pqzfjeQ3TawTjssoKI4gGwPo//x43uYx7z/+LEPQNzq5f9o9Zk8gxoHyrLBT5lk//f6fI77EBSGfaCvWEC2Vap++pSAeWri06d31DYwr2cDicd8bya5Uks+x4FWyHgj8+NJ3s1a2/Xqnw7gwJCt2wljgIzHhRPwRoo4Gg+wH8m0Uqhq2tgMsqJDywiQ3xn0Dug6Egz4AvSubE1CHTXe+DQI2EskEr1Pn6AOMiC2V1VxAvEoW/YSyK9nu4HwvooAGpAtFtInEX0rg6rYUBUnTPZiM0RdJVaCCYG+pbFAUQetYWQg/SmA7waNQQjDoBw6gaJh4DEdXbXVJlvRjQJ9vh80zdGKbaDxTkSv0RBplfnWryhi1rMAb8CBkOMpANmbqnRBhyhYzoOGI6xyHwGyo5GCyOCEa+KzgHQ7+2zgYHAmUPb7Cy7gdDJo74OHCoEIez8b+NoKv8yrgwC+CfgiAiiz7spL4FIyErnmdwNf+3wFO/AE2PnFfnH8wAJ/ljhQGMrupEDHufkSHt5LYhShDreA7zhghUwtN+QauPzOBjV9YBJ/NF0ScxHqa/G8j5UwAQ3DfSxzFhC/nykA53xiILaAPp9VxNTzGe6R/+wMhkJUFJqnHXXSCcRzQIPmSezmgcG2nN1f7JdGgewbYZ205MEmfySZTLIWkoxwIJtIyTyBPlb3ZPbsCFA6A2gg0KNTCCpmurzOplBsAmOEQn4nUDsDqH4hg14BMYV0iPuMCan6iaPoAAMa44GyJIlxW9eHgKrqRRG7Mmg4gTyBXwNq44B43Y13VV4AsR4GhoGGzFpswLCLeLSRsG6Jz7ksoOwx0AqZLZqkUaBxeYC4VHIB2cr9DCBbeJ4NlC4ASPURi1hpLz4eAvKlE58tvBkBStMC0ryYAW88erS4+PTp08VHpWKpNAxk03q+FHYDwaxNqYj52oIPa4eHh0elo1Lr+Lh+FpAvRIYyiECpPZUMuoGfD7cIuNEqnYwAZQvIM2jYRaxDnSh9M+K8GSz3/7CBR0e3W61W/RzAG4+gPrx40d9t7z/aLBWLRU+Bj6G+PX/bVMr9xUePt/4SwM9HR0cnADw9GXo7P9v80hxF/BfUiMNS6Wjr/r3t7Xrx9NRTYLFe31it/Lq5VSqelEoW8PAEMlGvw29Db+d3dCeQQgb8/BmApZPtWm37FL7MW+Dp6fHKykoFKA7g4SHoTk9OTkby4WetVWE3yQTwkICV7RpksOhxBotFB/DfTmCRgPW/zgssVrahiOutY6+BGwA8hm8c6psNPIUMgrBYPFoeA+Q7vcqLRR+vg8Xi7SIW8TGEp8B6q3VcW12pnLY2Wqd1Dry1/OTxYenk5Ojxk+VMet75/68/fdpvNnVdklXoUE6LHHh0Wj+tQwKnBKzVKhsbADzlwDj+gHhmeXn5ViaddgP/PilB93N/c+uwWIEvOrKB9ValUjmeGrDlAAZSqTge6GVu3cpkR4AnRfq59dr2tgO4hcBjFpXpAXkRB+JxBKYBeAuAD0eBq+CDdG1siCLeqnNg5bh18tf3QM6KYn2jwou4fvtw2QFMETCdSo0AoTFwYGUD//vykyePbxdPW/BE8egJ1AsvP58H2sPn0imkgjUIeulANBpnH0yVyeKBhQsIPbEAbtdWCYj/G17nyedHoMums1kvgXFoEFnWHjLipXEPloRZOll2ZxDGv2P8SUgC1jZEwrHOso84ynoLpE9kge8aShNbrAXMsYsXCJwbBm5QZdu2gCkGZC/iNRBvYmaHgL5AZI4DHyaHjoz+btUFcHsYiHX2Fn4Ik7fAFMtgBovY+dKR5D9j3oiKmAOhcRVZwu1GRZ/A5CUwyj7SIYPA87z0f0q3i5BBrIWVOjTZLD824B/3lsVW5TWQtVj28Vhffel5HGFoIDzEVp9FYJwD8ROE0lMCigbx1ZdmN9OyWVHfAOgbAj6c89AHNU0As+n5c3znc+KzthxA0ajwuzzPa3xzBJK51MN/znfCOxbo48pzvsZUww2ElM0aNAJkEwkEZqhLmTVoBCgaBGYxdSmB8XiKt+RLCQzMOYFTabMeICPzD1Pp87b7q7iKq/g/j/8ClDx7WcpiMZYAAAAASUVORK5CYII=' : entry.imagem || (item ? 'https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/'+item+'.png' : book);
-    const chips = (Array.isArray(entry.destaques) ? entry.destaques : []).map(fact => `<span class="article-chip">${escapeHtml(fact)}</span>`).join('');
+    const chips = topics(entry).map(fact => `<button type="button" class="article-chip" data-topic="${escapeHtml(fact)}" aria-pressed="false">${escapeHtml(fact)}</button>`).join('');
     return `<article class="wiki-entry article-entry" data-entry-id="${escapeHtml(entry.id)}"><header class="wiki-entry-heading"><p class="article-kicker">${escapeHtml(entry.subtitulo || '')}</p><h2>${escapeHtml(entry.titulo)}</h2></header><div class="article-image-box"><img referrerpolicy="no-referrer" src="${escapeHtml(art)}" alt="${escapeHtml(entry.titulo)}" onerror="this.onerror=null;this.src='${book}'"></div><div class="article-copy"><p>${escapeHtml(entry.descricao)}</p>${chips ? `<div class="article-chips">${chips}</div>` : ''}${adminEditButton(entry.id)}</div>${bookExtras(entry,horse)}<div class="wiki-entry-continuation" aria-hidden="true"></div></article>`;
   }
 
@@ -486,6 +493,10 @@
     .wiki-category-menu {grid-template-columns:minmax(0,1fr)}
     .wiki-category-menu ol,.wiki-category-menu li {min-width:0;grid-template-columns:minmax(0,1fr)}
     .wiki-category-menu li a.wiki-category-menu-link {display:block;box-sizing:border-box;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:none}
+    .reading-leaf button.article-chip {font-family:inherit;cursor:pointer;color:#4a311c}
+    .reading-leaf button.article-chip:is(:hover,:focus-visible,[aria-pressed=true]) {background:#623574;color:white;border-color:#48235d}
+    .topic-tools {display:flex;gap:6px;min-width:0}
+    .topic-tools select {min-width:0;max-width:43%;font:inherit;font-size:14px;color:#472d19;background:#efe4bf;border:1px solid #947953;border-radius:6px}
     .book-extra {clear:both;break-inside:avoid;padding-top:.8em;color:#472d19}
     .book-extra a {color:#612d74;text-decoration:underline;text-underline-offset:3px}
     .book-recipe {display:flex;align-items:center;gap:5%;margin-top:.6em;--cell:min(17%,54px)}
@@ -618,7 +629,7 @@
       <aside class="wiki-category-page wiki-category-page-right">
         <header class="wiki-category-menu-heading"><small>Índice da categoria</small><h2>Menu</h2></header>
         <nav class="wiki-category-menu" style="grid-template-rows:auto minmax(0,1fr) auto;row-gap:.45rem" aria-label="Conteúdos de ${escapeHtml(categoryMeta.title)}">
-          <input type="search" aria-label="Pesquisar neste livro" placeholder="Pesquisar neste livro…" style="display:block;box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:16px;color:#472d19;background:#fff6d880;border:1px solid #947953;border-radius:6px;padding:7px 12px">
+          <div class="topic-tools"><input type="search" aria-label="Pesquisar neste livro" placeholder="Pesquisar neste livro…" style="display:block;box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:16px;color:#472d19;background:#fff6d880;border:1px solid #947953;border-radius:6px;padding:7px 12px"><select aria-label="Filtrar por assunto"><option value="">Assuntos</option></select></div>
           <div data-results style="display:contents"></div>
         </nav>
       </aside>
@@ -629,22 +640,43 @@
       event.preventDefault();
       activeEntryId=link.dataset.related;
       menuPageIndex=null;
-      menuQuery='';
+      selectedTopic=menuQuery='';
       history.replaceState(null,'',link.hash);
       render();
       const heading=root.querySelector('.wiki-entry-heading h2');
       if (heading) {heading.tabIndex=-1;heading.focus({preventScroll:true});}
     });
+    const picker=root.querySelector('.topic-tools select');
+    const catalog=[...new Set(entries.flatMap(topics))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+    picker.hidden=!catalog.length;
+    for (const tag of catalog) picker.add(new Option(tag,tag));
+    picker.value=selectedTopic;
+    function chooseTopic(tag) {
+      selectedTopic=picker.value=tag;
+      field.value=menuQuery='';
+      menuPageIndex=tag?0:null;
+      refreshMenu();
+    }
+    picker.onchange=()=>chooseTopic(picker.value);
+    root.querySelectorAll('[data-topic]').forEach(button=>button.onclick=()=>{
+      chooseTopic(selectedTopic===button.dataset.topic?'':button.dataset.topic);
+      if (root.querySelector('.topic-tools').getBoundingClientRect().top>innerHeight-130)
+        picker.scrollIntoView({block:'center'});
+    });
     field.value = menuQuery;
     field.oninput = () => {
+      selectedTopic=picker.value='';
       menuQuery = field.value;
       menuPageIndex = menuQuery.trim() ? 0 : null;
       refreshMenu();
     };
     function refreshMenu() {
+      root.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===selectedTopic)));
       const words = foldSearch(menuQuery).split(/\s+/).filter(w=>!['de','do','da','dos','das','no','na','em','e'].includes(w));
       const matches = sortedEntries.filter(row=>{
-        const terms = foldSearch(searchTerms(row));
+        const labels=topics(row);
+        if(selectedTopic) return labels.includes(selectedTopic);
+        const terms = foldSearch(searchTerms(row)+' '+labels.join(' '));
         return words.every(w=>terms.includes(w));
       });
       const totalMenuPages = Math.max(1, Math.ceil(matches.length / MENU_ITEMS_PER_PAGE));
@@ -675,6 +707,8 @@
         const selected = entries.find(item => String(item.id) === String(activeEntryId));
         history.replaceState(null, '', `#${slugify(selected?.nome || selected?.titulo || activeEntryId)}`);
         render();
+        const heading=root.querySelector('.wiki-entry-heading');
+        if(heading && heading.getBoundingClientRect().top<0) heading.scrollIntoView({block:'center'});
       }));
       root.querySelectorAll('[data-menu-page]').forEach(button => button.addEventListener('click', () => {
         turnMenuPage(button.dataset.menuPage);
