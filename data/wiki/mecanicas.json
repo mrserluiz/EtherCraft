@@ -478,7 +478,7 @@
     "titulo": "Berrante",
     "subtitulo": "Pet Horse • Chamado da montaria",
     "tema": "geral",
-    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/goat_horn.png",
+    "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAABvUExURUpIRoF+djcuLykoJGZkYFZISmZkXnAPGWsNF1hYWGUpMVoPF74wMGYLFW0PGW0OGY8VGGwSF8AyMrkuLqMXFqQZGG0PFEhJRKUZGLswMDYvL2YACKOklIF+dEI+PTYyMU4PFkI+O2RlXmcACAAAAK3Ue8UAAAAldFJOU////////////////////////////////////////////////wA/z0JPAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAGXRFWHRTb2Z0d2FyZQBQYWludC5ORVQgNS4xLjEyEwFHdAAAALhlWElmSUkqAAgAAAAFABoBBQABAAAASgAAABsBBQABAAAAUgAAACgBAwABAAAAAgAAADEBAgARAAAAWgAAAGmHBAABAAAAbAAAAAAAAABgAAAAAQAAAGAAAAABAAAAUGFpbnQuTkVUIDUuMS4xMgAAAwAAkAcABAAAADAyMzABoAMAAQAAAAEAAAAFoAQAAQAAAJYAAAAAAAAAAgABAAIABAAAAFI5OAACAAcABAAAADAxMDAAAAAA2aealcm3C18AAACBSURBVChTjc3rDoIwDAXgrUVLFe+giDpvff9ntAcXQvjFyZLlfGnaYJPMgoDkCgiRmOMgDsWCaDkCKaPqap07oNpsd/tD7oDjqW6ac98uvsGkvZYiiiWhYwe7yf2hmvw20R8qr8kfpTzRPkkLJwz08DJmen869g74Yj978APGMfsBYMkZ4Y1IL/IAAAAASUVORK5CYII=",
     "descricao": "Com o berrante especial na mão, use o item para chamar seu cavalo. Aguarde o tempo de recarga e toque outra vez para guardá-lo. Um chifre de cabra comum não ativa o chamado.",
     "notaMargem": "“Tocar uma vez já basta”, escreveu o Fazendeiro. “Na terceira, o Velho Aventureiro apareceu com um prato, achando que era hora da janta.”",
     "tags": [],
