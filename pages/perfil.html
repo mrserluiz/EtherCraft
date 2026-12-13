@@ -51,7 +51,8 @@
 .journey-info{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;margin-top:.6rem;font-size:.78rem;color:#e3d7f3}
 #badge-info{color:#a8f4db}
 @media(max-width:640px){.profile-page .profile-card{grid-template-columns:minmax(0,1fr)}}
-</style></head>
+</style>  <script defer src="../js/pixel-icons.js?v=1"></script>
+</head>
 <body class="profile-page">
   <nav class="site-nav" aria-label="Navegação principal">
     <div class="nav-shell">
@@ -81,7 +82,7 @@
       
     </div>
   </div></main>
-  <dialog id="avatar-dialog" class="avatar-dialog"><div class="avatar-dialog-inner"><h2>Escolher foto de perfil</h2><p class="avatar-dialog-intro">Escolha um avatar oficial do EtherCraft. Fotos personalizadas por URL não são permitidas.</p><section class="avatar-section"><h3>Emojis</h3><div id="avatar-emoji-grid" class="avatar-grid"></div></section><section class="avatar-section"><h3>Fotos</h3><div id="avatar-photo-grid" class="avatar-grid"></div><p id="avatar-photo-empty" class="avatar-empty">As fotos oficiais em PNG serão adicionadas aqui futuramente.</p></section><button id="avatar-close" class="profile-button profile-primary avatar-close" type="button">Fechar e salvar</button></div></dialog>
+  <dialog id="avatar-dialog" class="avatar-dialog"><div class="avatar-dialog-inner"><h2>Escolher foto de perfil</h2><p class="avatar-dialog-intro">Escolha um avatar oficial do EtherCraft. Fotos personalizadas por URL não são permitidas.</p><section class="avatar-section"><h3>Avatares em pixel art</h3><div id="avatar-emoji-grid" class="avatar-grid"></div></section><section class="avatar-section"><h3>Fotos</h3><div id="avatar-photo-grid" class="avatar-grid"></div><p id="avatar-photo-empty" class="avatar-empty">As fotos oficiais em PNG serão adicionadas aqui futuramente.</p></section><button id="avatar-close" class="profile-button profile-primary avatar-close" type="button">Fechar e salvar</button></div></dialog>
   <footer class="site-footer"><div class="container footer-content"><p>&copy; 2026 EtherCraft. Todos os direitos reservados.</p></div></footer>
   <script src="../js/main.js?v=20260906-firestore1" defer></script>
   <script type="module" src="../js/profile.js?v=debug31"></script>
