@@ -126,6 +126,11 @@
       const storage = await ensureWikiStorage();
       entries = await storage.loadEntries(type, dataUrl);
       if (!entries.length) entries = await loadJsonFallback();
+      else if (type === 'mecanicas') {
+        const guides = await loadJsonFallback().catch(() => []);
+        entries = entries.filter(e => !(e.id === 'mecanicas-gerais' && e.descricao?.startsWith('Área para documentar')));
+        entries.push(...guides.filter(g => !entries.some(e => e.id === g.id)));
+      }
       render();
     } catch (error) {
       console.warn('EtherCraft Wiki: Firestore indisponível, usando JSON local.', error);
