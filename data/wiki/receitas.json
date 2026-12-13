@@ -5,7 +5,7 @@
     "tema": "bebidas",
     "subtitulo": "Caderno da Taverna • BreweryX",
     "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/wheat.png",
-    "descricao": "No caldeirão com água sobre o fogo, coloque 3 trigos. Cozinhe por 8 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 2 anos do jogo em barril de bétula.",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 3 trigos. Cozinhe por 8 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 2 anos de barril (40 minutos) em barril de bétula.",
     "destaques": [
       "Caldeirão",
       "Sem destilação",
@@ -18,7 +18,7 @@
     "tema": "bebidas",
     "subtitulo": "Caderno da Taverna • BreweryX",
     "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/wheat.png",
-    "descricao": "No caldeirão com água sobre o fogo, coloque 6 trigos. Cozinhe por 8 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 3 anos do jogo em qualquer barril.",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 6 trigos. Cozinhe por 8 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 3 anos de barril (60 minutos) em qualquer barril.",
     "destaques": [
       "Caldeirão",
       "Sem destilação",
@@ -31,7 +31,7 @@
     "tema": "bebidas",
     "subtitulo": "Caderno da Taverna • BreweryX",
     "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/wheat.png",
-    "descricao": "No caldeirão com água sobre o fogo, coloque 6 trigos. Cozinhe por 8 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 8 anos do jogo em barril de carvalho escuro.",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 6 trigos. Cozinhe por 8 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 8 anos de barril (160 minutos) em barril de carvalho escuro.",
     "destaques": [
       "Caldeirão",
       "Sem destilação",
@@ -44,7 +44,7 @@
     "tema": "bebidas",
     "subtitulo": "Caderno da Taverna • BreweryX",
     "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/sweet_berries.png",
-    "descricao": "No caldeirão com água sobre o fogo, coloque 5 bagas doces. Cozinhe por 5 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 20 anos do jogo em qualquer barril.",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 5 bagas doces. Cozinhe por 5 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 20 anos de barril (400 minutos) em qualquer barril.",
     "destaques": [
       "Caldeirão",
       "Sem destilação",
@@ -57,7 +57,7 @@
     "tema": "bebidas",
     "subtitulo": "Caderno da Taverna • BreweryX",
     "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/honey_bottle.png",
-    "descricao": "No caldeirão com água sobre o fogo, coloque 6 frascos de mel. Cozinhe por 3 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 4 anos do jogo em barril de carvalho.",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 6 frascos de mel. Cozinhe por 3 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 4 anos de barril (80 minutos) em barril de carvalho.",
     "destaques": [
       "Caldeirão",
       "Sem destilação",
@@ -70,7 +70,7 @@
     "tema": "bebidas",
     "subtitulo": "Caderno da Taverna • BreweryX",
     "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/apple.png",
-    "descricao": "No caldeirão com água sobre o fogo, coloque 6 canas-de-açúcar e 2 maçãs. Cozinhe por 4 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 4 anos do jogo em barril de carvalho.",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 6 canas-de-açúcar e 2 maçãs. Cozinhe por 4 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 4 anos de barril (80 minutos) em barril de carvalho.",
     "destaques": [
       "Caldeirão",
       "Sem destilação",
@@ -83,7 +83,7 @@
     "tema": "bebidas",
     "subtitulo": "Caderno da Taverna • BreweryX",
     "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/apple.png",
-    "descricao": "No caldeirão com água sobre o fogo, coloque 14 maçãs. Cozinhe por 7 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 3 anos do jogo em qualquer barril.",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 14 maçãs. Cozinhe por 7 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 3 anos de barril (60 minutos) em qualquer barril.",
     "destaques": [
       "Caldeirão",
       "Sem destilação",
@@ -96,7 +96,7 @@
     "tema": "bebidas",
     "subtitulo": "Caderno da Taverna • BreweryX",
     "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/apple.png",
-    "descricao": "No caldeirão com água sobre o fogo, coloque 12 maçãs. Cozinhe por 16 minutos e encha os frascos de vidro. Destile 3 vezes (40 s por ciclo). Envelheça por 6 anos do jogo em barril de acácia.",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 12 maçãs. Cozinhe por 16 minutos e encha os frascos de vidro. Destile 3 vezes (40 s por ciclo). Envelheça por 6 anos de barril (120 minutos) em barril de acácia.",
     "destaques": [
       "Caldeirão",
       "Destilação",
@@ -109,7 +109,7 @@
     "tema": "bebidas",
     "subtitulo": "Caderno da Taverna • BreweryX",
     "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/wheat.png",
-    "descricao": "No caldeirão com água sobre o fogo, coloque 10 trigos. Cozinhe por 10 minutos e encha os frascos de vidro. Destile 2 vezes (50 s por ciclo). Envelheça por 18 anos do jogo em barril de pinheiro.",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 10 trigos. Cozinhe por 10 minutos e encha os frascos de vidro. Destile 2 vezes (50 s por ciclo). Envelheça por 18 anos de barril (360 minutos) em barril de pinheiro.",
     "destaques": [
       "Caldeirão",
       "Destilação",
@@ -122,7 +122,7 @@
     "tema": "bebidas",
     "subtitulo": "Caderno da Taverna • BreweryX",
     "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/sugar_cane.png",
-    "descricao": "No caldeirão com água sobre o fogo, coloque 18 canas-de-açúcar. Cozinhe por 6 minutos e encha os frascos de vidro. Destile 2 vezes (30 s por ciclo). Envelheça por 14 anos do jogo em barril de carvalho.",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 18 canas-de-açúcar. Cozinhe por 6 minutos e encha os frascos de vidro. Destile 2 vezes (30 s por ciclo). Envelheça por 14 anos de barril (280 minutos) em barril de carvalho.",
     "destaques": [
       "Caldeirão",
       "Destilação",
@@ -239,7 +239,7 @@
     "tema": "bebidas",
     "subtitulo": "Caderno da Taverna • BreweryX",
     "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/egg.png",
-    "descricao": "No caldeirão com água sobre o fogo, coloque 5 ovos, 2 açúcares e 1 balde de leite. Cozinhe por 2 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 3 anos do jogo em qualquer barril.",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 5 ovos, 2 açúcares e 1 balde de leite. Cozinhe por 2 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 3 anos de barril (60 minutos) em qualquer barril.",
     "destaques": [
       "Caldeirão",
       "Sem destilação",
@@ -265,7 +265,7 @@
     "tema": "bebidas",
     "subtitulo": "Caderno da Taverna • BreweryX",
     "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/blaze_powder.png",
-    "descricao": "No caldeirão com água sobre o fogo, coloque 10 trigos e 2 pós de blaze. Cozinhe por 12 minutos e encha os frascos de vidro. Destile 3 vezes (55 s por ciclo). Envelheça por 18 anos do jogo em barril de pinheiro.",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 10 trigos e 2 pós de blaze. Cozinhe por 12 minutos e encha os frascos de vidro. Destile 3 vezes (55 s por ciclo). Envelheça por 18 anos de barril (360 minutos) em barril de pinheiro.",
     "destaques": [
       "Caldeirão",
       "Destilação",
