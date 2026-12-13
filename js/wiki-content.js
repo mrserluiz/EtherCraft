@@ -344,7 +344,7 @@
     const result = entry.resultado || {};
     return `<article class="wiki-entry recipe-entry" data-entry-id="${escapeHtml(entry.id)}">
       <header class="wiki-entry-heading"><p class="article-kicker">Receita especial</p><h2>${escapeHtml(entry.titulo)}</h2></header>
-      <div class="crafting-table" aria-label="Receita de ${escapeHtml(entry.titulo)}"><div class="crafting-title">Crafting</div><div class="crafting-layout"><div class="crafting-grid">${slots}</div><div class="crafting-arrow" aria-hidden="true">➜</div><div class="crafting-result" title="${escapeHtml(result.nome || 'Resultado')}">${imageOrFallback(result.icone, result.nome || 'Resultado', { className: 'crafting-empty', text: '★' })}</div></div></div>
+      ${window.EtherHud && entry.grade && entry.resultado ? window.EtherHud.bench(entry) : `<div class="crafting-table" aria-label="Receita de ${escapeHtml(entry.titulo)}"><div class="crafting-title">Crafting</div><div class="crafting-layout"><div class="crafting-grid">${slots}</div><div class="crafting-arrow" aria-hidden="true">➜</div><div class="crafting-result" title="${escapeHtml(result.nome || 'Resultado')}">${imageOrFallback(result.icone, result.nome || 'Resultado', { className: 'crafting-empty', text: '★' })}</div></div></div>`}
       <div class="recipe-copy"><p>${escapeHtml(entry.descricao)}</p><p class="recipe-result-name">Resultado: ${escapeHtml(result.nome || 'Item')}</p>${entry.id==="berrante-de-cavalo" ? '<a href="mecanicas.html#berrante">Como usar o berrante</a>' : ""}</div>
       <div class="wiki-entry-continuation" aria-hidden="true"></div>
     </article>`;
@@ -535,6 +535,7 @@
   }
 
   function renderEntry(entry) {
+    if(window.EtherHud && (window.EtherHud.plant(entry)||entry.id==='corte-madeira')) return window.EtherHud.article(entry);
     if (type === 'receitas') return /^(taverna|corte)-/.test(entry.id) ? renderArticle(entry) : renderRecipe(entry);
     if (type === 'mobs') return renderMob(entry);
     if (type === 'encantamentos') return renderEnchantment(entry);
@@ -735,12 +736,13 @@
     }
     const hashId = decodeURIComponent(window.location.hash.replace(/^#/, ''));
     const hashEntry = entries.find(item => String(item.id) === hashId || slugify(item.nome || item.titulo) === hashId);
-    const sortedEntries = [...entries].sort((first, second) => {
+    const menuRows = window.EtherHud ? window.EtherHud.menu(entries) : entries;
+    const sortedEntries = menuRows.slice().sort((first, second) => {
       const firstLabel = first.nome || first.titulo || 'Conteúdo';
       const secondLabel = second.nome || second.titulo || 'Conteúdo';
       return String(firstLabel).localeCompare(String(secondLabel), 'pt-BR', { sensitivity: 'base', numeric: true });
     });
-    const activeEntry = entries.find(item => String(item.id) === String(activeEntryId)) || hashEntry || sortedEntries[0];
+    const activeEntry = entries.find(item => String(item.id) === String(activeEntryId)) || hashEntry || menuRows.find(row=>slugify(row.titulo || row.nome || "")===hashId && hashId) || sortedEntries[0];
     activeEntryId = activeEntry.id;
     root.innerHTML = `<div class="wiki-category-book-frame"><article class="wiki-category-book">
       <section class="wiki-category-page wiki-category-page-left" aria-label="Conteúdo de ${escapeHtml(categoryMeta.title)}">
@@ -761,6 +763,7 @@
       </aside>
     </article></div>`;
     startGems();
+    window.EtherHud?.start(root,activeEntry,menuQuery,foldSearch);
     updateSearchHint();
     const field = root.querySelector('input[type=search]');
     root.querySelectorAll('[data-related]').forEach(link=>link.onclick=event=>{
@@ -832,7 +835,7 @@
       root.querySelectorAll('[data-entry-select]').forEach(link => link.addEventListener('click', event => {
         event.preventDefault();
         activeEntryId = link.dataset.entrySelect;
-        const selected = entries.find(item => String(item.id) === String(activeEntryId));
+        const selected = menuRows.find(item => String(item.id) === String(activeEntryId));
         history.replaceState(null, '', `#${slugify(selected?.nome || selected?.titulo || activeEntryId)}`);
         render();
         const heading=root.querySelector('.wiki-entry-heading');
