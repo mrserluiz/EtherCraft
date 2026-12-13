@@ -17,27 +17,121 @@
       .replace(/[\u0300-\u036f]/g, '')
       .trim();
 
+  const form = searchInput.form;
+  const list = document.createElement('div');
+  list.id = 'wiki-suggestions';
+  list.setAttribute('role','listbox');
+  list.setAttribute('aria-label','Sugestões da biblioteca');
+  form.after(list);
+  const style = document.createElement('style');
+  style.textContent = `
+    #wiki-suggestions:not([hidden]){display:grid;margin:6px auto 12px;max-width:46rem;text-align:left;background:#181523;border:1px solid #ac8954;border-radius:10px;overflow:hidden}
+    #wiki-suggestions a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;color:#fff5df;overflow-wrap:anywhere;text-decoration:none}
+    #wiki-suggestions small{color:#edc686;flex-shrink:0}
+    #wiki-suggestions a:hover,#wiki-suggestions [aria-selected=true]{background:#503766}
+  `;
+  document.head.append(style);
+  searchInput.placeholder = 'Buscar artigos ou livros…';
+  for (const [key,val] of Object.entries({role:'combobox','aria-autocomplete':'list','aria-controls':list.id})) searchInput.setAttribute(key,val);
+  const articles = new Map();
+  let started = false, selected = -1, open = false;
+  function closeList() {
+    selected = -1;
+    list.hidden = true;
+    searchInput.setAttribute('aria-expanded','false');
+    searchInput.removeAttribute('aria-activedescendant');
+  }
+  async function loadIndex() {
+    if (started) return;
+    started = true;
+    let api;
+    try {
+      if (!window.EtherCraftWikiStorage) await import('./wiki-firestore.js');
+      api = await window.EtherCraftWikiStorage.ready;
+    } catch {}
+    await Promise.all(cards.map(async card => {
+      const page = new URL(card.href).pathname.split('/').pop().replace('.html','');
+      const type = page === 'bestiario' ? 'mobs' : page;
+      let rows = [];
+      if (api) try {
+        const snap = await api.fs.getDocs(api.fs.collection(api.db,'wiki',type,'entries'));
+        rows = snap.docs.map(doc => ({id:doc.id,...doc.data()}));
+      } catch {}
+      if (!rows.length) try {
+        rows = await (await fetch('../data/wiki/'+type+'.json')).json();
+      } catch { return; }
+      if (!Array.isArray(rows)) return;
+      articles.set(card,rows.flatMap(row => {
+        const name = row?.nome || row?.titulo;
+        if (!name || !row.id || /de exemplo$/i.test(name)) return [];
+        return [{name,href:card.href+'#'+encodeURIComponent(row.id),
+          terms:normalize([name,row.subtitulo,row.tags,row.destaques,row.materiais,row.resultado?.nome,row.descricao].flat().join(' '))}];
+      }));
+      updateCards();
+    }));
+  }
   function updateCards() {
     const query = normalize(searchInput.value);
-    let visibleCount = 0;
-
-    cards.forEach((card) => {
-      const title = normalize(card.dataset.title || '');
-      const keywords = normalize(card.dataset.keywords || '');
-      const categories = normalize(card.dataset.category || '').split(/\s+/);
-
-      const matchesSearch = !query || title.includes(query) || keywords.includes(query);
-      const matchesFilter = activeFilter === 'todos' || categories.includes(activeFilter);
-      const visible = matchesSearch && matchesFilter;
-
-      card.classList.toggle('is-hidden', !visible);
-      if (visible) visibleCount += 1;
+    const words = query.split(/\s+/);
+    const results = [];
+    let count = 0;
+    closeList();
+    list.replaceChildren();
+    for (const card of cards) {
+      const title = card.dataset.title;
+      const allowed = activeFilter === 'todos' || card.dataset.category.split(/\s+/).includes(activeFilter);
+      const before = results.length;
+      if (allowed && query) {
+        const book = {name:title,href:card.href,terms:normalize(title+' '+card.dataset.keywords)};
+        for (const item of [book,...(articles.get(card)||[])]) {
+          if (!words.every(word=>item.terms.includes(word))) continue;
+          const name = normalize(item.name);
+          results.push({...item,label:item===book?'Livro':title,score:name===query?0:name.startsWith(query)?1:name.includes(query)?2:3});
+        }
+      }
+      const visible = allowed && (!query || results.length>before);
+      card.classList.toggle('is-hidden',!visible);
+      if (visible) count++;
+    }
+    if (emptyState) emptyState.hidden = count>0;
+    if (!open || !results.length) return;
+    results.sort((a,b)=>a.score-b.score || a.name.localeCompare(b.name,'pt-BR')).slice(0,8).forEach((item,i)=>{
+      const link = document.createElement('a');
+      link.href = item.href;
+      link.id = 'wiki-option-'+i;
+      link.tabIndex = -1;
+      link.setAttribute('role','option');
+      link.textContent = item.name;
+      const label = document.createElement('small');
+      label.textContent = item.label;
+      link.append(label);
+      list.append(link);
     });
-
-    if (emptyState) emptyState.hidden = visibleCount !== 0;
+    list.hidden = false;
+    searchInput.setAttribute('aria-expanded','true');
   }
-
-  searchInput.addEventListener('input', updateCards);
+  searchInput.addEventListener('focus',()=>{open=true;updateCards()});
+  searchInput.addEventListener('input',()=>{open=true;updateCards();if(searchInput.value.trim())loadIndex()});
+  function dismiss(){open=false;closeList()}
+  document.addEventListener('pointerdown',e=>{if(!list.contains(e.target)&&!form.contains(e.target))dismiss()});
+  searchInput.addEventListener('keydown',e=>{
+    if(e.key==='Tab') return dismiss();
+    if(e.key==='Escape'&&!list.hidden){e.preventDefault();return dismiss()}
+    if(!['ArrowUp','ArrowDown'].includes(e.key))return;
+    if(list.hidden){open=true;updateCards()}
+    const n=list.children.length;
+    if(!n)return;
+    e.preventDefault();
+    selected=e.key==='ArrowDown'?(selected+1)%n:selected<=0?n-1:selected-1;
+    Array.from(list.children).forEach((el,i)=>el.setAttribute('aria-selected',String(i===selected)));
+    const option=list.children[selected];
+    searchInput.setAttribute('aria-activedescendant',option.id);
+    option.scrollIntoView({block:'nearest'});
+  });
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!list.hidden)list.children[Math.max(0,selected)]?.click();
+  });
 
   clearButton?.addEventListener('click', () => {
     searchInput.value = '';
@@ -47,6 +141,7 @@
 
   filters.forEach((filter) => {
     filter.addEventListener('click', () => {
+      open = true;
       activeFilter = filter.dataset.filter || 'todos';
 
       filters.forEach((button) => {
