@@ -52,6 +52,20 @@
     searchInput.setAttribute('aria-expanded','false');
     searchInput.removeAttribute('aria-activedescendant');
   }
+  function searchTerms(row) {
+    const related = {
+      'as-celeiro':'reproducao animal animais cria cruzamento estabulo curral procriacao',
+      'as-reproducao':'reproducao animal animais cria cruzamento celeiro curral filhote procriacao',
+      'as-produtos':'reproducao animal animais estabulo leite ovos',
+      'as-cavalos':'cavalo animal animais estabulo celeiro',
+      'as-estufa':'plantio cultivo agricultura horta plantacao',
+      'as-colheita':'plantio cultivo agricultura horta plantacao estufa'
+    };
+    const name = row.nome || row.titulo || '';
+    return [name,row.subtitulo,row.descricao,row.conselho,row.notaMargem,row.tags,row.destaques,
+      row.materiais?.map?.(m=>m.nome||m),row.resultado?.nome,row.drop?.nome,related[row.id],
+      /^sono comunitário$/i.test(name) ? 'cama dormir noite descanso ronco' : ''].flat().join(' ');
+  }
   async function loadIndex() {
     if (started) return;
     started = true;
@@ -82,7 +96,7 @@
         const name = row?.nome || row?.titulo;
         if (!name || !row.id || /de exemplo$/i.test(name)) return [];
         return [{name,href:card.href+'#'+encodeURIComponent(row.id),
-          terms:normalize([name,row.subtitulo,row.tags,row.destaques,row.materiais,row.resultado?.nome,row.descricao].flat().join(' '))}];
+          terms:normalize(searchTerms(row))}];
       }));
       updateCards();
     }));
