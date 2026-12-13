@@ -498,6 +498,26 @@
     .wiki-category-menu li a.wiki-category-menu-link {display:block;box-sizing:border-box;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:none}
     .reading-leaf button.article-chip {font-family:inherit;cursor:pointer;color:#4a311c}
     .reading-leaf button.article-chip:is(:hover,:focus-visible,[aria-pressed=true]) {background:#623574;color:white;border-color:#48235d}
+    .topic-search {display:block;position:relative;flex:1 1 0;min-width:0}
+    .topic-search input[type=search] {padding:7px 2.25rem 7px .65rem;min-height:42px;height:100%}
+    .topic-search::after {content:"";position:absolute;right:.55rem;top:50%;transform:translateY(-50%);width:1.35rem;height:1.35rem;image-rendering:pixelated;pointer-events:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%23623714%22%20d%3D%22M4%200h1v1h-1zM5%200h1v1h-1zM6%200h1v1h-1zM7%200h1v1h-1zM8%200h1v1h-1zM9%200h1v1h-1zM2%201h1v1h-1zM3%201h1v1h-1zM10%201h1v1h-1zM11%201h1v1h-1zM1%202h1v1h-1zM12%202h1v1h-1zM1%203h1v1h-1zM12%203h1v1h-1zM0%204h1v1h-1zM13%204h1v1h-1zM0%205h1v1h-1zM13%205h1v1h-1zM0%206h1v1h-1zM13%206h1v1h-1zM0%207h1v1h-1zM13%207h1v1h-1zM0%208h1v1h-1zM13%208h1v1h-1zM1%209h1v1h-1zM12%209h1v1h-1zM1%2010h1v1h-1zM11%2010h1v1h-1zM12%2010h1v1h-1zM2%2011h1v1h-1zM3%2011h1v1h-1zM10%2011h1v1h-1zM11%2011h1v1h-1zM13%2011h1v1h-1zM4%2012h1v1h-1zM5%2012h1v1h-1zM6%2012h1v1h-1zM7%2012h1v1h-1zM8%2012h1v1h-1zM9%2012h1v1h-1zM11%2012h1v1h-1zM14%2012h1v1h-1zM12%2013h1v1h-1zM15%2013h1v1h-1zM13%2014h1v1h-1zM15%2014h1v1h-1zM14%2015h1v1h-1zM15%2015h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23efb329%22%20d%3D%22M4%202h1v1h-1zM5%202h1v1h-1zM6%202h1v1h-1zM7%202h1v1h-1zM8%202h1v1h-1zM9%202h1v1h-1zM3%203h1v1h-1zM10%203h1v1h-1zM2%204h1v1h-1zM11%204h1v1h-1zM2%205h1v1h-1zM11%205h1v1h-1zM2%206h1v1h-1zM11%206h1v1h-1zM2%207h1v1h-1zM11%207h1v1h-1zM2%208h1v1h-1zM11%208h1v1h-1zM3%209h1v1h-1zM10%209h1v1h-1zM4%2010h1v1h-1zM5%2010h1v1h-1zM6%2010h1v1h-1zM7%2010h1v1h-1zM8%2010h1v1h-1zM9%2010h1v1h-1zM12%2011h1v1h-1zM13%2012h1v1h-1zM14%2013h1v1h-1zM14%2014h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23b96b12%22%20d%3D%22M10%202h1v1h-1zM11%202h1v1h-1zM11%203h1v1h-1zM12%204h1v1h-1zM12%205h1v1h-1zM12%206h1v1h-1zM12%207h1v1h-1zM1%208h1v1h-1zM12%208h1v1h-1zM2%209h1v1h-1zM11%209h1v1h-1zM2%2010h1v1h-1zM3%2010h1v1h-1zM10%2010h1v1h-1zM4%2011h1v1h-1zM5%2011h1v1h-1zM6%2011h1v1h-1zM7%2011h1v1h-1zM8%2011h1v1h-1zM9%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23ffe575%22%20d%3D%22M4%201h1v1h-1zM5%201h1v1h-1zM6%201h1v1h-1zM7%201h1v1h-1zM8%201h1v1h-1zM9%201h1v1h-1zM2%202h1v1h-1zM3%202h1v1h-1zM2%203h1v1h-1zM1%204h1v1h-1zM1%205h1v1h-1zM1%206h1v1h-1zM1%207h1v1h-1zM12%2012h1v1h-1zM13%2013h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23fffbed%22%20d%3D%22M4%203h1v1h-1zM9%203h1v1h-1zM3%204h1v1h-1zM10%204h1v1h-1zM5%205h1v1h-1zM6%205h1v1h-1zM5%206h1v1h-1zM3%208h1v1h-1zM10%208h1v1h-1zM4%209h1v1h-1zM9%209h1v1h-1z%22%2F%3E%3C%2Fsvg%3E")}
+    .topic-tools select {flex:0 1 auto}
+    @media(max-width:55.99rem){
+      .category-break {display:none}
+      .wiki-category-page-left .wiki-category-identity {
+        box-sizing:border-box;width:84%;margin:0 0 0 10%;padding:0;
+        grid-template-columns:18% minmax(0,1fr);gap:2%;
+        height:clamp(3.3rem,15.5vw,5rem);transform:translateY(clamp(7px,2.6vw,13px));
+      }
+      .wiki-category-identity .wiki-category-title strong {font-size:clamp(.85rem,4.25vw,1.5rem);line-height:1.1;margin:0;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .wiki-category-identity .wiki-category-title > span {font-size:clamp(.6rem,2.85vw,.85rem);line-height:1.1;margin-top:2px;text-wrap:pretty}
+      .wiki-category-page-right .wiki-category-menu-heading {position:relative;top:-.45rem;justify-self:center;width:fit-content;max-width:94%;align-self:start}
+      .wiki-category-menu-heading small {display:block;line-height:1.2;letter-spacing:.05em}
+      .wiki-category-menu-heading h2 {margin:.25rem 0 0;font-size:clamp(1.35rem,6.5vw,1.65rem);line-height:1}
+      .topic-search input[type=search] {padding-left:.5rem;padding-right:2rem}
+      .topic-search::after {width:1.15rem;height:1.15rem;right:.45rem}
+      .wiki-category-menu .topic-tools select {width:clamp(4.8rem,24vw,7rem);font-size:clamp(12px,3.85vw,14px)}
+    }
     .topic-tools {display:flex;gap:6px;min-width:0}
     .topic-tools select {min-width:0;max-width:43%;font:inherit;font-size:14px;color:#472d19;background:#efe4bf;border:1px solid #947953;border-radius:6px}
     .book-extra {clear:both;break-inside:avoid;padding-top:.8em;color:#472d19}
@@ -623,7 +643,7 @@
       <section class="wiki-category-page wiki-category-page-left" aria-label="Conteúdo de ${escapeHtml(categoryMeta.title)}">
         <header class="wiki-category-identity">
           <span class="wiki-category-icon" aria-hidden="true">${categoryMeta.iconImage ? `<img src="${getSitePrefix()}${escapeHtml(categoryMeta.iconImage)}" alt="">` : escapeHtml(categoryMeta.icon)}</span>
-          <span class="wiki-category-title">${categoryMeta.eyebrow ? `<small>${escapeHtml(categoryMeta.eyebrow)}</small>` : ''}<strong>${escapeHtml(categoryMeta.title)}</strong><span>${(categoryMeta.descriptionLines || [categoryMeta.description]).map(line => escapeHtml(line)).join('<br>')}</span></span>
+          <span class="wiki-category-title">${categoryMeta.eyebrow ? `<small>${escapeHtml(categoryMeta.eyebrow)}</small>` : ''}<strong>${escapeHtml(categoryMeta.title)}</strong><span>${(categoryMeta.descriptionLines || [categoryMeta.description]).map(line => escapeHtml(line)).join(' <br class="category-break">')}</span></span>
         </header>
         <div class="wiki-category-reading"><div class="reading-leaf">${renderEntry(activeEntry)}${authorNote(activeEntry)}</div>
           <nav class="reading-controls" aria-label="Páginas do artigo" hidden><button type="button">← Voltar</button><span aria-live="polite"></span><button type="button">Continuar lendo →</button></nav>
@@ -632,11 +652,12 @@
       <aside class="wiki-category-page wiki-category-page-right">
         <header class="wiki-category-menu-heading"><small>Índice da categoria</small><h2>Menu</h2></header>
         <nav class="wiki-category-menu" style="grid-template-rows:auto minmax(0,1fr) auto;row-gap:.45rem" aria-label="Conteúdos de ${escapeHtml(categoryMeta.title)}">
-          <div class="topic-tools"><input type="search" aria-label="Pesquisar neste livro" placeholder="Pesquisar neste livro…" style="display:block;box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:16px;color:#472d19;background:#fff6d880;border:1px solid #947953;border-radius:6px;padding:7px 12px"><select aria-label="Filtrar por assunto"><option value="">Assuntos</option></select></div>
+          <div class="topic-tools"><label class="topic-search"><input type="search" aria-label="Pesquisar neste livro" placeholder="Pesquisar neste livro…" style="display:block;box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:16px;color:#472d19;background:#fff6d880;border:1px solid #947953;border-radius:6px"></label><select aria-label="Filtrar por assunto"><option value="">Assuntos</option></select></div>
           <div data-results style="display:contents"></div>
         </nav>
       </aside>
     </article></div>`;
+    updateSearchHint();
     const field = root.querySelector('input[type=search]');
     root.querySelectorAll('[data-related]').forEach(link=>link.onclick=event=>{
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -874,6 +895,11 @@
 
   window.addEventListener('ethercraft:auth-changed', syncAdminState);
   window.addEventListener('resize', syncBookScale, { passive: true });
+  function updateSearchHint() {
+    const search = root.querySelector('.topic-search input');
+    if (search) search.placeholder = desktopBookMedia.matches ? 'Pesquisar neste livro…' : 'Pesquisar';
+  }
+  desktopBookMedia.addEventListener?.('change', updateSearchHint);
   desktopBookMedia.addEventListener?.('change', syncBookScale);
   window.EtherCraftWiki = { refreshAdmin: syncAdminState, reload: loadEntries };
   loadEntries().then(syncAdminState);
