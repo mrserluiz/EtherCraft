@@ -91,3 +91,42 @@
     min-height: 70vh;
   }
 }
+
+/* Portal do reino */
+.site-header {overflow:hidden}
+.brand-logo {position:relative;z-index:2}
+.realm-sky {position:absolute;bottom:0;left:0;width:40%;height:92%;pointer-events:none}
+.realm-sky.east {left:auto;right:0;transform:scaleX(-1)}
+.hero {position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 105%,#dac3ff38,transparent 67%)}
+.hero-content {position:relative;z-index:1}
+.realm-hills {position:absolute;inset:auto 0 0;width:100%;height:37%;pointer-events:none;z-index:-1}
+.zio-greet {position:absolute;right:0;bottom:0;z-index:3;display:block;width:23rem;height:15rem;color:#381c4c;text-decoration:none;perspective:800px;animation:peek-in .8s ease-out both}
+.zio-talk {position:absolute;right:12rem;bottom:8.3rem;background:#fff4d9;border:3px solid #371a4a;box-shadow:inset 0 -4px #dfc18d,0 4px #301b49aa;padding:.75rem .9rem 1rem;line-height:1.45;font-size:.9rem;border-radius:12px;white-space:nowrap}
+.zio-talk:after {content:"";position:absolute;right:-9px;top:46%;background:#fff4d9;width:14px;height:14px;transform:rotate(45deg);border:solid #371a4a;border-width:3px 3px 0 0}
+.zio-talk b {color:#85298f;display:block;font-size:.75rem;letter-spacing:.08em}
+.zio-talk small {display:block;color:#673187;margin-top:.26rem}
+.zio-greet:hover .zio-talk,.zio-greet:focus-visible .zio-talk {background:#fff9eb;box-shadow:inset 0 -4px #dfc18d,0 0 20px #ffca6880}
+.zio-model,.zb {position:absolute;transform-style:preserve-3d}
+.zio-model {--skin:url(data:image/png;base64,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);font-size:11px;bottom:-2em;right:-1.7em;width:16em;height:24em;transform:rotateZ(-13deg) rotateY(-22deg) rotateX(-5deg);transform-origin:50% 80%;pointer-events:none}
+.zb {width:var(--w);height:var(--h);transform-origin:50% 1.6em}
+.zb i {position:absolute;display:block;inset:0;background-image:var(--skin);background-size:64em 64em;image-rendering:pixelated;backface-visibility:hidden;transform:translateZ(var(--r))}
+.zb i:nth-child(2){transform:rotateY(180deg) translateZ(var(--r));filter:brightness(.75)}
+.zb i:nth-child(3),.zb i:nth-child(4){width:calc(2 * var(--r));left:calc(50% - var(--r));transform:rotateY(90deg) translateZ(calc(var(--w) / 2));filter:brightness(.76)}
+.zb i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--w) / 2));filter:brightness(.9)}
+.zb i:nth-child(5),.zb i:nth-child(6){height:calc(2 * var(--r));top:calc(50% - var(--r));transform:rotateX(90deg) translateZ(calc(var(--h) / 2))}
+.zb i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--h) / 2));filter:brightness(.76)}
+.zb.head {transform:rotateY(-6deg) rotateX(4deg)}
+
+.zb.wave {animation:hello-zio 7s ease-in-out infinite}
+.zio-greet:hover .wave {animation:hello-zio 2.8s ease-in-out infinite}
+@keyframes hello-zio {0%,45%,100%{transform:rotateZ(18deg) rotateX(12deg)}10%,22%,34%{transform:rotateZ(145deg) rotateX(24deg)}16%,28%{transform:rotateZ(118deg) rotateX(24deg)}}
+@keyframes peek-in {from{transform:translateX(110%)}to{transform:translateX(0)}}
+@media(max-width:80rem){.hero{padding-bottom:14rem}.zio-greet{transform-origin:bottom right;scale:.85}}
+@media(max-width:40rem){.realm-sky{width:33%;height:70%}.hero{padding:3rem 0 12rem}.zio-greet{scale:.72}.realm-hills{height:24%}}
+@media(prefers-reduced-motion:reduce){.zio-greet,.zio-greet .wave,.zio-greet:hover .wave{animation:none}.zb.wave{transform:rotateZ(131deg) rotateX(22deg)}}
+
+.zb i {background-position:var(--uv);background-repeat:no-repeat}
+.zb.layer {scale:1.055;pointer-events:none}
+.zb.head.layer{scale:1.095;transform-origin:center}
+.zb.head{transform-origin:center}
+@media(max-width:360px){.zio-greet{scale:.64}}
