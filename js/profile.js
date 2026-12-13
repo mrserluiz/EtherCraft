@@ -226,13 +226,38 @@ function renderAvatarOptions() {
   avatarPhotoEmpty.hidden = PHOTO_AVATARS.length > 0;
 }
 
+function shortProfileName(name) {
+  const chars = typeof Intl.Segmenter === 'function'
+    ? Array.from(new Intl.Segmenter('pt-BR', {granularity:'grapheme'}).segment(name), part => part.segment)
+    : Array.from(name);
+  return chars.length > 25 ? chars.slice(0,25).join('') + '...' : name;
+}
+
+function fitProfileName() {
+  if (!nameText.clientWidth) return;
+  nameText.style.fontSize = '';
+  const max = parseFloat(getComputedStyle(nameText).fontSize);
+  if (nameText.scrollWidth > nameText.clientWidth) {
+    const size = Math.floor(max * (nameText.clientWidth - 2) / nameText.scrollWidth);
+    nameText.style.fontSize = Math.max(14, size) + 'px';
+  }
+}
+const nameObserver = new ResizeObserver(fitProfileName);
+nameObserver.observe(profileIdentity);
+document.fonts.ready.then(fitProfileName);
+document.fonts.addEventListener('loadingdone', fitProfileName);
+
 function renderUser(user) {
   const isAdmin = currentProfile?.role === 'admin';
 
   if (adminLink) adminLink.hidden = !isAdmin;
   profileIdentity?.classList.toggle('is-admin', isAdmin);
 
-  nameText.textContent = currentProfile?.nome || user.displayName || 'Jogador';
+  const fullName = currentProfile?.nome || user.displayName || 'Jogador';
+  nameText.title = fullName;
+  nameText.setAttribute('aria-label',fullName);
+  nameText.textContent = shortProfileName(fullName);
+  requestAnimationFrame(fitProfileName);
   minecraftNameText.textContent = `Minecraft: ${currentProfile?.minecraftNick || '—'}`;
   emailText.textContent = user.email || '';
   verificationText.textContent = user.emailVerified ? 'E-mail verificado ✓' : 'E-mail ainda não verificado';
