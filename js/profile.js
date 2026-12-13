@@ -266,11 +266,14 @@ function renderUser(user) {
   if(discordInput) discordInput.value = currentProfile?.discordId || '';
   const badges = document.getElementById('journey-badges');
   if(badges){
-    const milestones = [['✉','E-mail verificado',user.emailVerified],['⛏','Nome no jogo',currentProfile?.minecraftNick],['★','Primeiro favorito',currentProfile?.favoritos?.length]];
+    const milestones = [['paper','E-mail verificado',user.emailVerified],['pickaxe','Nome no jogo',currentProfile?.minecraftNick],['star','Primeiro favorito',currentProfile?.favoritos?.length]];
     badges.replaceChildren(...milestones.map(([icon,title,earned])=>{
       const item=document.createElement('span');
       item.className=earned?'earned':'locked';
-      item.textContent=icon+' '+title;
+      const sprite=document.createElement('i');
+      sprite.className='game-icon game-icon--'+icon;
+      sprite.setAttribute('aria-hidden','true');
+      item.append(sprite,' '+title);
       item.title=earned?'Conquistado':'Pendente';
       item.setAttribute('aria-label',title+' — '+item.title);
       return item;
