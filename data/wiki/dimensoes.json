@@ -7,10 +7,14 @@
     "icone": "🔥",
     "descricao": "O ar treme antes mesmo de você enxergar a lava. No Purgatório, também chamado de Heat Realm ou Reino Infernal, pare na saída do portal e anote as coordenadas. Procure terreno firme antes de avançar. Leve blocos para cobrir fendas, comida e uma poção de resistência ao fogo.",
     "destaques": [
+      "Dimensões",
+      "Purgatório"
+    ],
+    "conselho": "Marque com uma seta o lado da ponte que leva de volta. Duas margens de lava se parecem demais quando a gente está com pressa.",
+    "tags": [
       "Heat Realm",
       "Infernal Realm"
-    ],
-    "conselho": "Marque com uma seta o lado da ponte que leva de volta. Duas margens de lava se parecem demais quando a gente está com pressa."
+    ]
   },
   {
     "id": "portal-purgatorio",
@@ -20,10 +24,14 @@
     "icone": "🔥",
     "descricao": "No mundo principal, erga uma moldura retangular em pé, como a do Nether. Use blocos de fungos do Nether vermelhos em toda a moldura. Deixe o centro livre e use a pederneira na face interna da base. Quando a passagem se abrir, atravesse.",
     "destaques": [
+      "Portais",
+      "Purgatório"
+    ],
+    "conselho": "Confira o nome do material. Tijolos do Nether e fungos soltos não servem para a moldura.",
+    "tags": [
       "AeternumCustomPortal",
       "Pederneira"
-    ],
-    "conselho": "Confira o nome do material. Tijolos do Nether e fungos soltos não servem para a moldura."
+    ]
   },
   {
     "id": "frost-realm",
@@ -33,6 +41,10 @@
     "icone": "❄️",
     "descricao": "No Frost Realm, a neve pode esconder o caminho que você acabou de percorrer. Antes de se afastar do portal, marque a saída com blocos de cor forte. Na tempestade, avance só até onde ainda consiga ver a marca anterior. Guarde comida e material para erguer um abrigo.",
     "destaques": [
+      "Dimensões",
+      "Reino Gelado"
+    ],
+    "tags": [
       "Frost Realm",
       "Nevascas"
     ]
@@ -45,10 +57,14 @@
     "icone": "❄️",
     "descricao": "Traga quartzo do Nether para a viagem. No mundo principal, monte um retângulo vertical de gelo azul com o centro vazio. Mire na abertura e arremesse o quartzo através dela. Espere o portal se formar antes de entrar.",
     "destaques": [
+      "Portais",
+      "Reino Gelado"
+    ],
+    "conselho": "No EtherCraft usamos gelo azul. Gelo comum, gelo compactado e pedra luminosa não ativam esta passagem.",
+    "tags": [
       "Gelo azul",
       "Quartzo do Nether"
-    ],
-    "conselho": "No EtherCraft usamos gelo azul. Gelo comum, gelo compactado e pedra luminosa não ativam esta passagem."
+    ]
   },
   {
     "id": "regresso-portal",
@@ -59,8 +75,12 @@
     "descricao": "Ao atravessar, procure a moldura de retorno perto do ponto de chegada. Uma passagem próxima pode ser reaproveitada. Anote as coordenadas antes de partir e preserve a moldura. Para voltar, atravesse o portal de retorno em vez de tentar abrir outro dentro do reino.",
     "destaques": [
       "Portais",
-      "Retorno"
+      "Dimensões"
     ],
-    "notaMargem": "O Mestre da Forja me emprestou uma bússola. Anotei as coordenadas mesmo assim. Agora só falta lembrar em que baú deixei a bússola."
+    "notaMargem": "O Mestre da Forja me emprestou uma bússola. Anotei as coordenadas mesmo assim. Agora só falta lembrar em que baú deixei a bússola.",
+    "tags": [
+      "Portais",
+      "Retorno"
+    ]
   }
 ]
