@@ -1,3 +1,35 @@
 [
-  {"id":"mecanicas-gerais","titulo":"Mecânicas do EtherCraft","subtitulo":"Sistemas do servidor","icone":"🧬","imagem":"","descricao":"Área para documentar progressão, agricultura, encantamentos, sistemas próprios e outras mecânicas especiais do EtherCraft.","destaques":["Progressão","Sistemas","Guias"]}
+  {
+    "id": "caldeirao-da-taverna",
+    "titulo": "Bebidas no caldeirão",
+    "subtitulo": "Caderno da Taverna • I",
+    "icone": "🍺",
+    "descricao": "Na minha taverna, a primeira ferramenta do aprendiz é um relógio. Encha o caldeirão com água e acenda uma fogueira por baixo. Use cada ingrediente da receita no caldeirão. Para consultar o tempo de preparo, use o relógio nele. Quando chegar a hora, encha três frascos de vidro para recolher toda a bebida.",
+    "conselho": "Confira se a receita termina aqui ou se ainda pede destilação ou envelhecimento.",
+    "destaques": [
+      "Caldeirão",
+      "Relógio",
+      "Frascos"
+    ],
+    "fonte": "https://breweryx.breweryteam.dev/docs/gameplay/brewing/",
+    "imagem": "",
+    "tema": "bebidas"
+  },
+  {
+    "id": "envelhecimento-em-barril",
+    "titulo": "Envelhecimento em barril",
+    "subtitulo": "Caderno da Taverna • II",
+    "icone": "🪵",
+    "descricao": "Algumas bebidas precisam repousar. Confira a madeira pedida na receita e guarde os frascos num barril próprio para envelhecimento. Na contagem da adega, um dia do jogo vale um ano. Se a receita pedir três anos, retire os frascos depois de três dias do jogo.",
+    "conselho": "Anote a data de retirada. A madeira errada ou o tempo em excesso podem estragar a bebida.",
+    "notaMargem": "O Velho Aventureiro escreveu “abrir quando eu voltar”. Já faz sete anos que ele saiu pra buscar pão.",
+    "destaques": [
+      "Bebidas",
+      "Madeira",
+      "Tempo"
+    ],
+    "fonte": "https://breweryx.breweryteam.dev/docs/gameplay/aging/",
+    "imagem": "",
+    "tema": "bebidas"
+  }
 ]
