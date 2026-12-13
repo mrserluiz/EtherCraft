@@ -56,7 +56,7 @@
   <link rel="stylesheet" href="css/reset.css?v=20260604-5" />
   <link rel="stylesheet" href="css/base.css?v=20260926-fontpt1" />
   <link rel="stylesheet" href="css/components.css?v=20260604-5" />
-  <link rel="stylesheet" href="css/pages/home.css?v=20261213-zio3" />
+  <link rel="stylesheet" href="css/pages/home.css?v=20261213-zio4" />
 
   <script type="application/ld+json">
   {
@@ -195,6 +195,12 @@
 (() => {
   const zio = document.querySelector('.zio-greet');
   const bubble = zio.querySelector('.zio-talk');
+  const motion = document.createElement('button');
+  motion.type = 'button';
+  motion.textContent = '▶ Ver aceno';
+  motion.className = 'zio-motion';
+  zio.after(motion);
+  motion.onclick = () => zio.classList.add('motion-on');
   const greet = () => zio.classList.add('greeted');
   bubble.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') greet(); });
   zio.addEventListener('pointerdown', greet);
@@ -205,7 +211,10 @@
     const size = Math.min(1.3,(width-12)/384,innerHeight/510);
     const room = width-actions.getBoundingClientRect().right;
     const limit = width > 1280 ? Math.max(.58,room/384) : .80;
-    zio.style.setProperty('--zio-size',Math.min(size,limit));
+    const bottom = actions.getBoundingClientRect().bottom + scrollY;
+    const available = Math.max(.45,(innerHeight-bottom-6)/268);
+    const ratio = Math.min(size,limit,room >= 384*Math.min(size,limit) ? 1.3 : available);
+    for (const el of [zio,motion]) el.style.setProperty('--zio-size',ratio);
   }
   function follow() {
     zio.classList.toggle('is-away',scrollY > innerHeight * .36);
