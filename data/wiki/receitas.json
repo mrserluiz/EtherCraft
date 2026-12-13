@@ -325,7 +325,7 @@
     ],
     "resultado": {
       "nome": "Berrante de Cavalo",
-      "icone": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/goat_horn.png"
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAABvUExURUpIRoF+djcuLykoJGZkYFZISmZkXnAPGWsNF1hYWGUpMVoPF74wMGYLFW0PGW0OGY8VGGwSF8AyMrkuLqMXFqQZGG0PFEhJRKUZGLswMDYvL2YACKOklIF+dEI+PTYyMU4PFkI+O2RlXmcACAAAAK3Ue8UAAAAldFJOU////////////////////////////////////////////////wA/z0JPAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAGXRFWHRTb2Z0d2FyZQBQYWludC5ORVQgNS4xLjEyEwFHdAAAALhlWElmSUkqAAgAAAAFABoBBQABAAAASgAAABsBBQABAAAAUgAAACgBAwABAAAAAgAAADEBAgARAAAAWgAAAGmHBAABAAAAbAAAAAAAAABgAAAAAQAAAGAAAAABAAAAUGFpbnQuTkVUIDUuMS4xMgAAAwAAkAcABAAAADAyMzABoAMAAQAAAAEAAAAFoAQAAQAAAJYAAAAAAAAAAgABAAIABAAAAFI5OAACAAcABAAAADAxMDAAAAAA2aealcm3C18AAACBSURBVChTjc3rDoIwDAXgrUVLFe+giDpvff9ntAcXQvjFyZLlfGnaYJPMgoDkCgiRmOMgDsWCaDkCKaPqap07oNpsd/tD7oDjqW6ac98uvsGkvZYiiiWhYwe7yf2hmvw20R8qr8kfpTzRPkkLJwz08DJmen869g74Yj978APGMfsBYMkZ4Y1IL/IAAAAASUVORK5CYII="
     },
     "descricao": "Ponha 1 laço no centro e 1 chifre de cabra logo abaixo. As oito variantes de chifre servem. Toque para chamar o cavalo e, depois da recarga, toque de novo para guardá-lo.",
     "destaques": [
@@ -386,14 +386,379 @@
   },
   {
     "id": "corte-papoula",
-    "titulo": "Graveto de papoula",
+    "titulo": "1 graveto por planta",
     "tema": "geral",
     "subtitulo": "Oficina do reino",
     "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/stick.png",
-    "descricao": "Coloque uma papoula no cortador de pedra e escolha o graveto na saída. Guarde algumas flores para o jardim do Fazendeiro!",
+    "descricao": "No cortador de pedra, escolha uma destas opções para obter 1 graveto por unidade: cogumelo marrom, cogumelo vermelho, fungo carmesim, fungo distorcido, grama baixa, samambaia, grama seca baixa, arbusto, arbusto seco, dente-de-leão, papoula, orquídea azul, alho-silvestre (allium), flor silvestre azul (azure bluet), tulipa vermelha, tulipa laranja, tulipa branca, tulipa rosa, margarida, centáurea ou lírio-do-vale.",
     "destaques": [
       "Cortador de pedra",
-      "Flores"
+      "Plantas",
+      "Gravetos"
+    ]
+  },
+  {
+    "id": "espada-de-elite-de-cobre",
+    "titulo": "Espada de Elite de Cobre",
+    "tema": "geral",
+    "ingredientes": {
+      "copper_ingot": {
+        "nome": "Barra de cobre",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/copper_ingot.png",
+        "quantidade": 1
+      },
+      "copper_nugget": {
+        "nome": "Pepita de cobre",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/copper_nugget.png",
+        "quantidade": 1
+      },
+      "copper_sword": {
+        "nome": "Espada de cobre",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/copper_sword.png",
+        "quantidade": 1
+      }
+    },
+    "grade": [
+      null,
+      "copper_ingot",
+      null,
+      "copper_nugget",
+      "copper_sword",
+      "copper_nugget",
+      null,
+      "copper_ingot",
+      null
+    ],
+    "resultado": {
+      "nome": "Espada de Elite de Cobre",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABQElEQVR4AZySPUsDQRCGZ69REkRTWAgXMFYW/gCxUhFrSWFhI/4AQSvxF1jaaClqayE2NgpqZSuIgmAR0RALwSSEC0l1uWdhj72QvXzByy4z8z4zOzlPRvhtL/ih0dAAjKe3j4J+g7YMBTDmj+PDeO6BAbZ5fv9IistLclf6UwMBXGbG6AtIMycAFCKCiDtiWbzZHpu8kZ6AwsJkRtYL08Id7a4tysHOlmDO5OfiNxujOTXg8q2sSvUmS9EQkpiurm+Ec+/knJwi3i0NIAgERZvVEMybxQ15ebon7VQMMBU/tUA+/wNhIjpHUGd3PAnAqp8LV/ycXLx+C1/ZTHaMmlTFAMyzE+Ny9l6Rr0ZLRU9RBhItN3RRPDaO8lNZeShXtdlV3CuuJ+AvpBud7SIzBacdt+8exudK1Y4l7mlmCjsAAAD//+PECb4AAAAGSURBVAMA61Srko9bvHEAAAAASUVORK5CYII="
+    },
+    "descricao": "Coloque a espada de cobre no centro, com uma barra de cobre acima e outra abaixo. Ponha uma pepita de cobre de cada lado.",
+    "destaques": [
+      "Bancada",
+      "Cobre"
+    ]
+  },
+  {
+    "id": "machado-de-batalha-de-cobre",
+    "titulo": "Machado de Batalha de Cobre",
+    "tema": "geral",
+    "ingredientes": {
+      "copper_ingot": {
+        "nome": "Barra de cobre",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/copper_ingot.png",
+        "quantidade": 1
+      },
+      "copper_axe": {
+        "nome": "Machado de cobre",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/copper_axe.png",
+        "quantidade": 1
+      }
+    },
+    "grade": [
+      null,
+      "copper_ingot",
+      "copper_ingot",
+      null,
+      "copper_axe",
+      "copper_ingot",
+      null,
+      null,
+      null
+    ],
+    "resultado": {
+      "nome": "Machado de Batalha de Cobre",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABh0lEQVR4AZSSPUsDQRCGJxcQiYqmsEvEGEELf4DY+IHYCpLKRlLYKWgl+gO01EIrCWJvI2hjoYjgL1DQIioaImKRIiiKCfGeOSfckUOS497du919n52ZXUf+eRZGEjW/wpaGAsy0d3oh6PXjWw5vCpGmAJgxoeejfZmbGJOzx3c1M2cyWGgETN5tr8vny4Nszo7LTKq3xhhKdceEiPhGDo0Juu1sY7HkgH4CiVarcl0s6b81AYCRV3YPZOP4UjATxc5SViOpRqOajj+lAACq5cwiQAa5z+eZFqLkw/oGAEYWoMpPReuAeSidphayPD2qEFIV9wkA/OapRLzW39UumdwJYYtBXI+sZefptJgBgI66DeFNJuJyXijJU/krwh1w4e6M9/ZlFuvH2wDAzFFdvZXV7Fm8lnoMr255P39tAEDYg51telTujnp5WAeUnG1nKzRzCsCIyDl3WyTnupnz53gxIcAIM3KgJ3s6xJ8zEyYW+2Xj1msElrMNttI7hGfXk4q3YmbtLwAAAP//qKcO0AAAAAZJREFUAwCADtWSs+szbQAAAABJRU5ErkJggg=="
+    },
+    "descricao": "Coloque o machado de cobre no centro. Use três barras de cobre, uma acima, uma à direita e uma no canto superior direito.",
+    "destaques": [
+      "Bancada",
+      "Cobre"
+    ]
+  },
+  {
+    "id": "martelo-de-cobre",
+    "titulo": "Martelo de Cobre",
+    "tema": "geral",
+    "ingredientes": {
+      "copper_ingot": {
+        "nome": "Barra de cobre",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/copper_ingot.png",
+        "quantidade": 1
+      },
+      "stick": {
+        "nome": "Graveto",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/stick.png",
+        "quantidade": 1
+      }
+    },
+    "grade": [
+      "copper_ingot",
+      "copper_ingot",
+      "copper_ingot",
+      "copper_ingot",
+      "stick",
+      "copper_ingot",
+      null,
+      "stick",
+      null
+    ],
+    "resultado": {
+      "nome": "Martelo de Cobre",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABD0lEQVR4AaSPvWpCQRBG58YqCVjENibpJBBIlSbNhhR5iySdZR4mpZ36FhaCFiJYiYoKFoqW2ghqqfdcmOv1Z/zBhY9dduecmb2SC9dJgt+X+yXZ1+uoAPDv610I523JQQEAYOLNSaPT3SsxBVG4mMvIx3daECHkTScxBVoA/PmTltunVJBtiSnINkfef6Eir88p8WIx9QV7vb3+jimgUiXjalHmw57M+l3RiXgnBwUuebd8jF8LkyBReFIrBXc0MAXAD/Eb8YtI+J0obE6gcHk4kcF04VHoiwIJ03DmjuxMAOySCYnCFBJAwlmzIXD+n3Vs7ayF1h4KgJ3R2YK5DwXndgYmoSDfGnmnjg2oWQEAAP//03IpOwAAAAZJREFUAwDfx44htdzn/wAAAABJRU5ErkJggg=="
+    },
+    "descricao": "Preencha a primeira linha com barras de cobre. Na segunda, coloque um graveto entre duas barras. Complete com outro graveto no centro da última linha.",
+    "destaques": [
+      "Bancada",
+      "Cobre"
+    ]
+  },
+  {
+    "id": "maca-de-cobre",
+    "titulo": "Maça de Cobre",
+    "tema": "geral",
+    "ingredientes": {
+      "copper_nugget": {
+        "nome": "2 × Pepita de cobre",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/copper_nugget.png",
+        "quantidade": 2
+      },
+      "copper_ingot": {
+        "nome": "Barra de cobre",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/copper_ingot.png",
+        "quantidade": 1
+      },
+      "stick": {
+        "nome": "Graveto",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/stick.png",
+        "quantidade": 1
+      }
+    },
+    "grade": [
+      "copper_nugget",
+      "copper_ingot",
+      "copper_nugget",
+      "copper_nugget",
+      "stick",
+      "copper_nugget",
+      null,
+      "stick",
+      null
+    ],
+    "resultado": {
+      "nome": "Maça de Cobre",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABG0lEQVR4AZxRu2oCURA9a5UiKWKZkJAyICR9AoKN4C9oJYqfIP6EPyBYWPgNdhailoIiamWhYrkiCJbrnKuj7Oo+dNnZuTPMeczdGKI/jowyJF3eKAQEOb3cH+qZHyJNzQMjjMCZVssguDZcoLO0obWASYQwAtiDLmb2TuaB5EfcVbMZRGBsq3Iln8V3/Bla6zpBBL7KdMJ1whxYhdYIXuXS76dx0hiviLcCHXDCewfs6Z3w7EtQTLw5zXQC/80+6ERtay1gS+L2XyD46+UJ9cmaMxw066htabInCdcEBKfeX9FebRiWmTp+eGYcq9PXtQLBqiwEV8MnjCudCQj2UXYBvIUhIPheZSWKEfyI8plgvt2b2466swI1HwAAAP//XXFVFgAAAAZJREFUAwB6Zo/9ga2WIQAAAABJRU5ErkJggg=="
+    },
+    "descricao": "Ponha uma barra de cobre no topo da coluna central e dois gravetos abaixo dela. Use 8 pepitas de cobre, duas em cada casa lateral das duas primeiras linhas.",
+    "destaques": [
+      "Bancada",
+      "Cobre"
+    ]
+  },
+  {
+    "id": "cacto",
+    "titulo": "Cacto",
+    "tema": "geral",
+    "ingredientes": {
+      "cactus_flower": {
+        "nome": "Flor de cacto",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/block/cactus_flower.png",
+        "quantidade": 1
+      }
+    },
+    "grade": [
+      null,
+      null,
+      null,
+      null,
+      "cactus_flower",
+      null,
+      null,
+      null,
+      null
+    ],
+    "resultado": {
+      "nome": "Cacto",
+      "icone": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/cactus.png"
+    },
+    "descricao": "Coloque uma flor de cacto no centro da bancada para obter um cacto.",
+    "destaques": [
+      "Bancada",
+      "Plantas"
+    ]
+  },
+  {
+    "id": "receitas-da-taverna",
+    "titulo": "Receitas da Taverna",
+    "tema": "geral",
+    "ingredientes": {
+      "potion": {
+        "nome": "Frasco de água",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/potion.png",
+        "quantidade": 1
+      },
+      "book": {
+        "nome": "Livro",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/book.png",
+        "quantidade": 1
+      }
+    },
+    "grade": [
+      null,
+      "potion",
+      null,
+      null,
+      "book",
+      null,
+      null,
+      null,
+      null
+    ],
+    "resultado": {
+      "nome": "Receitas da Taverna",
+      "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/written_book.png"
+    },
+    "descricao": "Coloque um livro no centro e um frasco de água logo acima. O Mestre Taberneiro ensina a preparar as bebidas da taverna.",
+    "destaques": [
+      "Bancada",
+      "Livros"
+    ]
+  },
+  {
+    "id": "livro-de-receitas-aeternum",
+    "titulo": "Livro de Receitas Aeternum",
+    "tema": "geral",
+    "ingredientes": {
+      "wheat_seeds": {
+        "nome": "Sementes de trigo",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/wheat_seeds.png",
+        "quantidade": 1
+      },
+      "book": {
+        "nome": "Livro",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/book.png",
+        "quantidade": 1
+      }
+    },
+    "grade": [
+      null,
+      "wheat_seeds",
+      null,
+      null,
+      "book",
+      null,
+      null,
+      null,
+      null
+    ],
+    "resultado": {
+      "nome": "Livro de Receitas Aeternum",
+      "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/written_book.png"
+    },
+    "descricao": "Coloque sementes de trigo logo acima do livro central para obter o livro do Chef Viajante.",
+    "destaques": [
+      "Bancada",
+      "Livros"
+    ]
+  },
+  {
+    "id": "guia-das-estacoes-de-aeternum",
+    "titulo": "Guia das Estações de Aeternum",
+    "tema": "geral",
+    "ingredientes": {
+      "snowball": {
+        "nome": "Bola de neve",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/snowball.png",
+        "quantidade": 1
+      },
+      "book": {
+        "nome": "Livro",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/book.png",
+        "quantidade": 1
+      }
+    },
+    "grade": [
+      null,
+      "snowball",
+      null,
+      null,
+      "book",
+      null,
+      null,
+      null,
+      null
+    ],
+    "resultado": {
+      "nome": "Guia das Estações de Aeternum",
+      "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/written_book.png"
+    },
+    "descricao": "Coloque uma bola de neve acima do livro central para consultar o guia das estações.",
+    "destaques": [
+      "Bancada",
+      "Livros"
+    ]
+  },
+  {
+    "id": "guia-de-protecao-de-terrenos",
+    "titulo": "Guia de proteção de terrenos",
+    "tema": "geral",
+    "ingredientes": {
+      "wooden_shovel": {
+        "nome": "Pá de madeira",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/wooden_shovel.png",
+        "quantidade": 1
+      },
+      "book": {
+        "nome": "Livro",
+        "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/book.png",
+        "quantidade": 1
+      }
+    },
+    "grade": [
+      null,
+      "wooden_shovel",
+      null,
+      null,
+      "book",
+      null,
+      null,
+      null,
+      null
+    ],
+    "resultado": {
+      "nome": "How to Claim Land",
+      "icone": "https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/written_book.png"
+    },
+    "descricao": "Coloque uma pá de madeira acima do livro central. O guia em inglês explica como proteger terrenos e dar permissões.",
+    "destaques": [
+      "Bancada",
+      "Livros"
+    ]
+  },
+  {
+    "id": "corte-2-gravetos",
+    "titulo": "2 gravetos por planta",
+    "tema": "geral",
+    "subtitulo": "Oficina do reino",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/stick.png",
+    "descricao": "No cortador de pedra, escolha uma destas opções para obter 2 gravetos por unidade: flor-tocha, grama alta, samambaia grande, grama seca alta, girassol, lilás, roseira, peônia ou folha-gotejante grande.",
+    "destaques": [
+      "Cortador de pedra",
+      "Plantas",
+      "Gravetos"
+    ]
+  },
+  {
+    "id": "corte-3-gravetos",
+    "titulo": "3 gravetos por planta",
+    "tema": "geral",
+    "subtitulo": "Oficina do reino",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/stick.png",
+    "descricao": "No cortador de pedra, escolha uma destas opções para obter 3 gravetos por unidade: planta-jarro ou folha-gotejante pequena.",
+    "destaques": [
+      "Cortador de pedra",
+      "Plantas",
+      "Gravetos"
     ]
   }
 ]
