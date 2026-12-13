@@ -242,6 +242,7 @@
 .wiki-card-book span {
   position: absolute;
   top: 17%;
+  white-space: nowrap;
   left: 14%;
   right: 14%;
   color: #ffd928;
@@ -251,10 +252,11 @@
   line-height: 1;
   text-align: center;
   text-shadow: 2px 2px 0 #5a270e, 0 0 5px rgba(255,217,40,.55);
-  transform: rotate(-1deg);
+  transform: rotate(4deg) skewX(-8deg);
 }
-.wiki-card:hover .wiki-card-book img,
-.wiki-card:focus-visible .wiki-card-book img { transform: translateY(-4px) rotate(1deg) scale(1.035); filter: drop-shadow(0 17px 18px rgba(5,2,11,.5)); }
+.wiki-card-book { transition: transform var(--transition-smooth); }
+.wiki-card:hover .wiki-card-book,
+.wiki-card:focus-visible .wiki-card-book { transform: translateY(-4px) rotate(1deg) scale(1.035); filter: drop-shadow(0 17px 18px rgba(5,2,11,.5)); }
 
 .wiki-card-content {
   position: relative;
