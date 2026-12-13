@@ -297,5 +297,103 @@
       "Sem destilação",
       "Sem barril"
     ]
+  },
+  {
+    "id": "berrante-de-cavalo",
+    "titulo": "Berrante de Cavalo",
+    "tema": "geral",
+    "ingredientes": {
+      "L": {
+        "nome": "Laço",
+        "icone": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/lead.png"
+      },
+      "C": {
+        "nome": "Chifre de cabra",
+        "icone": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/goat_horn.png"
+      }
+    },
+    "grade": [
+      null,
+      null,
+      null,
+      null,
+      "L",
+      null,
+      null,
+      "C",
+      null
+    ],
+    "resultado": {
+      "nome": "Berrante de Cavalo",
+      "icone": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/goat_horn.png"
+    },
+    "descricao": "Ponha 1 laço no centro e 1 chifre de cabra logo abaixo. As oito variantes de chifre servem. Toque para chamar o cavalo e, depois da recarga, toque de novo para guardá-lo.",
+    "destaques": [
+      "Montarias",
+      "Bancada"
+    ],
+    "tags": [
+      "bode",
+      "cavalos"
+    ]
+  },
+  {
+    "id": "funil-de-cobre",
+    "titulo": "Funil de cobre",
+    "tema": "forja",
+    "ingredientes": {
+      "C": {
+        "nome": "Barra de cobre",
+        "icone": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/copper_ingot.png"
+      },
+      "B": {
+        "nome": "Baú",
+        "icone": "https://minecraft.wiki/images/Invicon_Chest.png?1cab7"
+      }
+    },
+    "grade": [
+      "C",
+      null,
+      "C",
+      "C",
+      "B",
+      "C",
+      null,
+      "C",
+      null
+    ],
+    "resultado": {
+      "nome": "Funil",
+      "icone": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/hopper.png"
+    },
+    "descricao": "Coloque 1 baú no centro. Use 5 barras de cobre nas laterais e abaixo do baú, como na figura. Guarde seu ferro para a próxima bigorna.",
+    "destaques": [
+      "Bancada",
+      "Cobre"
+    ]
+  },
+  {
+    "id": "corte-madeira",
+    "titulo": "Madeira no cortador de pedra",
+    "tema": "geral",
+    "subtitulo": "Oficina do reino",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/iron_axe.png",
+    "descricao": "Coloque tábuas no cortador de pedra e escolha a peça desejada. Com 1 tábua de acácia, faça 1 escada de acácia. Experimente também lajes, portas e cercas. As opções variam conforme a madeira.",
+    "destaques": [
+      "Cortador de pedra",
+      "Madeira"
+    ]
+  },
+  {
+    "id": "corte-papoula",
+    "titulo": "Graveto de papoula",
+    "tema": "geral",
+    "subtitulo": "Oficina do reino",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/stick.png",
+    "descricao": "Coloque uma papoula no cortador de pedra e escolha o graveto na saída. Guarde algumas flores para o jardim do Fazendeiro!",
+    "destaques": [
+      "Cortador de pedra",
+      "Flores"
+    ]
   }
 ]
