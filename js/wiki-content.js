@@ -342,7 +342,7 @@
     const title = key === 'lindisei' ? 'Conselho da Deusa Lindisei' : 'Conselho do ' + name.split(',')[0];
     const tip = entry.conselho ? `<p><strong>${title}</strong><br>${escapeHtml(entry.conselho)}</p>` : '';
     const note = entry.notaMargem ? `<p><em>À margem do livro — ${escapeHtml(entry.notaMargem)}</em></p>` : '';
-    return `<footer style="margin-top:1em;border-top:1px solid currentColor;padding-top:.6em;overflow-wrap:anywhere"><small>Por ${name}</small>${tip}${note}</footer>`;
+    return (tip || note) ? `<div class="reading-aside">${tip}${note}</div>` : "";
   }
 
   function renderEntry(entry) {
@@ -366,6 +366,83 @@
     const scale = frame.clientWidth / BOOK_WIDTH;
     book.style.setProperty('--wiki-book-scale', String(scale));
     frame.style.height = `${BOOK_HEIGHT * scale}px`;
+  }
+
+  let readingObserver;
+  const readingStyle = document.createElement('style');
+  readingStyle.textContent = `
+    .wiki-category-book {grid-template-rows:minmax(0,1fr)}
+    .wiki-category-book .wiki-category-page-left {min-height:0}
+    .wiki-category-page-left .wiki-category-reading {
+      display:grid;grid-template-rows:minmax(0,1fr) auto auto;min-width:0;overflow:hidden;
+      color:#53381f;overflow-wrap:anywhere;
+    }
+    .wiki-category-reading .reading-leaf {
+      height:100%;min-width:0;overflow:hidden;column-count:1;column-fill:auto;column-gap:24px;
+      line-height:1.5;scroll-behavior:auto;
+    }
+    .wiki-category-reading .reading-leaf .wiki-entry {
+      display:block;min-height:0;height:auto;max-height:none;overflow:visible;
+    }
+    .reading-leaf .wiki-entry-heading {margin-bottom:1rem;break-inside:avoid}
+    .reading-leaf .wiki-entry > :is(.article-image-box,.mob-image-box,.enchant-image-box) {
+      float:left;width:27%;margin:0 1rem .6rem 0;break-inside:avoid;
+    }
+    .reading-leaf .wiki-entry > .crafting-table {break-inside:avoid;margin:0 auto .75rem}
+    .reading-leaf .wiki-entry > :is(.article-copy,.recipe-copy,.mob-copy,.enchant-copy) {
+      display:block;max-height:none;height:auto;overflow:visible;width:auto;padding:0;
+    }
+    .reading-leaf .wiki-entry-continuation {display:none}
+    .reading-leaf :is(.article-chips,.wiki-entry-admin-actions,.mob-drop) {clear:both;break-inside:avoid}
+    .reading-leaf .wiki-entry {break-inside:auto}
+    .reading-aside {clear:both;padding-top:.75rem}
+    .reading-aside strong {display:block}
+    .reading-controls[hidden]{display:none}
+    .reading-signature {grid-row:3;border-top:1px solid #79573766;padding:.55rem 0 .25rem;text-align:right;font-size:.9em}
+    .reading-controls:not([hidden]) {display:flex;align-items:center;justify-content:space-between;gap:.3rem;padding:.35rem 0;flex-wrap:wrap;font-size:.85em}
+    .reading-controls button {font:inherit;color:inherit;background:#78502113;border:1px solid #78502166;border-radius:5px;padding:.35em .55em;cursor:pointer}
+    .reading-controls button:disabled {visibility:hidden}
+    @media(max-width:55.99rem){
+      .wiki-category-book {grid-template-rows:auto auto}
+      .wiki-category-book .wiki-category-page-left {grid-template-rows:auto clamp(24rem,63svh,38rem)}
+      .reading-leaf .wiki-entry > :is(.article-image-box,.mob-image-box,.enchant-image-box){float:none;width:100%;margin:0 auto .5rem;min-height:0;max-height:7rem}
+      .reading-leaf .wiki-entry img {max-height:7rem}
+    }`;
+  document.head.append(readingStyle);
+
+  function bindReading() {
+    readingObserver?.disconnect();
+    const area = root.querySelector('.wiki-category-reading');
+    if (!area) return;
+    const leaf = area.querySelector('.reading-leaf');
+    const signature = area.querySelector('.reading-signature');
+    const controls = area.querySelector('.reading-controls');
+    const [back,next] = controls.querySelectorAll('button');
+    let index = 0, total = 1;
+    function showPage() {
+      index = Math.max(0,Math.min(index,total-1));
+      leaf.scrollLeft = index * (leaf.clientWidth + 24);
+      back.disabled = index === 0;
+      next.disabled = index === total-1;
+      signature.style.visibility = next.disabled ? 'visible' : 'hidden';
+      controls.querySelector('span').textContent = (index+1) + ' / ' + total;
+    }
+    function measure() {
+      if (!area.isConnected || !leaf.clientWidth) return;
+      controls.hidden = true;
+      controls.hidden = leaf.scrollWidth <= leaf.clientWidth + 1;
+      total = Math.max(1,Math.round((leaf.scrollWidth+24)/(leaf.clientWidth+24)));
+      showPage();
+    }
+    back.onclick = () => { index--; showPage(); if (back.disabled) next.focus({preventScroll:true}); };
+    next.onclick = () => { index++; showPage(); if (next.disabled) back.focus({preventScroll:true}); };
+    if ('ResizeObserver' in window) {
+      readingObserver = new ResizeObserver(measure);
+      readingObserver.observe(area);
+    }
+    leaf.addEventListener('load',measure,true);
+    document.fonts?.ready.then(measure);
+    measure();
   }
 
   function bindBookScale() {
@@ -418,7 +495,9 @@
           <span class="wiki-category-icon" aria-hidden="true">${categoryMeta.iconImage ? `<img src="${getSitePrefix()}${escapeHtml(categoryMeta.iconImage)}" alt="">` : escapeHtml(categoryMeta.icon)}</span>
           <span class="wiki-category-title">${categoryMeta.eyebrow ? `<small>${escapeHtml(categoryMeta.eyebrow)}</small>` : ''}<strong>${escapeHtml(categoryMeta.title)}</strong><span>${(categoryMeta.descriptionLines || [categoryMeta.description]).map(line => escapeHtml(line)).join('<br>')}</span></span>
         </header>
-        <div class="wiki-category-reading">${renderEntry(activeEntry)}${authorNote(activeEntry)}</div>
+        <div class="wiki-category-reading"><div class="reading-leaf">${renderEntry(activeEntry)}${authorNote(activeEntry)}</div>
+          <nav class="reading-controls" aria-label="Páginas do artigo" hidden><button type="button">← Voltar</button><span aria-live="polite"></span><button type="button">Continuar lendo →</button></nav>
+          <div class="reading-signature">— ${escapeHtml(narrators[topicFor(activeEntry)][0])}</div></div>
       </section>
       <aside class="wiki-category-page wiki-category-page-right">
         <header class="wiki-category-menu-heading"><small>Índice da categoria</small><h2>Menu</h2></header>
@@ -441,6 +520,7 @@
     root.querySelectorAll('[data-edit-id]').forEach(button => button.addEventListener('click', () => openEditor(button.dataset.editId)));
     root.querySelectorAll('[data-delete-id]').forEach(button => button.addEventListener('click', () => deleteEntry(button.dataset.deleteId)));
     bindBookScale();
+    bindReading();
   }
 
   async function syncAdminState() {
