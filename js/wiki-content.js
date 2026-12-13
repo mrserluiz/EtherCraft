@@ -36,7 +36,7 @@
   let pendingUploads = 0;
   let savingEntry = false;
   let noticeTimer = null;
-  let menuPageIndex = null;
+  let menuPageIndex = null, menuPageCount=0;
 
   const BOOK_WIDTH = 1412;
   const BOOK_HEIGHT = 833;
@@ -62,7 +62,51 @@
     return [...new Set([...(Array.isArray(row.destaques)?row.destaques:[]),...extra]
       .map(x=>String(x).trim()).filter(Boolean).map(x=>foldSearch(x)==='relogio'?'Tempo':x))];
   }
-  const MENU_ITEMS_PER_PAGE = 7;
+  const MENU_ITEMS_PER_PAGE = 6;
+  let grouped=true;
+  const compareIndex=(a,b)=>String(a).localeCompare(String(b),'pt-BR',{sensitivity:'base',numeric:true});
+  function sectionOf(row) {
+    const id=String(row.id||'');
+    const title=foldSearch(row.titulo||row.nome||'');
+    const hint=foldSearch([row.tipo,row.categoria,row.subtitulo,row.tema].join(' '));
+    if(row.grupo)return String(row.grupo);
+    if(type==='receitas'){
+      if(/sopa|ensopado|comida|panqueca|bolo/.test(title))return 'Culinária';
+      if(/^(livro|guia|receitas da taverna)/.test(title))return 'Livros e guias';
+      if(id.startsWith('taverna-')||/cerveja|vinho|bebida|cafe|hidromel|vodka/.test(title))return 'Bebidas';
+      if(id.startsWith('corte-')||/cortador/.test(title))return 'Cortador de pedra';
+      if(/espada|machado|martelo|maca de cobre|armadura|picareta/.test(title))return 'Equipamentos';
+      if(/cacto|flor|planta/.test(title))return 'Plantas';
+      return 'Itens e utilidades';
+    }
+    if(type==='mecanicas'){
+      if(id.startsWith('gema-')||/\bgema\b/.test(hint))return 'Gemas';
+      if(/^theosis-(gemas|fusao|nucleo|remocao|po)$/.test(id)||/gema|encaixe/.test(title))return 'Encaixe e fusão de gemas';
+      if(/caldeirao|barril|bebida|destila|cervej/.test(title)||/brewery/.test(hint))return 'Bebidas';
+      if(/celeiro|estabulo|cavalo|animais|montaria|berrante|reproducao/.test(title))return 'Animais e montarias';
+      if(/^as-(estufa|colheita)$/.test(id)||/estufa|agricultura/.test(title))return 'Agricultura';
+      if(id.startsWith('as-')||/estacoes|calendario|clima/.test(title))return 'Clima e estações';
+      if(id.startsWith('theosis-')||/bigorna|espada|armadura|forja|acessorio|equipamento/.test(title))return 'Forja e equipamentos';
+      if(/arvore|madeira|minera|colheita/.test(title))return 'Coleta de recursos';
+      return 'Vida no servidor';
+    }
+    if(type==='dimensoes')return /portal|regresso/.test(id+' '+title)?'Portais':'Reinos';
+    if(type==='mobs')return topicFor(row)==='chefe'?'Chefes':'Criaturas';
+    return row.categoria||row.tipo||categoryMeta.title;
+  }
+  function indexPages(rows){
+    const pages=[];
+    for(const row of rows){
+      const group=grouped?sectionOf(row):'Todos os artigos';
+      let page=pages.at(-1);
+      if(!page||page.group!==group||page.items.length===MENU_ITEMS_PER_PAGE){
+        page={group,items:[]};pages.push(page);
+      }
+      page.items.push(row);
+    }
+    return pages;
+  }
+
   const foldSearch = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
   const isSleep = entry => /^sono comunit[aá]rio$/i.test(entry.titulo?.trim()) || /^one[ _-]?player[ _-]?sleeper$/i.test(entry.subtitulo?.trim());
   const desktopBookMedia = window.matchMedia('(min-width: 56rem)');
@@ -136,7 +180,7 @@
 
   function turnMenuPage(direction) {
     const targetPage = menuPageIndex + (direction === 'next' ? 1 : -1);
-    if (targetPage < 0 || targetPage * MENU_ITEMS_PER_PAGE >= entries.length) return;
+    if (targetPage < 0 || targetPage >= menuPageCount) return;
     menuPageIndex = targetPage;
     render();
   }
@@ -622,6 +666,11 @@
       .topic-search::after {width:1.15rem;height:1.15rem;right:.45rem}
       .wiki-category-menu .topic-tools select {width:clamp(4.8rem,24vw,7rem);font-size:clamp(12px,3.85vw,14px)}
     }
+    .wiki-order{display:flex;align-items:center;gap:6px;min-width:0}
+    .wiki-order :is(select,button){font:inherit;font-size:14px;min-height:34px;padding:4px 7px;border:1px solid #947953;border-radius:6px;color:#472d19;background:#efe4bf;cursor:pointer}
+    .wiki-order select{flex:1;min-width:0;text-overflow:ellipsis}
+    .wiki-order button{color:#fff4da;background:#60366e;white-space:nowrap}
+    .wiki-order select:disabled{opacity:1;cursor:default}
     .topic-tools {display:flex;gap:6px;min-width:0}
     .topic-tools select {min-width:0;max-width:43%;font:inherit;font-size:14px;color:#472d19;background:#efe4bf;border:1px solid #947953;border-radius:6px}
     .book-extra {clear:both;break-inside:avoid;padding-top:.8em;color:#472d19}
@@ -738,6 +787,7 @@
     const hashEntry = entries.find(item => String(item.id) === hashId || slugify(item.nome || item.titulo) === hashId);
     const menuRows = window.EtherHud ? window.EtherHud.menu(entries) : entries;
     const sortedEntries = menuRows.slice().sort((first, second) => {
+      if(grouped){const diff=compareIndex(sectionOf(first),sectionOf(second));if(diff)return diff;}
       const firstLabel = first.nome || first.titulo || 'Conteúdo';
       const secondLabel = second.nome || second.titulo || 'Conteúdo';
       return String(firstLabel).localeCompare(String(secondLabel), 'pt-BR', { sensitivity: 'base', numeric: true });
@@ -756,8 +806,9 @@
       </section>
       <aside class="wiki-category-page wiki-category-page-right">
         <header class="wiki-category-menu-heading"><small>Índice da categoria</small><h2>Menu</h2></header>
-        <nav class="wiki-category-menu" style="grid-template-rows:auto minmax(0,1fr) auto;row-gap:.45rem" aria-label="Conteúdos de ${escapeHtml(categoryMeta.title)}">
+        <nav class="wiki-category-menu" style="grid-template-rows:auto auto minmax(0,1fr) auto;row-gap:.45rem" aria-label="Conteúdos de ${escapeHtml(categoryMeta.title)}">
           <div class="topic-tools"><label class="topic-search"><input type="search" aria-label="Pesquisar neste livro" placeholder="Pesquisar neste livro…" style="display:block;box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:16px;color:#472d19;background:#fff6d880;border:1px solid #947953;border-radius:6px"></label><select aria-label="Filtrar por assunto"><option value="">Assuntos</option></select></div>
+          <div class="wiki-order"><select aria-label="Ir para o tipo de artigo" data-section></select><button type="button" data-order aria-pressed="${grouped}" title="Alternar entre tipos e ordem alfabética">${grouped?'Ver A–Z':'Por tipo'}</button></div>
           <div data-results style="display:contents"></div>
         </nav>
       </aside>
@@ -777,6 +828,8 @@
       const heading=root.querySelector('.wiki-entry-heading h2');
       if (heading) {heading.tabIndex=-1;heading.focus({preventScroll:true});}
     });
+    const section=root.querySelector('[data-section]');
+    root.querySelector('[data-order]').onclick=()=>{grouped=!grouped;menuPageIndex=null;render()};
     const picker=root.querySelector('.topic-tools select');
     const catalog=[...new Set(entries.flatMap(topics))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
     picker.hidden=!catalog.length;
@@ -807,15 +860,23 @@
       const matches = sortedEntries.filter(row=>{
         const labels=topics(row);
         if(selectedTopic) return labels.includes(selectedTopic);
-        const terms = foldSearch(searchTerms(row)+' '+labels.join(' '));
+        const terms = foldSearch(searchTerms(row)+' '+sectionOf(row)+' '+labels.join(' '));
         return words.every(w=>terms.includes(w));
       });
-      const totalMenuPages = Math.max(1, Math.ceil(matches.length / MENU_ITEMS_PER_PAGE));
-      const activeMenuIndex = matches.findIndex(item => String(item.id) === String(activeEntryId));
-      const activeMenuPage = Math.max(0, Math.floor(activeMenuIndex / MENU_ITEMS_PER_PAGE));
-      if (menuPageIndex === null) menuPageIndex = activeMenuPage;
-      menuPageIndex = Math.min(Math.max(0, menuPageIndex), totalMenuPages - 1);
-      const menuPageEntries = matches.slice(menuPageIndex * MENU_ITEMS_PER_PAGE, (menuPageIndex + 1) * MENU_ITEMS_PER_PAGE);
+      const pages=indexPages(matches);
+      const totalMenuPages=menuPageCount=Math.max(1,pages.length);
+      if(menuPageIndex===null)menuPageIndex=pages.findIndex(page=>page.items.some(row=>String(row.id)===String(activeEntryId)));
+      menuPageIndex=Math.max(0,Math.min(menuPageIndex,totalMenuPages-1));
+      const current=pages[menuPageIndex];
+      section.replaceChildren();
+      const groups=new Map();
+      pages.forEach(({group},i)=>{if(!groups.has(group))groups.set(group,i)});
+      for(const [name,index] of groups)section.add(new Option(name,String(index)));
+      if(!current)section.add(new Option('Sem resultados','0'));
+      section.disabled=groups.size<2;
+      section.value=String(groups.get(current?.group)??0);
+      section.onchange=()=>{menuPageIndex=Number(section.value);refreshMenu()};
+      const menuPageEntries=current?.items||[];
       const menuItems = menuPageEntries.map(item => {
         const label = item.nome || item.titulo || 'Conteúdo';
         const slug = slugify(label);
