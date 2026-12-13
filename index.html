@@ -71,6 +71,58 @@
   }
   </script>
   <script defer src="js/pixel-icons.js?v=1"></script>
+  <style>
+    /* Conversa da Home. O estado fechado continua seguindo a rolagem. */
+    @media (max-width:640px) {
+      .zio-greet[aria-expanded=true],
+      .zio-greet[aria-expanded=true] ~ #zio-options {
+        --zio-foot: max(12px,env(safe-area-inset-bottom,0px));
+        --zio-choice: clamp(44px,12.3vw,50px);
+        --zio-row: calc(3 * var(--zio-choice) + 8px);
+        --zio-panel: min(100vw,480px);
+      }
+      .zio-greet[aria-expanded=true] {
+        scale:1;
+        width:var(--zio-panel);
+        bottom:var(--zio-foot);
+        height:var(--zio-row);
+        transition:none;
+      }
+      .zio-greet[aria-expanded=true] .zio-aura {
+        bottom:calc(-1 * var(--zio-foot));
+        top:auto;
+        height:100%;
+      }
+      .zio-greet[aria-expanded=true] .zio-model {
+        font-size:clamp(6px,2.02vw,8.4px);
+      }
+      .zio-greet[aria-expanded=true] .zio-talk {
+        box-sizing:border-box;
+        right:10%;bottom:calc(100% + 14px);width:80%;
+        min-height:6.4rem;padding:.8rem 1rem 1rem;
+        font-size:clamp(16px,4.7vw,20px);line-height:1.4;
+        overflow-wrap:anywhere;
+      }
+      .zio-greet[aria-expanded=true] .zio-talk b {
+        font-size:.85em;margin-bottom:.2em;
+      }
+      .zio-greet[aria-expanded=true] .zio-talk::after {
+        right:36%;bottom:-24px;width:14px;height:14px;
+        box-shadow:0 0 0 2px #371a4a,
+          17px 15px 0 -2px #fff4d9,17px 15px 0 0 #371a4a,
+          31px 27px 0 -4px #fff4d9,31px 27px 0 -2px #371a4a;
+      }
+      .zio-greet[aria-expanded=true] ~ #zio-options:not([hidden]) {
+        transform:none;transition:none;display:grid;gap:4px;
+        right:calc(var(--zio-panel) * .46);bottom:var(--zio-foot);
+        width:calc(var(--zio-panel) * .41);
+      }
+      .zio-greet[aria-expanded=true] ~ #zio-options a {
+        box-sizing:border-box;margin:0;height:var(--zio-choice);
+        font-size:clamp(13px,3.85vw,16px);
+      }
+    }
+  </style>
 </head>
 <body>
   <!--
