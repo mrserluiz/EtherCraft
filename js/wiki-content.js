@@ -369,6 +369,51 @@
     return `<article class="wiki-entry article-entry" data-entry-id="${escapeHtml(entry.id)}"><header class="wiki-entry-heading"><p class="article-kicker">${escapeHtml(entry.subtitulo || '')}</p><h2>${escapeHtml(entry.titulo)}</h2></header><div class="article-image-box">${imageOrFallback(entry.imagem, entry.titulo, { className: 'article-placeholder', text: entry.icone || '📖' })}</div><div class="article-copy"><p>${escapeHtml(entry.descricao)}</p>${chips ? `<div class="article-chips">${chips}</div>` : ''}${adminEditButton(entry.id)}</div><div class="wiki-entry-continuation" aria-hidden="true"></div></article>`;
   }
 
+  const narrators = {
+    geral: ['Velho Aventureiro', 'Exploração, dimensões, sobrevivência, criaturas comuns e assuntos gerais'],
+    magia: ['Grande Arquimago', 'Magias, encantamentos e rituais'],
+    campo: ['Fazendeiro, Guardião das Colheitas', 'Agricultura, alimentos e cultivo'],
+    forja: ['Mestre da Forja', 'Gemas, forjas, armaduras e equipamentos'],
+    bebidas: ['Taberneiro Real', 'Receitas de bebidas, efeitos e como recuperar a sobriedade'],
+    comercio: ['Mercador dos Sete Reinos', 'Onde encontrar itens e como vendê-los'],
+    chefe: ['Caçador de Feras', 'Somente chefes'],
+    lindisei: ['Guardiã, Deusa Lindisei', 'Raças e relacionamentos']
+  };
+
+  function topicFor(entry) {
+    if (Object.hasOwn(narrators, entry.tema)) return entry.tema;
+    const tags = Array.isArray(entry.tags) ? entry.tags : [];
+    const subject = [entry.categoria, entry.tipo, ...tags, entry.titulo || entry.nome]
+      .join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[_-]/g, ' ');
+    if (type === 'mobs') return entry.boss === true || entry.isBoss === true || /\b(boss|bosses|chefes?)\b/.test(subject) ? 'chefe' : 'geral';
+    if (type === 'encantamentos') return 'magia';
+    if (type === 'economia') return 'comercio';
+    if (type === 'dimensoes') return 'geral';
+    if (/\b(racas?|relacionamentos?|casamento|namoro|vampirismo|licantropia)\b/.test(subject)) return 'lindisei';
+    if (/\b(bebidas?|cervejas?|vinhos?|hidromel|embriaguez|sobriedade|destilacao)\b/.test(subject)) return 'bebidas';
+    if (/\b(magias?|encantamentos?|ritual|rituais)\b/.test(subject)) return 'magia';
+    if (/\b(gemas?|forjas?|armaduras?|equipamentos?|elmos?|botas?|peitorais)\b/.test(subject)) return 'forja';
+    if (/\b(agricultura|cultivo|alimentos?|comidas?|plantio|colheitas?|lavouras?|batatas?|trigo)\b/.test(subject)) return 'campo';
+    if (/\b(vendas?|vender|compras?|comercio|lojas?|mercado)\b/.test(subject)) return 'comercio';
+    return 'geral';
+  }
+
+  function authorFields(entry) {
+    const choices = Object.entries(narrators).filter(([key]) => type === 'mobs' ? ['geral','chefe'].includes(key) : key !== 'chefe');
+    return `<label>Tema e autoria<select name="tema"><option value="">Automático</option>${choices.map(([key,[name,scope]]) => `<option value="${key}" ${entry.tema === key ? 'selected' : ''}>${name} — ${scope}</option>`).join('')}</select></label>
+      <label>Conselho prático (opcional)<textarea name="conselho">${escapeHtml(entry.conselho || '')}</textarea></label>
+      <label>Nota de margem (use só de vez em quando)<textarea name="notaMargem">${escapeHtml(entry.notaMargem || '')}</textarea></label>`;
+  }
+
+  function authorNote(entry) {
+    const key = topicFor(entry);
+    const [name] = narrators[key];
+    const title = key === 'lindisei' ? 'Conselho da Deusa Lindisei' : 'Conselho do ' + name.split(',')[0];
+    const tip = entry.conselho ? `<p><strong>${title}</strong><br>${escapeHtml(entry.conselho)}</p>` : '';
+    const note = entry.notaMargem ? `<p><em>À margem do livro — ${escapeHtml(entry.notaMargem)}</em></p>` : '';
+    return `<footer style="margin-top:1em;border-top:1px solid currentColor;padding-top:.6em;overflow-wrap:anywhere"><small>Por ${name}</small>${tip}${note}</footer>`;
+  }
+
   function renderEntry(entry) {
     if (type === 'receitas') return renderRecipe(entry);
     if (type === 'mobs') return renderMob(entry);
@@ -442,7 +487,7 @@
           <span class="wiki-category-icon" aria-hidden="true">${categoryMeta.iconImage ? `<img src="${getSitePrefix()}${escapeHtml(categoryMeta.iconImage)}" alt="">` : escapeHtml(categoryMeta.icon)}</span>
           <span class="wiki-category-title">${categoryMeta.eyebrow ? `<small>${escapeHtml(categoryMeta.eyebrow)}</small>` : ''}<strong>${escapeHtml(categoryMeta.title)}</strong><span>${(categoryMeta.descriptionLines || [categoryMeta.description]).map(line => escapeHtml(line)).join('<br>')}</span></span>
         </header>
-        <div class="wiki-category-reading">${renderEntry(activeEntry)}</div>
+        <div class="wiki-category-reading">${renderEntry(activeEntry)}${authorNote(activeEntry)}</div>
       </section>
       <aside class="wiki-category-page wiki-category-page-right">
         <header class="wiki-category-menu-heading"><small>Índice da categoria</small><h2>Menu</h2></header>
@@ -525,7 +570,7 @@
       return;
     }
     editorTitle.textContent = id ? `Editar ${typeLabel}` : `Adicionar ${typeLabel}`;
-    editorFields.innerHTML = fieldsFor(entry);
+    editorFields.innerHTML = fieldsFor(entry) + authorFields(entry);
     pendingUploads = 0;
     savingEntry = false;
     bindUploadFields();
@@ -594,7 +639,9 @@
     savingEntry = true;
     updateSaveButton();
     try {
-      const entry = formToEntry(new FormData(editorForm));
+      const data = new FormData(editorForm);
+      const entry = formToEntry(data);
+      for (const field of ['tema', 'conselho', 'notaMargem']) entry[field] = formValue(data, field);
       await persistEntry(entry);
       const label = entry.nome || entry.titulo || 'Conteúdo';
       savingEntry = false;
