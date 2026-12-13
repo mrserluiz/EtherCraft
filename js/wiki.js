@@ -1,4 +1,15 @@
 (() => {
+  function mergeGuides(type, saved, guides) {
+    const keep = saved.filter(e => {
+      if (type === 'dimensoes') {
+        if (/aether/i.test([e.id,e.titulo,e.nome].join(' '))) return false;
+        if (guides.some(g=>g.id===e.id) && /^Área (dedicada|destinada)/i.test(e.descricao || '')) return false;
+      }
+      return !(e.id === 'mecanicas-gerais' && e.descricao?.startsWith('Área para documentar'));
+    });
+    return keep.concat(guides.filter(g=>!keep.some(e=>e.id===g.id)));
+  }
+
   const searchInput = document.getElementById('wiki-search-input');
   const clearButton = document.getElementById('wiki-search-clear');
   const cards = Array.from(document.querySelectorAll('.wiki-card'));
@@ -57,15 +68,14 @@
         const snap = await api.fs.getDocs(api.fs.collection(api.db,'wiki',type,'entries'));
         rows = snap.docs.map(doc => ({id:doc.id,...doc.data()}));
       } catch {}
-      if (type === 'mecanicas' && rows.length) {
+      if (['mecanicas','dimensoes'].includes(type) && rows.length) {
         try {
-          const guides = await (await fetch('../data/wiki/mecanicas.json')).json();
-          rows = rows.filter(e => !(e.id === 'mecanicas-gerais' && e.descricao?.startsWith('Área para documentar')));
-          rows.push(...guides.filter(g => !rows.some(e => e.id === g.id)));
+          const guides = await (await fetch('../data/wiki/'+type+'.json',{cache:'no-store'})).json();
+          rows = mergeGuides(type, rows, guides);
         } catch {}
       }
       if (!rows.length) try {
-        rows = await (await fetch('../data/wiki/'+type+'.json')).json();
+        rows = await (await fetch('../data/wiki/'+type+'.json',{cache:'no-store'})).json();
       } catch { return; }
       if (!Array.isArray(rows)) return;
       articles.set(card,rows.flatMap(row => {
