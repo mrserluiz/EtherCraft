@@ -372,7 +372,8 @@
     zio.style.setProperty('--hello-scale',Math.min(greeting/ratio,(width-12-(short?272:195)*ratio)/(180*ratio)));
     zio.style.setProperty('--hello-right',short?'17rem':'12.2rem');
     zio.classList.toggle('compact-hello',short && width<=640);
-    const lift=Math.max(12,Math.min(48,innerHeight-bottom-95*greeting-8));
+    const browserOffset = mobile.matches && matchMedia('(display-mode: browser)').matches && !navigator.standalone ? 16 : 0;
+    const lift=Math.max(12,Math.min(48,innerHeight-bottom-95*greeting-8)-browserOffset);
     zio.style.setProperty('--hello-bottom',short ? (lift/ratio)+'px' : '16rem');
     for (const el of [zio,motion]) el.style.setProperty('--zio-size',ratio);
     follow();
