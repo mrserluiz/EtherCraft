@@ -39,6 +39,19 @@ Revisão de 13/12/2026. Registro público de trabalho. Não incluir dados de jog
 - [Portal do Reino Gelado](https://mrserluiz.github.io/EtherCraft/pages/wiki/dimensoes.html#portal-gelado)
 - [O caminho de volta](https://mrserluiz.github.io/EtherCraft/pages/wiki/dimensoes.html#regresso-portal)
 
+## Caderno rural
+
+Conferido no JAR 4.7 distribuído, em fauna.yml e crops.yml. Os modelos de 5 × 5 são sugestões. Validar os valores ativos no painel e testar com os dois pais sob cobertura. A mensagem antiga de morte no inverno diverge do padrão kill_unsheltered desativado.
+
+- [Como montar um celeiro](https://mrserluiz.github.io/EtherCraft/pages/wiki/mecanicas.html#as-celeiro)
+- [Reprodução no estábulo](https://mrserluiz.github.io/EtherCraft/pages/wiki/mecanicas.html#as-reproducao)
+- [Como construir uma estufa](https://mrserluiz.github.io/EtherCraft/pages/wiki/mecanicas.html#as-estufa)
+- [Plantio fora de época](https://mrserluiz.github.io/EtherCraft/pages/wiki/mecanicas.html#as-colheita)
+- [Descanso dos cavalos](https://mrserluiz.github.io/EtherCraft/pages/wiki/mecanicas.html#as-cavalos)
+- [Produtos do celeiro](https://mrserluiz.github.io/EtherCraft/pages/wiki/mecanicas.html#as-produtos)
+
+Ícones ilustrativos de itens do jogo via [PrismarineJS](https://github.com/PrismarineJS/minecraft-assets/tree/master/data/1.20.2/items).
+
 ## Para atualizar
 
 Atualize o JSON em data/wiki e confira a pesquisa e a página do livro. Textos editados no Firestore têm prioridade sobre IDs iguais, exceto os modelos antigos de dimensão. Mantenha IDs estáveis. Diferencie o padrão do autor das regras locais e valide operações irreversíveis com itens descartáveis.
