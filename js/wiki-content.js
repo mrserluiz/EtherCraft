@@ -79,7 +79,7 @@
   }[type] || 'conteúdo';
 
   const categoryMeta = {
-    mecanicas: { icon: '🧬', iconImage: 'assets/images/wiki/category-icons/mecanicas.png', title: 'MECÂNICAS', eyebrow: '', descriptionLines: ['Sistemas especiais, progressão e recursos', 'próprios do EtherCraft.'] },
+    mecanicas: { icon: '🧬', iconImage: 'assets/images/wiki/category-icons/mecanicas.png', title: 'MECÂNICAS', eyebrow: '', descriptionLines: ['Ofícios, descobertas e segredos', 'do reino de EtherCraft.'] },
     receitas: { icon: '🛠️', iconImage: 'assets/images/wiki/category-icons/receitas.png', title: 'RECEITAS', eyebrow: '', descriptionLines: ['Receitas especiais, materiais e formas', 'de criação de itens.'] },
     mobs: { icon: '🐲', iconImage: 'assets/images/wiki/category-icons/bestiario.png', title: 'BESTIÁRIO', eyebrow: '', descriptionLines: ['Criaturas, chefes, características e recompensas', 'encontradas pelo mundo.'] },
     dimensoes: { icon: '🌌', iconImage: 'assets/images/wiki/category-icons/dimensoes.png', title: 'Dimensões', eyebrow: '', descriptionLines: ['Mundos especiais, portais, perigos', 'e recursos exclusivos.'] },
@@ -395,10 +395,15 @@
     .reading-leaf .wiki-entry-continuation {display:none}
     .reading-leaf :is(.article-chips,.wiki-entry-admin-actions,.mob-drop) {clear:both;break-inside:avoid}
     .reading-leaf .wiki-entry {break-inside:auto}
+    .reading-leaf .wiki-entry-heading {display:block;width:100%;float:none}
+    .reading-leaf .wiki-entry-heading h2 {margin-bottom:0}
+    @media(min-width:56rem){
+      .reading-leaf .wiki-entry > :is(.article-image-box,.mob-image-box,.enchant-image-box){width:28%;margin-right:20px}
+    }
     .reading-aside {clear:both;padding-top:.75rem}
     .reading-aside strong {display:block}
     .reading-controls[hidden]{display:none}
-    .reading-signature {grid-row:3;border-top:1px solid #79573766;padding:.55rem 0 .25rem;text-align:right;font-size:.9em}
+    .reading-signature {grid-row:3;border-top:1px solid #79573766;padding:.55rem 0 .25rem;text-align:left;font-size:.9em}
     .reading-controls:not([hidden]) {display:flex;align-items:center;justify-content:space-between;gap:.3rem;padding:.35rem 0;flex-wrap:wrap;font-size:.85em}
     .reading-controls button {font:inherit;color:inherit;background:#78502113;border:1px solid #78502166;border-radius:5px;padding:.35em .55em;cursor:pointer}
     .reading-controls button:disabled {visibility:hidden}
@@ -497,7 +502,7 @@
         </header>
         <div class="wiki-category-reading"><div class="reading-leaf">${renderEntry(activeEntry)}${authorNote(activeEntry)}</div>
           <nav class="reading-controls" aria-label="Páginas do artigo" hidden><button type="button">← Voltar</button><span aria-live="polite"></span><button type="button">Continuar lendo →</button></nav>
-          <div class="reading-signature">— ${escapeHtml(narrators[topicFor(activeEntry)][0])}</div></div>
+          <div class="reading-signature">Por ${escapeHtml(narrators[topicFor(activeEntry)][0])}</div></div>
       </section>
       <aside class="wiki-category-page wiki-category-page-right">
         <header class="wiki-category-menu-heading"><small>Índice da categoria</small><h2>Menu</h2></header>
