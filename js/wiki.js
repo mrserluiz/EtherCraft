@@ -57,6 +57,13 @@
         const snap = await api.fs.getDocs(api.fs.collection(api.db,'wiki',type,'entries'));
         rows = snap.docs.map(doc => ({id:doc.id,...doc.data()}));
       } catch {}
+      if (type === 'mecanicas' && rows.length) {
+        try {
+          const guides = await (await fetch('../data/wiki/mecanicas.json')).json();
+          rows = rows.filter(e => !(e.id === 'mecanicas-gerais' && e.descricao?.startsWith('Área para documentar')));
+          rows.push(...guides.filter(g => !rows.some(e => e.id === g.id)));
+        } catch {}
+      }
       if (!rows.length) try {
         rows = await (await fetch('../data/wiki/'+type+'.json')).json();
       } catch { return; }
