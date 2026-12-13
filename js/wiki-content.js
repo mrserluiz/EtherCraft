@@ -1,6 +1,7 @@
 (() => {
   function mergeGuides(type, saved, guides) {
     const keep = saved.filter(e => {
+      if (type==='receitas' && (e.id==='receita-exemplo' || /^Receita de Exemplo$/i.test(e.titulo))) return false;
       if (type === 'dimensoes') {
         if (/aether/i.test([e.id,e.titulo,e.nome].join(' '))) return false;
         if (guides.some(g=>g.id===e.id) && /^Área (dedicada|destinada)/i.test(e.descricao || '')) return false;
@@ -161,7 +162,7 @@
       const storage = await ensureWikiStorage();
       entries = await storage.loadEntries(type, dataUrl);
       if (!entries.length) entries = await loadJsonFallback();
-      else if (['mecanicas','dimensoes'].includes(type)) {
+      else if (['mecanicas','dimensoes','receitas'].includes(type)) {
         const guides = await loadJsonFallback().catch(() => []);
         entries = mergeGuides(type, entries, guides);
       }
@@ -367,6 +368,7 @@
   const bookIcons = {"book":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAIVBMVEUAAADW1ta3t7eZmZlbW1tlSxdUPhNSLhBEJQoxIQQWEAXuGgy6AAAAAXRSTlMAQObYZgAAAFhJREFUeNpjQAEzJ0Dp0kwoHRo6AUK3hkYC6bLQ0IjQsAkM01MjQoFCnRCZ0A4HhpnqoUDayIBhuVAZkFaewcBVqA6iVzEAhSA0UEi5A0QDhSA0UGgVigsAYf4glv1MND8AAAAASUVORK5CYII=","enchanted_book":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAPFBMVEUAAADW1ta3t7fTohbUlhqZmZlbW1ukLCtlSxfFEzmdGzeJISBUPhNSLhBEMxBsFxdEJQphFBQxIQQWEAV8/BcXAAAAAXRSTlMAQObYZgAAAG1JREFUeNp1z0EWgyAMBNA0NA0WwTG5/101Ik9dOLv5ZBbQa8zsWWvOlyxLzREbr6pTbi3kPJ7/0yUx7hIAOy5aiO4Vv5jwIZoShIXI64djhfRlFsMpgGgRgzt1EeZSeh2CskYdAvhKt7j76683mGkGwVjE2/sAAAAASUVORK5CYII=","writable_book":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAMFBMVEUAAADe3t7W1tbKysq3t7etra2ZmZl/f39sbGxbW1t1Mh5sLBldIhBNGAc5EAMWEAVwwMc9AAAAAXRSTlMAQObYZgAAAHVJREFUeNpjQALCAe8egGhmQbnTa8EMccFVuy4AGU+Ni+NWA4XenQoMlHsFFLqzerGE1LvVbxnundplYbr63QSGez6rBRvfpSQw/FE5FdiY4vaWgf+Qz+Nmt3f/GYBCKRZvgTRQyO0FiAYKgfkgof8MH5DcAABzoDDwD9IkHAAAAABJRU5ErkJggg=="};
   const anvilPNG = 'https://minecraft.wiki/images/thumb/Anvil_%28N%29_JE3.png/150px-Anvil_%28N%29_JE3.png?d438e';
   function bookExtras(entry,horse) {
+    if (type==='receitas' && String(entry.id).startsWith('taverna-')) return '<div class="book-extra"><strong>Aprenda com o Taberneiro</strong><br><a href="mecanicas.html#caldeirao-da-taverna">Como usar o caldeirão</a> · <a href="mecanicas.html#envelhecimento-em-barril">Como envelhecer em barril</a></div>';
     if (type !== 'mecanicas') return '';
     const links = {
       berrante:['cavalo-companheiro'],
@@ -459,7 +461,7 @@
   }
 
   function renderEntry(entry) {
-    if (type === 'receitas') return renderRecipe(entry);
+    if (type === 'receitas') return String(entry.id).startsWith('taverna-') ? renderArticle(entry) : renderRecipe(entry);
     if (type === 'mobs') return renderMob(entry);
     if (type === 'encantamentos') return renderEnchantment(entry);
     return renderArticle(entry);
