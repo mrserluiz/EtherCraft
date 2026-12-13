@@ -733,3 +733,18 @@ body.wiki-editor-open { overflow: hidden; }
   .wiki-category-reading .article-image-box img { max-height: 10rem; }
   .wiki-category-menu { padding-top: .75rem; }
 }
+
+@media(max-width:55.99rem){
+  .wiki-category-book,.wiki-category-page,.wiki-category-menu,.wiki-category-menu ol{grid-template-columns:minmax(0,1fr);min-width:0}
+  .wiki-category-page{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}
+  .wiki-category-page-left{padding:12% 6% 12% 18%}
+  .wiki-category-page-right{padding:11% 18% 12% 6%}
+  .wiki-category-reading{padding:1.1rem 0 0}
+  .wiki-category-identity{margin-left:-4%;padding-right:3%}
+  .wiki-category-menu-heading{border:0;padding-bottom:1.5rem}
+  .wiki-category-menu{padding:.85rem 0 0}
+  .wiki-category-menu-link{padding:.62rem .7rem}
+  .wiki-category-menu-link:is(:hover,:focus-visible,.is-active){transform:none}
+  .wiki-category-menu-pagination{gap:.5rem;flex-wrap:wrap}
+  .wiki-category-page :is(.wiki-category-title,.wiki-category-menu li,.reading-signature){min-width:0;overflow-wrap:anywhere}
+}
