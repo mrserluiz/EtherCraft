@@ -37,11 +37,57 @@
  function menu(rows){
    return rows.filter(e=>!plant(e)||e.id===plantIds[0]).map(e=>plant(e)?{...e,titulo:'Gravetos de flores e plantas',tags:['flores','palitos',...plants.map(p=>p[2]),'1 graveto 2 gravetos 3 gravetos palitinhos cogumelos samambaias']}:e);
  }
+// Modelos em unidades de 1/16 de bloco, com projeção isométrica.
+ const models=new Map();
+ const timber={acacia:'#bd663c',oak:'#bc9258',spruce:'#896038',birch:'#e5d299',dark_oak:'#58381f',jungle:'#b7805b',cherry:'#f6c7c2',mangrove:'#944935'};
+ function block(kind,wood='oak'){
+   const key=kind+wood;
+   if(models.has(key))return models.get(key);
+   const paint=timber[wood],edge='#432718';
+   let shapes='';
+   function face(matrix,w,h,fill,shade,pattern){
+     shapes+='<g transform="matrix('+matrix+')"><rect width="'+w+'" height="'+h+'" fill="'+fill+'"/>';
+     if(pattern)shapes+='<rect width="'+w+'" height="'+h+'" fill="url(#'+pattern+')"/>';
+     shapes+='<rect width="'+w+'" height="'+h+'" fill="black" opacity="'+shade+'" stroke="#20180f" stroke-width=".35"/></g>';
+   }
+   function box(x,y,z,w,d,h,color=paint,pattern='boards',top=pattern){
+     const X=32+2*(x-y),Y=36+x+y-2*(z+h);
+     face([2,1,0,2,X-2*d,Y+d],w,h,color,.14,pattern);
+     face([-2,1,0,2,X+2*w,Y+w],d,h,color,.35,pattern);
+     face([2,1,-2,1,X,Y],w,d,color,0,top);
+   }
+   if(kind==='Cacto'){
+     box(1,1,0,14,14,16,'#5d9f35','ribs','crown');
+   }else if(kind==='Baú'){
+     box(1,1,0,14,14,14,edge,'');
+     box(1,1,1,14,14,8,'#ce8028','');
+     box(1,1,10,14,14,3,'#eda03a','');
+     box(2,2,13,12,12,1,'#e79b35','');
+     box(7,15,7,2,1,4,'#e6e4de','');
+   }else if(kind==='Funil'){
+     box(6,6,0,4,4,5,'#53535b','');
+     box(3,3,5,10,10,5,'#63636c','');
+     box(0,0,10,16,16,6,'#85858b','');
+     box(2,2,16,12,12,0,'#292831','');
+   }else if(kind==='Escada'){
+     box(0,0,0,16,16,8);box(0,0,8,16,8,8);
+   }else if(kind==='Laje')box(0,0,0,16,16,8);
+   else if(kind==='Cerca'){
+     for(const z of [5,11])box(0,7,z,16,2,3);
+     for(const x of [1,11])box(x,6,0,4,4,16);
+   }else box(0,0,0,16,16,16);
+   const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 2 66 68"><defs>'+
+    '<pattern id="boards" width="16" height="8" patternUnits="userSpaceOnUse"><path fill="#000" opacity=".26" d="M0 0h16v.7H0zM0 4h16v.7H0zM4 0h.7v4H4zM12 4h.7v4H12zM7 2h4v.6H7zM1 6h6v.6H1z"/><path fill="white" opacity=".21" d="M0 1h4v.7H0zM6 5h5v.7H6zM12 3h4v.6h-4z"/></pattern>'+
+    '<pattern id="ribs" width="5" height="8" patternUnits="userSpaceOnUse"><path fill="#276526" d="M0 0h2v8H0z"/><path fill="#9abf44" d="M2 0h1v8H2z"/><path fill="#142c12" d="M1 1h1v2H1zM4 5h1v1H4z"/><path fill="#e5dfac" d="M0 1h1v1H0zM3 5h1v1H3z"/></pattern>'+
+    '<pattern id="crown" width="14" height="14" patternUnits="userSpaceOnUse"><path fill="#29712c" d="M0 0h14v14H0z"/><path fill="#82b746" d="M2 2h10v10H2z"/><path fill="#519133" d="M4 4h6v6H4z"/><path fill="#bfd75b" d="M6 5h2v4H6zM5 6h4v2H5z"/></pattern></defs>'+shapes+'</svg>';
+   const src='data:image/svg+xml,'+encodeURIComponent(svg);
+   models.set(key,src);return src;
+ }
  function bench(e){
    return '<div class="ec-hud bench"><span>Bancada de trabalho</span>'+[...Array.from({length:9},(_,i)=>e.grade[i]),e.resultado].map((key,i)=>{
     const v=i===9?e.resultado:e.ingredientes?.[key];
     if(!v)return '';
-    return '<div class="ec-slot" title="'+escape(v.nome)+'" style="'+(i===9?pos(390,159,64,63):pos(116+i%3*71.5,86+Math.floor(i/3)*71.5,63,63))+'"><img src="'+escape(v.icone)+'" alt="'+escape(v.nome)+'">'+(v.quantidade>1?'<b>'+Number(v.quantidade)+'</b>':'')+'</div>';
+    return '<div class="ec-slot" title="'+escape(v.nome)+'" style="'+(i===9?pos(390,159,64,63):pos(116+i%3*71.5,86+Math.floor(i/3)*71.5,63,63))+'"><img src="'+escape(['Cacto','Baú','Funil'].includes(v.nome)?block(v.nome):v.icone)+'" alt="'+escape(v.nome)+'">'+(v.quantidade>1?'<b>'+Number(v.quantidade)+'</b>':'')+'</div>';
    }).join('')+'</div>';
  }
  function article(e){
@@ -57,7 +103,6 @@
    const [prev,pause,next]=box.querySelectorAll('nav button');
    const slots=box.querySelector('[data-slots]');
    const base='https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/';
-   const masks=['polygon(0 50%,50% 50%,50% 0,100% 0,100% 100%,0 100%)','inset(50% 0 0 0)','inset(0 22%)','polygon(0 18%,38% 18%,38% 0,62% 0,62% 18%,100% 18%,100% 36%,62% 36%,62% 62%,100% 62%,100% 80%,62% 80%,62% 100%,38% 100%,38% 80%,0 80%,0 62%,38% 62%,38% 36%,0 36%)'];
    const row=wood?woods:plants;
    let index=wood?0:plants.findIndex(p=>p[1]===plantIds.indexOf(e.id)+1);
    if(e.id==='corte-papoula')index=10;const match=query.trim()&&row.findIndex(p=>fold(p.at(-1)).includes(fold(query.trim())));
@@ -70,12 +115,12 @@
      const dest=wood?cuts[part]+' de '+amount:amount+(amount===1?' graveto':' gravetos');
      const texture=wood?id+'_planks':({tall_grass:'tall_grass_top',large_fern:'large_fern_top',lilac:'lilac_top',rose_bush:'rose_bush_top',peony:'peony_top',sunflower:'sunflower_front',pitcher_plant:'pitcher_crop_top_stage_4',big_dripleaf:'big_dripleaf_top',small_dripleaf:'small_dripleaf_top'})[id]||id;
      function icon(out,variant){
-       const path=wood&&out&&variant===2?'item/'+id+'_door':!wood&&out?'item/stick':'block/'+texture;
-       return '<img alt="" src="'+base+path+'.png" style="clip-path:'+(wood&&out?variant===2?'none':masks[variant]:'none')+'">';
+       const src=wood&&out&&variant===2?base+'item/'+id+'_door.png':wood?block(out?cuts[variant]:'Tábuas',id):base+(out?'item/stick':'block/'+texture)+'.png';
+       return '<img alt="" src="'+src+'">';
      }
      const labels=wood?cuts:['Graveto'];
      slots.innerHTML='<div class="ec-slot" style="'+pos(58,156,54,57)+'background:#75543c">'+icon(false)+'</div>'+Array.from({length:5},(_,i)=>i<labels.length?'<button class="ec-slot" aria-label="'+labels[i]+'" aria-pressed="'+(!wood||i===part)+'" style="'+pos(165+i*54.5,92,56,65)+'">'+icon(true,i)+'</button>':'<div class="ec-slot" style="'+pos(165+i%4*54.5,92+Math.floor(i/4)*63,56,65)+'background:#4b2c1a"></div>').join('')+'<div class="ec-slot" style="'+pos(461,142,71,84)+'">'+icon(true,part)+(!wood?'<b>'+amount+'</b>':'')+'</div>';
-     slots.querySelectorAll('img').forEach(img=>img.onerror=()=>{img.onerror=null;img.src='https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/'+(img.src.endsWith('/stick.png')?'stick':wood?texture:id)+'.png'});
+     if(!wood)slots.querySelectorAll('img').forEach(img=>img.onerror=()=>{img.onerror=null;img.src='https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/'+(img.src.endsWith('/stick.png')?'stick':wood?texture:id)+'.png'});
      slots.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{if(wood)index=n+woods.length*((i-n%4+4)%4);stopped=true;sync();draw();slots.querySelectorAll('button')[i].focus({preventScroll:true})});
      box.querySelector('output').textContent=source+' → '+dest;
    }
