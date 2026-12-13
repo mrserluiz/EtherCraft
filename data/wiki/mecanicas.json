@@ -263,5 +263,79 @@
       "Cold Snap",
       "Evento sazonal"
     ]
+  },
+  {
+    "id": "as-celeiro",
+    "titulo": "Como montar um celeiro",
+    "descricao": "Marque um piso de 5 × 5 blocos. Deixe três blocos livres de altura e cubra toda a área com um telhado sólido de tábuas. Coloque três fardos de feno junto ao centro e cerque o espaço com um portão. Mantenha os animais debaixo do telhado.",
+    "conselho": "O modelo de 5 × 5 é uma sugestão. O abrigo procura pelo menos três fardos em um raio de seis blocos e cobertura entre 3 e 25 blocos de altura.",
+    "tema": "campo",
+    "subtitulo": "AeternumSeasons 4.7 • Regras padrão",
+    "icone": "🌾",
+    "destaques": [
+      "Estábulo",
+      "Feno"
+    ]
+  },
+  {
+    "id": "as-reproducao",
+    "titulo": "Reprodução no estábulo",
+    "descricao": "Ponha dois adultos da mesma espécie sob o telhado, perto do feno. Para começar, ofereça trigo a duas vacas ou a duas ovelhas. Mantenha os dois animais no abrigo até nascer o filhote. A criação ao ar livre continua possível.",
+    "conselho": "Com os dois pais no celeiro, a chance padrão é de 65% de nascerem um ou dois filhotes extras. Se nascer apenas um, isso por si só não indica falha.",
+    "tema": "campo",
+    "subtitulo": "AeternumSeasons 4.7 • Regras padrão",
+    "icone": "🌾",
+    "destaques": [
+      "Fazenda"
+    ]
+  },
+  {
+    "id": "as-estufa",
+    "titulo": "Como construir uma estufa",
+    "descricao": "Faça um canteiro de 5 × 5 com água no centro. Três blocos acima das plantas, monte uma cobertura contínua de 5 × 5 com blocos de vidro comum. Os 25 blocos cobrem a plantação e superam o mínimo de 16. Deixe entrar luz e plante sob o vidro.",
+    "conselho": "A busca considera um raio de sete blocos e um teto até quatro blocos acima da planta. Vidro branco e azul-claro também são aceitos. Use blocos inteiros. O núcleo é opcional.",
+    "tema": "campo",
+    "subtitulo": "AeternumSeasons 4.7 • Regras padrão",
+    "icone": "🌾",
+    "destaques": [
+      "Vidro",
+      "Cultivo"
+    ]
+  },
+  {
+    "id": "as-colheita",
+    "titulo": "Plantio fora de época",
+    "descricao": "Antes de preparar o campo, consulte /season. Trigo e batata preferem primavera e verão. Cenoura cresce também no outono. Beterraba prefere primavera e outono. Reserve o verão para melancias e o outono para abóboras.",
+    "conselho": "Fora da época, a chance padrão de crescimento é de 10% por tentativa. Cultive sob vidro, mantenha a terra irrigada e evite cantos escuros.",
+    "tema": "campo",
+    "subtitulo": "AeternumSeasons 4.7 • Regras padrão",
+    "icone": "🌾",
+    "destaques": [
+      "Fazenda"
+    ]
+  },
+  {
+    "id": "as-cavalos",
+    "titulo": "Descanso dos cavalos",
+    "descricao": "Depois de uma viagem, leve o cavalo à baia coberta com feno. O descanso no estábulo ajuda a recuperar o fôlego e a vida. Cavalgar em movimento, manter o cavalo saudável e deixá-lo descansar na baia também ajudam a desenvolver afinidade.",
+    "conselho": "Um cavalo cansado perde velocidade. Reserve uma baia perto do portão para não precisar atravessar o rebanho ao voltar.",
+    "tema": "campo",
+    "subtitulo": "AeternumSeasons 4.7 • Regras padrão",
+    "icone": "🌾",
+    "destaques": [
+      "Fazenda"
+    ]
+  },
+  {
+    "id": "as-produtos",
+    "titulo": "Produtos do celeiro",
+    "descricao": "O abrigo pode render produtos extras no abate. Vacas podem fornecer mais carne e couro. Porcos, mais carne. Galinhas, mais carne e penas. Ovelhas, mais lã. Esses bônus são de saque e não indicam aumento na produção de leite ou de ovos.",
+    "conselho": "Separe os animais de reprodução antes de recolher os produtos. O Velho já confundiu duas vezes a porteira do pasto com a da horta.",
+    "tema": "campo",
+    "subtitulo": "AeternumSeasons 4.7 • Regras padrão",
+    "icone": "🌾",
+    "destaques": [
+      "Fazenda"
+    ]
   }
 ]
