@@ -38,6 +38,8 @@
    return rows.filter(e=>!plant(e)||e.id===plantIds[0]).map(e=>plant(e)?{...e,titulo:'Gravetos de flores e plantas',tags:['flores','palitos',...plants.map(p=>p[2]),'1 graveto 2 gravetos 3 gravetos palitinhos cogumelos samambaias']}:e);
  }
 // Modelos em unidades de 1/16 de bloco, com projeção isométrica.
+ // Texturas vanilla 1.20.2 via PrismarineJS/minecraft-assets (data/1.20.2/blocks).
+ const pixels={"oak_planks":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAFVBMVEXCnWK4lF+vj1WfhE2WdEF+YjdnUCyo+21oAAAAcElEQVR42g3CARXDIAwFwM/DAAk1kGQCVoKDDQeAA+JfQnvvwAV4XyD9CSk5hMS8yYUxR6wTG+WLjKQ3hFtvQgwX/RCbI9aIWHOjJMWrgonMzTqSuqt6RcwRZ+xALqkiJ0DJ7WZWWONO5o6zz3+ciAdixhUFVj2uwQAAAABJRU5ErkJggg==","dark_oak_planks":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAFVBMVEVTOBpPMhhJLxc+KRI6JBEwHg4pGgyUw7h6AAAAcElEQVR42g3CARXDIAwFwM/DAAk1kGQCVoKDDQeAA+JfQnvvwAV4XyD9CSk5hMS8yYUxR6wTG+WLjKQ3hFtvQgwX/RCbI9aIWHOjJMWrgonMzTqSuqt6RcwRZ+xALqkiJ0DJ7WZWWONO5o6zz3+ciAdixhUFVj2uwQAAAABJRU5ErkJggg==","acacia_planks":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAFVBMVEXCbT+6YzetXTKgVjCZUCuPTCqIRyhX8/nHAAAAcElEQVR42g3CARVCIQwF0DctwMYvsM0AfkYDpQHQgPWPoPdcSAH+L7B9lI0DyurR9MKYI9fJjfLGE2Q3VFpvyoJQe7F4INfIXHOjkIGACmH2cO8gizCLipwjz9gJKlTxIMA4/GYxeJPOHoGzz3eczB9ikBUCOPdNbQAAAABJRU5ErkJggg==","spruce_planks":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAFVBMVEWIZTmCYTp6WjRwUi5hSy5aRCRVOh/7MrZ8AAAAcElEQVR42g3CARXDIAwFwM/DAAk1kGQCVoKDDQeAA+JfQnvvwAV4XyD9CSk5hMS8yYUxR6wTG+WLjKQ3hFtvQgwX/RCbI9aIWHOjJMWrgonMzTqSuqt6RcwRZ+xALqkiJ0DJ7WZWWONO5o6zz3+ciAdixhUFVj2uwQAAAABJRU5ErkJggg==","mangrove_planks":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAFVBMVEWLTTp/QjR3OTR1MTZvKi1kJCNdHB5hJCK6AAAAcElEQVR42g3CARXDIAwFwM/DAAk1kGQCVoKDDQeAA+JfQnvvwAV4XyD9CSk5hMS8yYUxR6wTG+WLjKQ3hFtvQgwX/RCbI9aIWHOjJMWrgonMzTqSuqt6RcwRZ+xALqkiJ0DJ7WZWWONOpo6zz3+ciAdiCxT0LIjv6QAAAABJRU5ErkJggg==","cherry_planks":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAFVBMVEXnysXnwrvnurTms63hqKHdnZfNhYCx8SuFAAAAcElEQVR42g3CARXDIAwFwM/DAAk1kGQCVoKDDQeAA+JfQnvvwAV4XyD9CSk5hMS8yYUxR6wTG+WLjKQ3hFtvQgwX/RCbI9aIWHOjJMWrgonMzTqSuqt6RcwRZ+xALqkiJ0DJ7WZWWONO5o6zz3+ciAdixhUFVj2uwQAAAABJRU5ErkJggg==","jungle_planks":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAFVBMVEW/jmu4h2SqeVSfcUqXakR4VDdoRi9pw/u1AAAAcElEQVR42g3CARXDIAwFwM/DAAk1kGQCVoKDDQeAA+JfQnvvwAV4XyD9CSk5hMS8yYUxR6wTG+WLjKQ3hFtvQgwX/RCbI9aIWHOjJMWrgonMzTqSuqt6RcwRZ+xALqkiJ0DJ7WZWWONO5o6zz3+ciAdixhUFVj2uwQAAAABJRU5ErkJggg==","birch_planks":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAFVBMVEXXy43XwYXIt3q4qHWun3allGeei2GOL9VAAAAAcElEQVR42g3CARXDIAwFwM/DAAk1kGQCVoKDDQeAA+JfQnvvwAV4XyD9CSk5hMS8yYUxR6wTG+WLjKQ3hFtvQgwX/RCbI9aIWHOjJMWrgonMzTqSuqt6RcwRZ+xALqkiJ0DJ7WZWWONO5o6zz3+ciAdixhUFVj2uwQAAAABJRU5ErkJggg==","cactus_top":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAG1BMVEUAAAC6v5Wfp21kmDJbjCtSfSZCZSBBZB45WBq5uCNzAAAAAXRSTlMAQObYZgAAAG5JREFUeNo9jrsNwCAMRFNFLJANCD2yGSACJuBTpyCIBdLThLljXHDVk9/Jum1F1FbVaH3bU04UgqgcFn8TmAsDgXgs4jGVRAtuqmACgJmgAwKXAbQ/qZwsHfiPcRBZeekKq/yll5QYrdbR+lrxA2ctHqlAUWwKAAAAAElFTkSuQmCC","cactus_side":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAG1BMVEUAAAC6v5Wfp21kmDJbjCtSfSZJcSJCZSA5WBr/g0faAAAAAXRSTlMAQObYZgAAAHZJREFUeNoVyjENAlEQRdE7rwCSXzDfCyggwQACCA4WBxQIwAISkIATHOyrtiFh2D310eZwPO3u+5uqt6DqocY6+DBosot3WNRYcckU7sB8kvyBBxkrC0RuI2vJ6QJQ8bXJl4gVkGc1YLTRVEkAAvd6grAjr+YPAdcsd2DkCuIAAAAASUVORK5CYII=","hopper_outside":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAFVBMVEVnYWFZWFhPT09JSEg/PkI0NDgtLTJeyx3WAAAAY0lEQVR42j3JURHDMAyDYZXB4iGowyAKg9gM7DJI+ENYbu31O93/IhwfAMdu0fIHLSKyA/JUPaVCK8nWCNoNa8285ryQFrbnYB8klRhCq+3rCBtkt0Q+sB4wy73o8KCnZ7zXD5ZDHhsysOjXAAAAAElFTkSuQmCC","hopper_top":"iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAYklEQVQ4y2Pw9PD47+/vD8aRERFwnJ6YiIJh4jC1IAzSywBjkINBeuEGmJhY/Le3cyIKg9RiGACSYCASgNTCDQD5i1wDQHopNwAUwuQaANI7HAwY+Fig2ACqJWWyMxOl2RkAZowlDF2IQ5oAAAAASUVORK5CYII="};
  const models=new Map();
  const timber={acacia:'#bd663c',oak:'#bc9258',spruce:'#896038',birch:'#e5d299',dark_oak:'#58381f',jungle:'#b7805b',cherry:'#f6c7c2',mangrove:'#944935'};
  function block(kind,wood='oak'){
@@ -48,12 +50,12 @@
    function face(matrix,w,h,fill,shade,pattern){
      shapes+='<g transform="matrix('+matrix+')"><rect width="'+w+'" height="'+h+'" fill="'+fill+'"/>';
      if(pattern)shapes+='<rect width="'+w+'" height="'+h+'" fill="url(#'+pattern+')"/>';
-     shapes+='<rect width="'+w+'" height="'+h+'" fill="black" opacity="'+shade+'" stroke="#20180f" stroke-width=".35"/></g>';
+     shapes+='<rect width="'+w+'" height="'+h+'" fill="black" opacity="'+shade+'" stroke="#20180f" stroke-width=".15"/></g>';
    }
    function box(x,y,z,w,d,h,color=paint,pattern='boards',top=pattern){
-     const X=32+2*(x-y),Y=36+x+y-2*(z+h);
-     face([2,1,0,2,X-2*d,Y+d],w,h,color,.14,pattern);
-     face([-2,1,0,2,X+2*w,Y+w],d,h,color,.35,pattern);
+     const X=32+2*(x-y),Y=42+x+y-2.45*(z+h);
+     face([2,1,0,2.45,X-2*d,Y+d],w,h,color,.09,pattern);
+     face([-2,1,0,2.45,X+2*w,Y+w],d,h,color,.35,pattern);
      face([2,1,-2,1,X,Y],w,d,color,0,top);
    }
    if(kind==='Cacto'){
@@ -65,9 +67,9 @@
      box(2,2,13,12,12,1,'#e79b35','');
      box(7,15,7,2,1,4,'#e6e4de','');
    }else if(kind==='Funil'){
-     box(6,6,0,4,4,5,'#53535b','');
-     box(3,3,5,10,10,5,'#63636c','');
-     box(0,0,10,16,16,6,'#85858b','');
+     box(6,6,0,4,4,5,'#53535b','metal');
+     box(3,3,5,10,10,5,'#63636c','metal');
+     box(0,0,10,16,16,6,'#85858b','metal','rim');
      box(2,2,16,12,12,0,'#292831','');
    }else if(kind==='Escada'){
      box(0,0,0,16,16,8);box(0,0,8,16,8,8);
@@ -76,10 +78,10 @@
      for(const z of [5,11])box(0,7,z,16,2,3);
      for(const x of [1,11])box(x,6,0,4,4,16);
    }else box(0,0,0,16,16,16);
-   const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 2 66 68"><defs>'+
-    '<pattern id="boards" width="16" height="8" patternUnits="userSpaceOnUse"><path fill="#000" opacity=".26" d="M0 0h16v.7H0zM0 4h16v.7H0zM4 0h.7v4H4zM12 4h.7v4H12zM7 2h4v.6H7zM1 6h6v.6H1z"/><path fill="white" opacity=".21" d="M0 1h4v.7H0zM6 5h5v.7H6zM12 3h4v.6h-4z"/></pattern>'+
-    '<pattern id="ribs" width="5" height="8" patternUnits="userSpaceOnUse"><path fill="#276526" d="M0 0h2v8H0z"/><path fill="#9abf44" d="M2 0h1v8H2z"/><path fill="#142c12" d="M1 1h1v2H1zM4 5h1v1H4z"/><path fill="#e5dfac" d="M0 1h1v1H0zM3 5h1v1H3z"/></pattern>'+
-    '<pattern id="crown" width="14" height="14" patternUnits="userSpaceOnUse"><path fill="#29712c" d="M0 0h14v14H0z"/><path fill="#82b746" d="M2 2h10v10H2z"/><path fill="#519133" d="M4 4h6v6H4z"/><path fill="#bfd75b" d="M6 5h2v4H6zM5 6h4v2H5z"/></pattern></defs>'+shapes+'</svg>';
+   const textures=kind==='Cacto'?{ribs:'cactus_side',crown:'cactus_top'}:kind==='Funil'?{metal:'hopper_outside',rim:'hopper_top'}:kind==='Baú'?{}:{boards:wood+'_planks'};
+   const defs=Object.entries(textures).map(([id,file])=>
+     '<pattern id="'+id+'" width="16" height="16" patternUnits="userSpaceOnUse"><image width="16" height="16" style="image-rendering:pixelated" xlink:href="data:image/png;base64,'+pixels[file]+'"/></pattern>').join('');
+   const svg='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-1 1 66 75"><defs>'+defs+'</defs>'+shapes+'</svg>';
    const src='data:image/svg+xml,'+encodeURIComponent(svg);
    models.set(key,src);return src;
  }
