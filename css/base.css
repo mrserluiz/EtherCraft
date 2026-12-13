@@ -174,3 +174,12 @@ strong {
     --container-width: 1240px;
   }
 }
+
+/* Padrão de ícones do site: PNGs do jogo ou pixel art original 16×16
+   no estilo Minecraft em lugar de emojis. Priorizar os ícones oficiais
+   do EtherCraft quando fornecidos. Fonte: PrismarineJS/minecraft-assets/data/1.20.2/items */
+.game-icon{display:inline-block;width:var(--icon-size,1em);height:var(--icon-size,1em);vertical-align:-.12em;background:center/contain no-repeat;image-rendering:pixelated;flex:none}
+.game-icon--star{background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAHlBMVEUAAAD9/6ja4uLg4nfL1ta5ycnS0gCIpKRkkJBVa2uOynhjAAAAAXRSTlMAQObYZgAAAEpJREFUeNpjwA4aoDRHJZTRrj4BwmgVhTA6SkQqQSyOUhcR10qQCkXBZMHwCSARV9NwsL6ZJaKVENVTxaHap7tDGZyVDFAwAdliAFlNENjnSBVaAAAAAElFTkSuQmCC")}
+.game-icon--clock{background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAJ1BMVEUAAAD797f99V///wD61krMzADpsRXclhOyZBFJaNg6U6x1KAIYFhaXvgRuAAAAAXRSTlMAQObYZgAAAINJREFUeNpjAIKODgYw6FByAbM4krKWuTUAGW1aS6OWZAAZTauMjWd5A2XUVhobz0zZwMChtXKy5cwlQIbXyolaYIbHmUM+Z1o2MHCrCKokqaQAGUUuLmlp7hsYGLYruaS5VDMwMOwoV1Kp6AYyuNvLOzo2MADB7vaO3QwMYNZuBgYGAAh/KIjSNgi2AAAAAElFTkSuQmCC")}
+.game-icon--paper{background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAd0lEQVQ4y9WRSwrAIAxEvX1u4x28RO7Qdte1YJnCgFZTP4tCA0EQ35sQnftFee8Tehne9iOp6pyEqQBjPO+GaEjCVIJ5QygiaTi11XhTSQhayc8pCskMzF1UE+CiJ+FvmDt4kzDVhC0JzhBCH2xJCE7BuWQJ/Lwu2PhVdE0qW9YAAAAASUVORK5CYII=")}
+.game-icon--pickaxe{background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAHlBMVEUAAAAz68srx6wnspqJZydoTh5JNhUOPzYoHgsIJSBDqdTeAAAAAXRSTlMAQObYZgAAAEZJREFUeNpjwArKywvANLuQsXoqmFU509iDAQKSLCE0W4TRBDAjpWHyBIgAw+QJEAGGSRMgAgwTJ0AEGDihAlAtUEYHms0AO88PQ5cytswAAAAASUVORK5CYII=")}
