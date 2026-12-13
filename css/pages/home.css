@@ -100,9 +100,17 @@
 .hero {position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 105%,#dac3ff38,transparent 67%)}
 .hero-content {position:relative;z-index:1}
 .realm-hills {position:absolute;inset:auto 0 0;width:100%;height:37%;pointer-events:none;z-index:-1}
-.zio-greet {position:absolute;right:0;bottom:0;z-index:3;display:block;width:28rem;height:15rem;color:#381c4c;text-decoration:none;perspective:800px;animation:peek-in .8s ease-out both}
-.zio-talk {position:absolute;right:17rem;bottom:8.3rem;background:#fff4d9;border:3px solid #371a4a;box-shadow:inset 0 -4px #dfc18d,0 4px #301b49aa;padding:.75rem .9rem 1rem;line-height:1.45;font-size:.9rem;border-radius:12px;white-space:nowrap}
-.zio-talk:after {content:"";position:absolute;right:-9px;top:46%;background:#fff4d9;width:14px;height:14px;transform:rotate(45deg);border:solid #371a4a;border-width:3px 3px 0 0}
+.zio-greet {position:fixed;right:0;bottom:0;z-index:50;display:block;width:24rem;height:17rem;color:#381c4c;text-decoration:none;perspective:800px;transform-origin:bottom right;scale:var(--zio-size,1);pointer-events:none;animation:peek-in .95s cubic-bezier(.25,.7,.32,1) both}
+.zio-greet .zio-talk {pointer-events:auto;z-index:2}
+.zio-greet:focus-visible {outline:none}
+.zio-greet:focus-visible .zio-talk{outline:3px solid gold}
+.zio-greet .zio-model{pointer-events:auto}
+.zio-greet.is-away {scale:calc(var(--zio-size,1) * .64)}
+.zio-greet.is-away:not(:focus-visible) .zio-talk{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){.zio-greet{transition:scale .28s ease-out}}
+.zio-talk {position:absolute;right:12.2rem;bottom:10.7rem;background:#fff4d9;border:3px solid #371a4a;box-shadow:inset 0 -4px #dfc18d,0 4px #301b49aa;padding:.75rem .9rem 1rem;line-height:1.45;font-size:.9rem;border-radius:12px;white-space:nowrap}
+.zio-talk:before,.zio-talk:after{content:"";position:absolute;bottom:-16px;right:-16px;width:49px;height:37px;clip-path:polygon(0 59%,64% 0,100% 100%);background:#371a4a}
+.zio-talk:after{bottom:-11px;right:-10px;width:44px;height:34px;background:#fff4d9}
 .zio-talk b {color:#85298f;display:block;font-size:.75rem;letter-spacing:.08em}
 .zio-talk small {display:block;color:#673187;margin-top:.26rem}
 .zio-greet:hover .zio-talk,.zio-greet:focus-visible .zio-talk {background:#fff9eb;box-shadow:inset 0 -4px #dfc18d,0 0 20px #ffca6880}
@@ -117,19 +125,19 @@
 .zb i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--h) / 2));filter:brightness(.76)}
 .zb.head {transform:rotateY(-6deg) rotateX(4deg)}
 
-.zb.wave {animation:hello-zio 7s ease-in-out infinite}
-.zio-greet:hover .wave {animation:hello-zio 2.8s ease-in-out infinite}
-@keyframes hello-zio {0%,45%,100%{transform:rotateZ(18deg) rotateX(12deg)}10%,22%,34%{transform:rotateZ(145deg) rotateX(24deg)}16%,28%{transform:rotateZ(118deg) rotateX(24deg)}}
-@keyframes peek-in {from{transform:translateX(110%)}to{transform:translateX(0)}}
-@media(max-width:80rem){.hero{padding-bottom:14rem}.zio-greet{transform-origin:bottom right;scale:.85}}
-@media(max-width:40rem){.realm-sky{width:33%;height:70%}.hero{padding:3rem 0 12rem}.zio-greet{scale:.72}.realm-hills{height:24%}}
-@media(prefers-reduced-motion:reduce){.zio-greet,.zio-greet .wave,.zio-greet:hover .wave{animation:none}.zb.wave{transform:rotateZ(131deg) rotateX(22deg)}}
+.zb.wave {animation:hello-zio .63s ease-in-out infinite alternate}
+.zio-greet.greeted .wave {animation:none;transform:rotateZ(96deg) rotateX(19deg)}
+@keyframes hello-zio {from{transform:rotateZ(98deg) rotateX(20deg)}to{transform:rotateZ(126deg) rotateX(24deg)}}
+@keyframes peek-in {0%{transform:translate(105%,28%) rotate(9deg)}55%{transform:translate(-4%,-13%) rotate(-3deg)}78%{transform:translate(1%,1%)}91%{transform:translate(0,-3%)}100%{transform:translate(0,0)}}
+@media(max-width:80rem){.hero{padding-bottom:14rem}}
+@media(max-width:40rem){.realm-sky{width:33%;height:70%}.hero{padding:3rem 0 12rem}.realm-hills{height:24%}}
+@media(prefers-reduced-motion:reduce){.zio-greet,.zio-greet .wave,.zio-greet:hover .wave{animation:none}.zb.wave{transform:rotateZ(110deg) rotateX(22deg)}}
 
 .zb i {background-position:var(--uv);background-repeat:no-repeat}
 .zb.layer {scale:1.055;pointer-events:none}
 .zb.head.layer{scale:1.095;transform-origin:center}
 .zb.head{transform-origin:center}
-@media(max-width:360px){.zio-greet{scale:.64}}
+
 
 @media(min-width:80.01rem){.hero{min-height:max(30rem,calc(100svh - var(--header-height-desktop) - 4.5rem))}}
-@media(max-width:300px){.zio-greet{scale:.55}}
+
