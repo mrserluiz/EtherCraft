@@ -337,5 +337,22 @@
     "destaques": [
       "Fazenda"
     ]
+  },
+  {
+    "id": "bigorna",
+    "titulo": "Bigorna",
+    "subtitulo": "Oficina do reino",
+    "tema": "forja",
+    "imagem": "https://minecraft.wiki/images/thumb/Anvil_%28N%29_JE3.png/150px-Anvil_%28N%29_JE3.png?d438e",
+    "descricao": "Para forjar uma bigorna, separe 3 blocos de ferro e 4 barras de ferro. Se começar só com barras, guarde 31 ao todo. Use 27 para fazer os três blocos e reserve as outras quatro para a bancada."
+  },
+  {
+    "id": "berrante",
+    "titulo": "Berrante",
+    "subtitulo": "Pet Horse • Chamado da montaria",
+    "tema": "geral",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/goat_horn.png",
+    "descricao": "Use o berrante para chamar seu Cavalo Companheiro. Leve-o na barra de atalhos para ter sua montaria por perto quando a viagem a pé ficar longa.",
+    "notaMargem": "“Tocar uma vez já basta”, escreveu o Fazendeiro. “Na terceira, o Velho Aventureiro apareceu com um prato, achando que era hora da janta.”"
   }
 ]
