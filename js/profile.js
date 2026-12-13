@@ -8,6 +8,7 @@ import {
 import {
   doc,
   getDoc,
+  onSnapshot,
   setDoc,
   updateDoc,
   serverTimestamp
@@ -247,6 +248,24 @@ nameObserver.observe(profileIdentity);
 document.fonts.ready.then(fitProfileName);
 document.fonts.addEventListener('loadingdone', fitProfileName);
 
+let stopXP;
+function watchXP(uid) {
+  const levelText = document.getElementById('xp-level');
+  const fill = document.getElementById('xp-fill');
+  const info = document.getElementById('xp-info');
+  function draw(data) {
+    const {level, progress} = data || {};
+    const valid = Number.isSafeInteger(level) && level >= 0 &&
+      Number.isFinite(progress) && progress >= 0 && progress <= 1;
+    levelText.textContent = valid ? String(level) : '–';
+    fill.style.width = valid ? progress * 100 + '%' : '0%';
+    info.textContent = valid ? 'Nível ' + level + ' · ' + Math.floor(progress * 100) + '% até o próximo nível' : 'XP do jogo indisponível';
+  }
+  draw();
+  // Documento por UID do Firebase, a ser escrito exclusivamente pela integração do servidor.
+  return onSnapshot(doc(db,'minecraftProgress',uid), snap => draw(snap.data()), () => draw());
+}
+
 function renderUser(user) {
   const isAdmin = currentProfile?.role === 'admin';
 
@@ -267,15 +286,22 @@ function renderUser(user) {
   const badges = document.getElementById('journey-badges');
   if(badges){
     const milestones = [['paper','E-mail verificado',user.emailVerified],['pickaxe','Nome no jogo',currentProfile?.minecraftNick],['star','Primeiro favorito',currentProfile?.favoritos?.length]];
+    document.getElementById('badge-info').textContent=milestones.filter(m=>m[2]).length+' de '+milestones.length+' emblemas · Selecione um item';
     badges.replaceChildren(...milestones.map(([icon,title,earned])=>{
-      const item=document.createElement('span');
+      const item=document.createElement('button');
+      item.type='button';
       item.className=earned?'earned':'locked';
       const sprite=document.createElement('i');
       sprite.className='game-icon game-icon--'+icon;
       sprite.setAttribute('aria-hidden','true');
-      item.append(sprite,' '+title);
-      item.title=earned?'Conquistado':'Pendente';
-      item.setAttribute('aria-label',title+' — '+item.title);
+      item.append(sprite);
+      item.title=title+' — '+(earned?'Conquistado':'Pendente');
+      item.setAttribute('aria-label',item.title);
+      item.setAttribute('aria-pressed','false');
+      item.onclick=()=>{
+        for(const slot of badges.children) slot.setAttribute('aria-pressed',String(slot===item));
+        document.getElementById('badge-info').textContent=item.title;
+      };
       return item;
     }));
   }
@@ -324,6 +350,7 @@ if (!firebaseConfigured || !auth || !db) {
 } else {
   await authPersistenceReady;
   onAuthStateChanged(auth, async (user) => {
+    stopXP?.();
     if (!user) {
       window.location.replace('login.html');
       return;
@@ -331,7 +358,7 @@ if (!firebaseConfigured || !auth || !db) {
     try {
       await reload(user);
       currentProfile = await ensureFirestoreProfile(auth.currentUser || user);
-      if(currentProfile) renderUser(auth.currentUser || user);
+      if(currentProfile && auth.currentUser?.uid===user.uid) {renderUser(auth.currentUser); stopXP=watchXP(user.uid);}
     } catch (error) {
       profileLoading.hidden = true;
       showMessage(`Não foi possível carregar seu perfil no Firestore. (${error?.code || 'erro'})`, 'error');
