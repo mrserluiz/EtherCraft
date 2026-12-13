@@ -122,7 +122,7 @@ function renderUser(user) {
 }
 
 function goToProfile() {
-  window.location.href = 'perfil.html';
+  window.location.href = new URLSearchParams(location.search).get('zio')==='guia' ? 'perfil.html?zio=guia' : 'perfil.html';
 }
 
 async function createFirestoreProfile(user, minecraftName, discordId) {
