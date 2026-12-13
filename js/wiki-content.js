@@ -21,14 +21,10 @@
   let savingEntry = false;
   let noticeTimer = null;
   let menuPageIndex = null;
-  let pageTurnInProgress = false;
-  let pageTurnAssetPromise = null;
 
   const BOOK_WIDTH = 1412;
   const BOOK_HEIGHT = 833;
   const MENU_ITEMS_PER_PAGE = 8;
-  const PAGE_TURN_DURATION = 1320;
-  const PAGE_TURN_MIDPOINT = 630;
   const desktopBookMedia = window.matchMedia('(min-width: 56rem)');
 
   const CLOUDINARY_CLOUD_NAME = 'uofznsju';
@@ -98,81 +94,11 @@
     return './';
   }
 
-  function pageTurnImageUrl() {
-    return new URL(`${getSitePrefix()}assets/images/wiki/page-turn.gif?v=20260926-turn2`, window.location.href).href;
-  }
-
-  function ensurePageTurnAsset() {
-    if (pageTurnAssetPromise) return pageTurnAssetPromise;
-    pageTurnAssetPromise = fetch(pageTurnImageUrl(), { cache: 'force-cache' })
-      .then(response => response.ok ? response.blob() : null)
-      .then(blob => {
-        if (!blob) pageTurnAssetPromise = null;
-        return blob;
-      })
-      .catch(error => {
-        console.warn('EtherCraft Wiki: não foi possível pré-carregar a virada de página.', error);
-        pageTurnAssetPromise = null;
-        return null;
-      });
-    return pageTurnAssetPromise;
-  }
-
-  function createPageTurnOverlay(direction, animationBlob) {
-    const frame = root.querySelector('.wiki-category-book-frame');
-    if (!frame) return null;
-    const bounds = frame.getBoundingClientRect();
-    const overlay = document.createElement('img');
-    const objectUrl = URL.createObjectURL(animationBlob);
-    overlay.className = `wiki-page-turn-overlay is-${direction}`;
-    overlay.src = objectUrl;
-    overlay.alt = '';
-    overlay.setAttribute('aria-hidden', 'true');
-    Object.assign(overlay.style, {
-      left: `${bounds.left}px`,
-      top: `${bounds.top}px`,
-      width: `${bounds.width}px`,
-      height: `${bounds.height}px`
-    });
-    document.body.appendChild(overlay);
-    return { overlay, objectUrl };
-  }
-
-  async function turnMenuPage(direction) {
-    if (pageTurnInProgress) return;
-    const totalPages = Math.max(1, Math.ceil(entries.length / MENU_ITEMS_PER_PAGE));
+  function turnMenuPage(direction) {
     const targetPage = menuPageIndex + (direction === 'next' ? 1 : -1);
-    if (targetPage < 0 || targetPage >= totalPages) return;
-    pageTurnInProgress = true;
-
-    const animationBlob = await ensurePageTurnAsset();
-    if (!desktopBookMedia.matches || !animationBlob) {
-      menuPageIndex = targetPage;
-      render();
-      pageTurnInProgress = false;
-      return;
-    }
-
-    const animation = createPageTurnOverlay(direction, animationBlob);
-    if (!animation) {
-      pageTurnInProgress = false;
-      menuPageIndex = targetPage;
-      render();
-      return;
-    }
-
-    const changePage = () => {
-      menuPageIndex = targetPage;
-      render();
-    };
-    if (direction === 'next') requestAnimationFrame(changePage);
-    else window.setTimeout(changePage, PAGE_TURN_MIDPOINT);
-
-    window.setTimeout(() => {
-      animation.overlay.remove();
-      URL.revokeObjectURL(animation.objectUrl);
-      pageTurnInProgress = false;
-    }, PAGE_TURN_DURATION + 100);
+    if (targetPage < 0 || targetPage * MENU_ITEMS_PER_PAGE >= entries.length) return;
+    menuPageIndex = targetPage;
+    render();
   }
 
   async function ensureWikiStorage() {
@@ -664,6 +590,5 @@
   window.addEventListener('resize', syncBookScale, { passive: true });
   desktopBookMedia.addEventListener?.('change', syncBookScale);
   window.EtherCraftWiki = { refreshAdmin: syncAdminState, reload: loadEntries };
-  ensurePageTurnAsset();
   loadEntries().then(syncAdminState);
 })();
