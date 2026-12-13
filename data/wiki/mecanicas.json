@@ -7,13 +7,18 @@
     "descricao": "Na minha taverna, a primeira ferramenta do aprendiz é um relógio. Encha o caldeirão com água e acenda uma fogueira por baixo. Use cada ingrediente da receita no caldeirão. Para consultar o tempo de preparo, use o relógio nele. Quando chegar a hora, encha três frascos de vidro para recolher toda a bebida.",
     "conselho": "Confira se a receita termina aqui ou se ainda pede destilação ou envelhecimento.",
     "destaques": [
-      "Caldeirão",
-      "Relógio",
-      "Frascos"
+      "Bebidas",
+      "Tempo",
+      "Caldeirão"
     ],
     "fonte": "https://breweryx.breweryteam.dev/docs/gameplay/brewing/",
     "imagem": "",
-    "tema": "bebidas"
+    "tema": "bebidas",
+    "tags": [
+      "Caldeirão",
+      "Relógio",
+      "Frascos"
+    ]
   },
   {
     "id": "envelhecimento-em-barril",
@@ -25,12 +30,17 @@
     "notaMargem": "O Velho Aventureiro escreveu “abrir quando eu voltar”. Já faz sete anos que ele saiu pra buscar pão.",
     "destaques": [
       "Bebidas",
-      "Madeira",
-      "Tempo"
+      "Tempo",
+      "Fermentação"
     ],
     "fonte": "https://breweryx.breweryteam.dev/docs/gameplay/aging/",
     "imagem": "",
-    "tema": "bebidas"
+    "tema": "bebidas",
+    "tags": [
+      "Bebidas",
+      "Madeira",
+      "Tempo"
+    ]
   },
   {
     "id": "theosis-raridade",
@@ -40,6 +50,10 @@
     "icone": "⚒️",
     "descricao": "Antes de guardar o saque, compare duas peças do mesmo tipo. Leia a raridade, os benefícios e os espaços para gemas. A escala vai de comum a incomum, raro, épico e mítico. Uma peça com o benefício certo para sua jornada pode valer mais que outra de grau superior.",
     "destaques": [
+      "Equipamentos",
+      "Raridade"
+    ],
+    "tags": [
       "Raridade",
       "Equipamentos"
     ]
@@ -52,6 +66,11 @@
     "icone": "⚒️",
     "descricao": "Na bancada, combine uma bigorna e um olho do Ender. A posição dos dois ingredientes é livre. Coloque a Bigorna Arcana no chão e interaja com ela. No modo arcano, é aqui que você trabalha as gemas. Confira o custo em níveis e o resultado antes de confirmar.",
     "destaques": [
+      "Forja",
+      "Gemas",
+      "Criação"
+    ],
+    "tags": [
       "Arcane Anvil",
       "Olho do Ender"
     ]
@@ -65,9 +84,14 @@
     "descricao": "Procure um espaço vazio na descrição da peça. Na Bigorna Arcana, combine o equipamento com a gema. Ela ocupa o primeiro encaixe livre. Leia o efeito antes de forjar. Algumas gemas só funcionam em certas peças ou em um tipo específico de ataque.",
     "destaques": [
       "Gemas",
-      "Encaixes"
+      "Encaixes",
+      "Forja"
     ],
-    "conselho": "Se o resultado não aparecer, confira a compatibilidade, o espaço livre e seus níveis de experiência."
+    "conselho": "Se o resultado não aparecer, confira a compatibilidade, o espaço livre e seus níveis de experiência.",
+    "tags": [
+      "Gemas",
+      "Encaixes"
+    ]
   },
   {
     "id": "theosis-fusao",
@@ -77,6 +101,10 @@
     "icone": "⚒️",
     "descricao": "Separe duas gemas do mesmo tipo e do mesmo grau. Combine as duas na bigorna e confira a prévia. Duas de grau I podem formar uma de grau II. Para chegar ao III, repita com duas de grau II. O Núcleo de Encaixe tem função própria e fica fora dessa sequência.",
     "destaques": [
+      "Gemas",
+      "Fusão"
+    ],
+    "tags": [
       "Fusão",
       "Grau I a III"
     ]
@@ -89,6 +117,11 @@
     "icone": "⚒️",
     "descricao": "O Socket Core serve para abrir espaço em uma peça compatível. Combine o núcleo com o equipamento na bigorna e procure um novo espaço vazio na prévia. Depois, instale a gema de efeito em uma operação separada. O limite de espaços depende das regras do reino.",
     "destaques": [
+      "Gemas",
+      "Encaixes",
+      "Criação"
+    ],
+    "tags": [
       "Socket Core",
       "Gemas"
     ]
@@ -101,10 +134,14 @@
     "icone": "⚒️",
     "descricao": "Atenção! O cortador de pedras destrói a primeira gema instalada. O equipamento conserva o encaixe vazio. Só use esse método se aceitar perder a gema. Coloque a peça no cortador e retire o equipamento alterado do espaço de entrada.",
     "destaques": [
+      "Gemas",
+      "Encaixes"
+    ],
+    "notaMargem": "O Velho perguntou se dava para colar os pedacinhos. Guardei a pergunta no mesmo cofre que o pó.",
+    "tags": [
       "Cortador de pedras",
       "Perda da gema"
-    ],
-    "notaMargem": "O Velho perguntou se dava para colar os pedacinhos. Guardei a pergunta no mesmo cofre que o pó."
+    ]
   },
   {
     "id": "theosis-cinzel",
@@ -114,10 +151,14 @@
     "icone": "⚒️",
     "descricao": "Na coluna central da bancada, coloque um cortador de pedras em cima, uma bancada de trabalho no meio e um funil embaixo. Abra o Cinzel Arcano. Depositar uma peça com raridade consome a peça e gera ressonância. Use a ressonância para trabalhar os benefícios de outros equipamentos.",
     "destaques": [
+      "Forja",
+      "Equipamentos"
+    ],
+    "conselho": "Separe o equipamento que você quer usar antes de entregar as peças sobressalentes. O depósito é definitivo.",
+    "tags": [
       "Arcane Chisel",
       "Perks"
-    ],
-    "conselho": "Separe o equipamento que você quer usar antes de entregar as peças sobressalentes. O depósito é definitivo."
+    ]
   },
   {
     "id": "theosis-despertar",
@@ -127,6 +168,11 @@
     "icone": "⚒️",
     "descricao": "Leve uma peça compatível sem raridade ao Cinzel Arcano. Escolha Despertar Item (Awaken Item) e examine o custo em experiência. O pó arcano é opcional e pode alterar as chances de cada raridade. O grau final é sorteado.",
     "destaques": [
+      "Equipamentos",
+      "Raridade",
+      "Pó arcano"
+    ],
+    "tags": [
       "Pó arcano",
       "Raridade"
     ]
@@ -139,6 +185,10 @@
     "icone": "⚒️",
     "descricao": "Se a mesa de decomposição estiver habilitada, coloque uma âncora de renascimento diretamente sobre um barril. Interaja com a estrutura e insira gemas iguais, do mesmo grau. Inicie a decomposição e recolha o pó no barril. As gemas usadas são consumidas.",
     "destaques": [
+      "Forja",
+      "Pó arcano"
+    ],
+    "tags": [
       "Decomposição",
       "Pó arcano"
     ]
@@ -152,6 +202,10 @@
     "descricao": "Cerque um livro com oito porções iguais de pó arcano na bancada. O tomo bruto extrai parte dos encantamentos e o refinado extrai todos. Ambos consomem o equipamento! O tomo perfeito preserva a peça e exclui as maldições do livro. Confira o resultado na bigorna antes de aceitar.",
     "destaques": [
       "Encantamentos",
+      "Equipamentos"
+    ],
+    "tags": [
+      "Encantamentos",
       "Tomos"
     ]
   },
@@ -163,6 +217,10 @@
     "icone": "🍂",
     "descricao": "Digite /season para consultar a estação, o dia e o ano. Para ver mais detalhes, tente /season info. O ciclo segue primavera, verão, outono e inverno. Antes de semear ou viajar, consulte o guia com /season guide se o comando estiver disponível.",
     "destaques": [
+      "Tempo",
+      "Estações"
+    ],
+    "tags": [
       "Estações do ano",
       "Calendário"
     ]
@@ -175,10 +233,15 @@
     "icone": "🌾",
     "descricao": "Com a volta das abelhas, prepare canteiros irrigados para trigo, cenouras, batatas e abóboras. Esses cultivos costumam prosperar na primavera. Guarde uma parte de cada colheita para o próximo plantio.",
     "destaques": [
-      "Agricultura",
+      "Estações",
+      "Cultivo",
       "Primavera"
     ],
-    "conselho": "O velho ainda me deve um saco de batatas. Assou até as que eu tinha separado pro plantio! Primeiro replante cada leira. Só depois leve o que sobrou pra cozinha."
+    "conselho": "O velho ainda me deve um saco de batatas. Assou até as que eu tinha separado pro plantio! Primeiro replante cada leira. Só depois leve o que sobrou pra cozinha.",
+    "tags": [
+      "Agricultura",
+      "Primavera"
+    ]
   },
   {
     "id": "as-verao",
@@ -188,6 +251,11 @@
     "icone": "🌾",
     "descricao": "O verão favorece melancias, cana-de-açúcar e cactos. Reserve a margem da água para a cana. Deixe espaço livre ao lado dos pés de melancia para os frutos e plante os cactos na areia, longe da passagem.",
     "destaques": [
+      "Estações",
+      "Cultivo",
+      "Verão"
+    ],
+    "tags": [
       "Agricultura",
       "Verão"
     ]
@@ -200,6 +268,11 @@
     "icone": "🌾",
     "descricao": "Aproveite o outono para colher frutas vermelhas doces e cultivar cogumelos. Reserve uma parte da despensa para o inverno. Deixe os arbustos longe do caminho até o celeiro, pois os espinhos podem ferir quem passa.",
     "destaques": [
+      "Estações",
+      "Cultivo",
+      "Outono"
+    ],
+    "tags": [
       "Agricultura",
       "Outono"
     ]
@@ -212,6 +285,11 @@
     "icone": "🌾",
     "descricao": "No frio, muitas lavouras ao ar livre crescem devagar ou param de crescer. Antes da primeira neve, separe sementes, comida pronta e alimento para os animais. Se a plantação ficar parada, confira a estação antes de refazer os canteiros.",
     "destaques": [
+      "Estações",
+      "Cultivo",
+      "Inverno"
+    ],
+    "tags": [
       "Agricultura",
       "Inverno"
     ]
@@ -224,6 +302,10 @@
     "icone": "🍂",
     "descricao": "Observe a estação antes de viajar em busca de animais. Na primavera, procure abelhas e ovelhas. No verão, explore as águas em busca de peixes e tartarugas. No outono, fique atento às raposas. No inverno, procure lobos. A estação favorece encontros, mas não garante que uma criatura apareça.",
     "destaques": [
+      "Animais",
+      "Estações"
+    ],
+    "tags": [
       "Migração",
       "Fauna"
     ]
@@ -236,6 +318,10 @@
     "icone": "🍂",
     "descricao": "Quando o reino anunciar a Lua de Sangue, prepare-se para passar a noite acordado. O sono fica bloqueado e as criaturas hostis podem ficar mais fortes. Feche os acessos ao abrigo, ilumine o pátio e combine um ponto de encontro com seus companheiros.",
     "destaques": [
+      "Eventos",
+      "Tempo"
+    ],
+    "tags": [
       "Blood Moon",
       "Evento sazonal"
     ]
@@ -248,6 +334,10 @@
     "icone": "🍂",
     "descricao": "Se o aviso de onda de calor aparecer durante o dia, procure sombra. A exposição prolongada ao sol pode causar efeitos negativos. Aproveite para explorar uma galeria subterrânea ou cuidar do depósito até a temperatura baixar.",
     "destaques": [
+      "Eventos",
+      "Clima"
+    ],
+    "tags": [
       "Heat Wave",
       "Evento sazonal"
     ]
@@ -260,6 +350,10 @@
     "icone": "🍂",
     "descricao": "Quando chegar o aviso de frio intenso, interrompa a viagem a céu aberto. Procure um lugar fechado e iluminado para se aquecer. Se estiver longe de casa, faça um pequeno abrigo e marque a entrada para encontrá-la durante a nevasca.",
     "destaques": [
+      "Eventos",
+      "Clima"
+    ],
+    "tags": [
       "Cold Snap",
       "Evento sazonal"
     ]
@@ -273,6 +367,11 @@
     "subtitulo": "AeternumSeasons 4.7 • Regras padrão",
     "icone": "🌾",
     "destaques": [
+      "Animais",
+      "Celeiro",
+      "Reprodução"
+    ],
+    "tags": [
       "Estábulo",
       "Feno"
     ]
@@ -286,6 +385,11 @@
     "subtitulo": "AeternumSeasons 4.7 • Regras padrão",
     "icone": "🌾",
     "destaques": [
+      "Animais",
+      "Celeiro",
+      "Reprodução"
+    ],
+    "tags": [
       "Fazenda"
     ]
   },
@@ -298,6 +402,10 @@
     "subtitulo": "AeternumSeasons 4.7 • Regras padrão",
     "icone": "🌾",
     "destaques": [
+      "Cultivo",
+      "Estufa"
+    ],
+    "tags": [
       "Vidro",
       "Cultivo"
     ]
@@ -311,6 +419,11 @@
     "subtitulo": "AeternumSeasons 4.7 • Regras padrão",
     "icone": "🌾",
     "destaques": [
+      "Cultivo",
+      "Estações",
+      "Estufa"
+    ],
+    "tags": [
       "Fazenda"
     ]
   },
@@ -323,6 +436,11 @@
     "subtitulo": "AeternumSeasons 4.7 • Regras padrão",
     "icone": "🌾",
     "destaques": [
+      "Animais",
+      "Cavalos",
+      "Tempo"
+    ],
+    "tags": [
       "Fazenda"
     ]
   },
@@ -335,6 +453,10 @@
     "subtitulo": "AeternumSeasons 4.7 • Regras padrão",
     "icone": "🌾",
     "destaques": [
+      "Animais",
+      "Celeiro"
+    ],
+    "tags": [
       "Fazenda"
     ]
   },
@@ -344,7 +466,12 @@
     "subtitulo": "Oficina do reino",
     "tema": "forja",
     "imagem": "https://minecraft.wiki/images/thumb/Anvil_%28N%29_JE3.png/150px-Anvil_%28N%29_JE3.png?d438e",
-    "descricao": "Para forjar uma bigorna, separe 3 blocos de ferro e 4 barras de ferro. Se começar só com barras, guarde 31 ao todo. Use 27 para fazer os três blocos e reserve as outras quatro para a bancada."
+    "descricao": "Para forjar uma bigorna, separe 3 blocos de ferro e 4 barras de ferro. Se começar só com barras, guarde 31 ao todo. Use 27 para fazer os três blocos e reserve as outras quatro para a bancada.",
+    "tags": [],
+    "destaques": [
+      "Forja",
+      "Criação"
+    ]
   },
   {
     "id": "berrante",
@@ -353,6 +480,11 @@
     "tema": "geral",
     "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/goat_horn.png",
     "descricao": "Use o berrante para chamar seu Cavalo Companheiro. Leve-o na barra de atalhos para ter sua montaria por perto quando a viagem a pé ficar longa.",
-    "notaMargem": "“Tocar uma vez já basta”, escreveu o Fazendeiro. “Na terceira, o Velho Aventureiro apareceu com um prato, achando que era hora da janta.”"
+    "notaMargem": "“Tocar uma vez já basta”, escreveu o Fazendeiro. “Na terceira, o Velho Aventureiro apareceu com um prato, achando que era hora da janta.”",
+    "tags": [],
+    "destaques": [
+      "Cavalos",
+      "Montarias"
+    ]
   }
 ]
