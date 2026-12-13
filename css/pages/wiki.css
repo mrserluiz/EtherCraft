@@ -241,7 +241,7 @@
 .wiki-card-book img { display: block; width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 12px 14px rgba(5,2,11,.42)); transition: transform var(--transition-smooth), filter var(--transition-smooth); }
 .wiki-card-book span {
   position: absolute;
-  top: 17%;
+  top: 27%;
   white-space: nowrap;
   left: 14%;
   right: 14%;
