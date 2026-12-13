@@ -1,6 +1,7 @@
 (() => {
   function mergeGuides(type, saved, guides) {
     const keep = saved.filter(e => {
+      if (type==='receitas' && (e.id==='receita-exemplo' || /^Receita de Exemplo$/i.test(e.titulo))) return false;
       if (type === 'dimensoes') {
         if (/aether/i.test([e.id,e.titulo,e.nome].join(' '))) return false;
         if (guides.some(g=>g.id===e.id) && /^Área (dedicada|destinada)/i.test(e.descricao || '')) return false;
@@ -82,7 +83,7 @@
         const snap = await api.fs.getDocs(api.fs.collection(api.db,'wiki',type,'entries'));
         rows = snap.docs.map(doc => ({id:doc.id,...doc.data()}));
       } catch {}
-      if (['mecanicas','dimensoes'].includes(type) && rows.length) {
+      if (['mecanicas','dimensoes','receitas'].includes(type) && rows.length) {
         try {
           const guides = await (await fetch('../data/wiki/'+type+'.json',{cache:'no-store'})).json();
           rows = mergeGuides(type, rows, guides);
