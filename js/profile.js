@@ -257,9 +257,9 @@ function watchXP(uid) {
     const {level, progress} = data || {};
     const valid = Number.isSafeInteger(level) && level >= 0 &&
       Number.isFinite(progress) && progress >= 0 && progress <= 1;
-    levelText.textContent = valid ? String(level) : '–';
+    levelText.textContent = valid ? String(level) : '0';
     fill.style.width = valid ? progress * 100 + '%' : '0%';
-    info.textContent = valid ? 'Nível ' + level + ' · ' + Math.floor(progress * 100) + '% até o próximo nível' : 'XP do jogo indisponível';
+    info.textContent = valid ? 'Nível ' + level + ' · ' + Math.floor(progress * 100) + '% até o próximo nível' : '0 XP · Aguardando sincronização';
   }
   draw();
   // Documento por UID do Firebase, a ser escrito exclusivamente pela integração do servidor.
@@ -285,7 +285,7 @@ function renderUser(user) {
   if(discordInput) discordInput.value = currentProfile?.discordId || '';
   const badges = document.getElementById('journey-badges');
   if(badges){
-    const milestones = [['paper','E-mail verificado',user.emailVerified],['pickaxe','Nome no jogo',currentProfile?.minecraftNick],['star','Primeiro favorito',currentProfile?.favoritos?.length]];
+    const milestones = [['verified','E-mail verificado',user.emailVerified],['pickaxe','Nome no jogo',currentProfile?.minecraftNick],['favorite','Primeiro favorito',currentProfile?.favoritos?.length]];
     document.getElementById('badge-info').textContent=milestones.filter(m=>m[2]).length+' de '+milestones.length+' emblemas · Selecione um item';
     badges.replaceChildren(...milestones.map(([icon,title,earned])=>{
       const item=document.createElement('button');
