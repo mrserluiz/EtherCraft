@@ -241,7 +241,7 @@
     zio.setAttribute('aria-expanded','false');
   }
   zio.onclick=()=>{
-    if(zio.getAttribute('aria-expanded')==='true') return closeMenu();
+    if(zio.getAttribute('aria-expanded')==='true') return;
     zio.classList.add('greeted');
     zio.setAttribute('aria-expanded','true');
     bubble.innerHTML='<b>ZIO</b><span></span>';
