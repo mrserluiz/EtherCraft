@@ -125,13 +125,14 @@ function goToProfile() {
   window.location.href = 'perfil.html';
 }
 
-async function createFirestoreProfile(user, minecraftName) {
+async function createFirestoreProfile(user, minecraftName, discordId) {
   if (!db || !user) return;
 
   await setDoc(doc(db, 'usuarios', user.uid), {
     nome: user.displayName || 'Jogador',
     email: user.email || '',
     minecraftNick: minecraftName || '',
+    ...(discordId ? { discordId } : {}),
     avatar: { type: 'emoji', value: '🧙' },
     role: 'player',
     favoritos: [],
@@ -208,7 +209,7 @@ registerForm?.addEventListener('submit', async (event) => {
   try {
     const credential = await createUserWithEmailAndPassword(auth, email, password);
     if (name) await updateProfile(credential.user, { displayName: name, photoURL: null });
-    await createFirestoreProfile(credential.user, minecraftName);
+    await createFirestoreProfile(credential.user, minecraftName, String(data.get('discordId') || '').trim());
     await sendEmailVerification(credential.user);
     await credential.user.reload();
     await publishAuthState(auth.currentUser);
