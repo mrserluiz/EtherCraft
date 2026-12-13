@@ -177,3 +177,11 @@ button.zio-greet{background:none;border:0;padding:0;text-align:left;font:inherit
 
 .zio-greet.greeted .wave > span{transform:none!important}
 @media(prefers-reduced-motion:no-preference){#zio-options{transition:transform .28s ease-out}}
+
+@media(max-width:40rem){
+  .zio-greet[aria-expanded=false] .zio-talk{
+    transform-origin:bottom right;transform:scale(var(--hello-scale,1));
+    right:var(--hello-right,12.2rem);bottom:var(--hello-bottom,15.2rem);
+    font-size:.94rem;padding:.62rem .7rem .85rem;
+  }
+}
