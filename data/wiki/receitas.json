@@ -1,28 +1,301 @@
 [
   {
-    "id": "receita-exemplo",
-    "titulo": "Receita de Exemplo",
-    "descricao": "Modelo inicial para cadastrar receitas especiais do EtherCraft.",
-    "resultado": {
-      "nome": "Item Especial",
-      "icone": "../../assets/images/wiki/placeholder-item.png"
-    },
-    "grade": [
-      null,
-      null,
-      null,
-      null,
-      "minecraft:diamond",
-      null,
-      null,
-      null,
-      null
-    ],
-    "ingredientes": {
-      "minecraft:diamond": {
-        "nome": "Diamante",
-        "icone": "../../assets/images/wiki/placeholder-item.png"
-      }
-    }
+    "id": "taverna-cerveja-de-trigo",
+    "titulo": "Cerveja de Trigo",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/wheat.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 3 trigos. Cozinhe por 8 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 2 anos do jogo em barril de bétula.",
+    "destaques": [
+      "Caldeirão",
+      "Sem destilação",
+      "Barril"
+    ]
+  },
+  {
+    "id": "taverna-cerveja-escura-barril-livre",
+    "titulo": "Cerveja Escura (barril livre)",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/wheat.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 6 trigos. Cozinhe por 8 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 3 anos do jogo em qualquer barril.",
+    "destaques": [
+      "Caldeirão",
+      "Sem destilação",
+      "Barril"
+    ]
+  },
+  {
+    "id": "taverna-cerveja-escura-carvalho-escuro",
+    "titulo": "Cerveja Escura (carvalho escuro)",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/wheat.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 6 trigos. Cozinhe por 8 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 8 anos do jogo em barril de carvalho escuro.",
+    "destaques": [
+      "Caldeirão",
+      "Sem destilação",
+      "Barril"
+    ]
+  },
+  {
+    "id": "taverna-vinho-tinto-suave",
+    "titulo": "Vinho Tinto Suave",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/sweet_berries.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 5 bagas doces. Cozinhe por 5 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 20 anos do jogo em qualquer barril.",
+    "destaques": [
+      "Caldeirão",
+      "Sem destilação",
+      "Barril"
+    ]
+  },
+  {
+    "id": "taverna-hidromel",
+    "titulo": "Hidromel",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/honey_bottle.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 6 frascos de mel. Cozinhe por 3 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 4 anos do jogo em barril de carvalho.",
+    "destaques": [
+      "Caldeirão",
+      "Sem destilação",
+      "Barril"
+    ]
+  },
+  {
+    "id": "taverna-hidromel-de-maca",
+    "titulo": "Hidromel de Maçã",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/apple.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 6 canas-de-açúcar e 2 maçãs. Cozinhe por 4 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 4 anos do jogo em barril de carvalho.",
+    "destaques": [
+      "Caldeirão",
+      "Sem destilação",
+      "Barril"
+    ]
+  },
+  {
+    "id": "taverna-sidra-de-maca",
+    "titulo": "Sidra de Maçã",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/apple.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 14 maçãs. Cozinhe por 7 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 3 anos do jogo em qualquer barril.",
+    "destaques": [
+      "Caldeirão",
+      "Sem destilação",
+      "Barril"
+    ]
+  },
+  {
+    "id": "taverna-licor-de-maca",
+    "titulo": "Licor de Maçã",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/apple.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 12 maçãs. Cozinhe por 16 minutos e encha os frascos de vidro. Destile 3 vezes (40 s por ciclo). Envelheça por 6 anos do jogo em barril de acácia.",
+    "destaques": [
+      "Caldeirão",
+      "Destilação",
+      "Barril"
+    ]
+  },
+  {
+    "id": "taverna-whiskey",
+    "titulo": "Whiskey",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/wheat.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 10 trigos. Cozinhe por 10 minutos e encha os frascos de vidro. Destile 2 vezes (50 s por ciclo). Envelheça por 18 anos do jogo em barril de pinheiro.",
+    "destaques": [
+      "Caldeirão",
+      "Destilação",
+      "Barril"
+    ]
+  },
+  {
+    "id": "taverna-rum",
+    "titulo": "Rum",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/sugar_cane.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 18 canas-de-açúcar. Cozinhe por 6 minutos e encha os frascos de vidro. Destile 2 vezes (30 s por ciclo). Envelheça por 14 anos do jogo em barril de carvalho.",
+    "destaques": [
+      "Caldeirão",
+      "Destilação",
+      "Barril"
+    ]
+  },
+  {
+    "id": "taverna-vodka",
+    "titulo": "Vodka",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/potato.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 10 batatas. Cozinhe por 15 minutos e encha os frascos de vidro. Destile 3 vezes (40 s por ciclo). Sirva sem envelhecer.",
+    "destaques": [
+      "Caldeirão",
+      "Destilação",
+      "Sem barril"
+    ]
+  },
+  {
+    "id": "taverna-vodka-cogumelo",
+    "titulo": "Vodka Cogumelo",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/potato.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 10 batatas, 3 cogumelos vermelhos e 3 marrons. Cozinhe por 18 minutos e encha os frascos de vidro. Destile 5 vezes (40 s por ciclo). Sirva sem envelhecer.",
+    "destaques": [
+      "Caldeirão",
+      "Destilação",
+      "Sem barril"
+    ]
+  },
+  {
+    "id": "taverna-gin",
+    "titulo": "Gin",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/wheat.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 9 trigos, 6 flores azuis (centáureas ou orquídeas azuis) e 1 maçã. Cozinhe por 6 minutos e encha os frascos de vidro. Destile 2 vezes (40 s por ciclo). Sirva sem envelhecer.",
+    "destaques": [
+      "Caldeirão",
+      "Destilação",
+      "Sem barril"
+    ]
+  },
+  {
+    "id": "taverna-tequila",
+    "titulo": "Tequila",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/potion.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 8 cactos. Cozinhe por 15 minutos e encha os frascos de vidro. Destile 2 vezes (40 s por ciclo). Sirva sem envelhecer.",
+    "destaques": [
+      "Caldeirão",
+      "Destilação",
+      "Sem barril"
+    ]
+  },
+  {
+    "id": "taverna-absinthe",
+    "titulo": "Absinthe",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/potion.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 15 tufos de grama baixa. Cozinhe por 3 minutos e encha os frascos de vidro. Destile 6 vezes (80 s por ciclo). Sirva sem envelhecer.",
+    "destaques": [
+      "Caldeirão",
+      "Destilação",
+      "Sem barril"
+    ]
+  },
+  {
+    "id": "taverna-absinto-verde",
+    "titulo": "Absinto Verde",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/poisonous_potato.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 17 tufos de grama baixa e 2 batatas venenosas. Cozinhe por 5 minutos e encha os frascos de vidro. Destile 6 vezes (85 s por ciclo). Sirva sem envelhecer.",
+    "destaques": [
+      "Caldeirão",
+      "Destilação",
+      "Sem barril"
+    ]
+  },
+  {
+    "id": "taverna-sopa-de-batata",
+    "titulo": "Sopa de Batata",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/potato.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 5 batatas e 3 tufos de grama baixa. Cozinhe por 3 minutos e encha os frascos de vidro. Dispensa destilação. Sirva sem envelhecer.",
+    "destaques": [
+      "Caldeirão",
+      "Sem destilação",
+      "Sem barril"
+    ]
+  },
+  {
+    "id": "taverna-cafe",
+    "titulo": "Café",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/cocoa_beans.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 12 sementes de cacau e 2 baldes de leite. Cozinhe por 2 minutos e encha os frascos de vidro. Dispensa destilação. Sirva sem envelhecer.",
+    "destaques": [
+      "Caldeirão",
+      "Sem destilação",
+      "Sem barril"
+    ]
+  },
+  {
+    "id": "taverna-gemada",
+    "titulo": "Gemada",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/egg.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 5 ovos, 2 açúcares e 1 balde de leite. Cozinhe por 2 minutos e encha os frascos de vidro. Dispensa destilação. Envelheça por 3 anos do jogo em qualquer barril.",
+    "destaques": [
+      "Caldeirão",
+      "Sem destilação",
+      "Barril"
+    ]
+  },
+  {
+    "id": "taverna-vodka-dourada",
+    "titulo": "Vodka Dourada",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/gold_nugget.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 10 batatas e 2 pepitas de ouro. Cozinhe por 18 minutos e encha os frascos de vidro. Destile 3 vezes (40 s por ciclo). Sirva sem envelhecer.",
+    "destaques": [
+      "Caldeirão",
+      "Destilação",
+      "Sem barril"
+    ]
+  },
+  {
+    "id": "taverna-whiskey-real",
+    "titulo": "Whiskey Real",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/blaze_powder.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 10 trigos e 2 pós de blaze. Cozinhe por 12 minutos e encha os frascos de vidro. Destile 3 vezes (55 s por ciclo). Envelheça por 18 anos do jogo em barril de pinheiro.",
+    "destaques": [
+      "Caldeirão",
+      "Destilação",
+      "Barril"
+    ]
+  },
+  {
+    "id": "taverna-chocolate-quente",
+    "titulo": "Chocolate Quente",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/cookie.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 3 biscoitos. Cozinhe por 2 minutos e encha os frascos de vidro. Dispensa destilação. Sirva sem envelhecer.",
+    "destaques": [
+      "Caldeirão",
+      "Sem destilação",
+      "Sem barril"
+    ]
+  },
+  {
+    "id": "taverna-cafe-gelado",
+    "titulo": "Café Gelado",
+    "tema": "bebidas",
+    "subtitulo": "Caderno da Taverna • BreweryX",
+    "imagem": "https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/snowball.png",
+    "descricao": "No caldeirão com água sobre o fogo, coloque 8 biscoitos, 4 bolas de neve e 1 balde de leite. Cozinhe por 1 minuto e encha os frascos de vidro. Dispensa destilação. Sirva sem envelhecer.",
+    "destaques": [
+      "Caldeirão",
+      "Sem destilação",
+      "Sem barril"
+    ]
   }
 ]
