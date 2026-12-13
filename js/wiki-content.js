@@ -293,9 +293,41 @@
     });
   }
 
-  function adminEditButton(id) {
-    if (!isAdmin()) return '';
-    return `<div class="wiki-entry-admin-actions"><button class="wiki-entry-edit" type="button" data-edit-id="${escapeHtml(id)}">✏️ Editar</button><button class="wiki-entry-delete" type="button" data-delete-id="${escapeHtml(id)}">🗑️ Excluir</button></div>`;
+  if (toolbar && addButton) {
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.id = 'wiki-tools-toggle';
+    toggle.setAttribute('aria-label','Ferramentas de edição da Wiki');
+    toggle.setAttribute('aria-controls','wiki-tools-panel');
+    const panel = document.createElement('div');
+    panel.id = 'wiki-tools-panel';
+    panel.innerHTML = '<button type="button" data-action="edit">Editar artigo atual</button><button type="button" data-action="delete">Excluir artigo atual</button>';
+    panel.prepend(addButton);
+    toolbar.replaceChildren(toggle,panel);
+    function displayTools(open) {
+      panel.hidden = !open;
+      toggle.textContent = open ? '×' : '+';
+      toggle.setAttribute('aria-expanded',String(open));
+      if (open) for (const button of panel.querySelectorAll('[data-action]')) {
+        button.hidden = !entries.some(item => item.id === activeEntryId);
+      }
+    }
+    displayTools(false);
+    toggle.onclick = () => displayTools(panel.hidden && isAdmin());
+    panel.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button || !isAdmin()) return;
+      displayTools(false);
+      if (button.dataset.action === 'edit') openEditor(activeEntryId);
+      if (button.dataset.action === 'delete') deleteEntry(activeEntryId);
+    });
+    document.addEventListener('click', event => {
+      if (!panel.hidden && !toolbar.contains(event.target)) displayTools(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (!panel.hidden && event.key === 'Escape') { displayTools(false); toggle.focus(); }
+    });
+    window.addEventListener('ethercraft:auth-changed', () => displayTools(false));
   }
 
   function renderRecipe(entry) {
@@ -309,7 +341,7 @@
     return `<article class="wiki-entry recipe-entry" data-entry-id="${escapeHtml(entry.id)}">
       <header class="wiki-entry-heading"><p class="article-kicker">Receita especial</p><h2>${escapeHtml(entry.titulo)}</h2></header>
       <div class="crafting-table" aria-label="Receita de ${escapeHtml(entry.titulo)}"><div class="crafting-title">Crafting</div><div class="crafting-layout"><div class="crafting-grid">${slots}</div><div class="crafting-arrow" aria-hidden="true">➜</div><div class="crafting-result" title="${escapeHtml(result.nome || 'Resultado')}">${imageOrFallback(result.icone, result.nome || 'Resultado', { className: 'crafting-empty', text: '★' })}</div></div></div>
-      <div class="recipe-copy"><p>${escapeHtml(entry.descricao)}</p><p class="recipe-result-name">Resultado: ${escapeHtml(result.nome || 'Item')}</p>${entry.id==="berrante-de-cavalo" ? '<a href="mecanicas.html#berrante">Como usar o berrante</a>' : ""}${adminEditButton(entry.id)}</div>
+      <div class="recipe-copy"><p>${escapeHtml(entry.descricao)}</p><p class="recipe-result-name">Resultado: ${escapeHtml(result.nome || 'Item')}</p>${entry.id==="berrante-de-cavalo" ? '<a href="mecanicas.html#berrante">Como usar o berrante</a>' : ""}</div>
       <div class="wiki-entry-continuation" aria-hidden="true"></div>
     </article>`;
   }
@@ -319,7 +351,7 @@
     return `<article class="wiki-entry bestiary-entry" data-entry-id="${escapeHtml(entry.id)}">
       <header class="wiki-entry-heading"><p class="article-kicker">Criatura</p><h2>${escapeHtml(entry.nome)}</h2></header>
       <div class="mob-image-box">${imageOrFallback(entry.imagem, entry.nome, { className: 'mob-placeholder', text: '🐲' })}</div>
-      <div class="mob-copy"><p>${escapeHtml(entry.descricao)}</p><div class="mob-drop"><span class="mob-drop-icon">${imageOrFallback(drop.icone, drop.nome || 'Drop', { className: 'crafting-empty', text: '◆' })}</span><span>${escapeHtml(drop.nome || 'Sem drop cadastrado')}</span></div>${adminEditButton(entry.id)}</div>
+      <div class="mob-copy"><p>${escapeHtml(entry.descricao)}</p><div class="mob-drop"><span class="mob-drop-icon">${imageOrFallback(drop.icone, drop.nome || 'Drop', { className: 'crafting-empty', text: '◆' })}</span><span>${escapeHtml(drop.nome || 'Sem drop cadastrado')}</span></div></div>
       <div class="wiki-entry-continuation" aria-hidden="true"></div>
     </article>`;
   }
@@ -327,7 +359,7 @@
   function renderEnchantment(entry) {
     const materials = Array.isArray(entry.materiais) ? entry.materiais : [];
     const materialIcons = materials.map(material => `<span class="enchant-material" title="${escapeHtml(material.nome || 'Equipamento')}">${imageOrFallback(material.icone, material.nome || 'Equipamento', { className: 'enchant-material-fallback', text: material.fallback || '◆' })}<span class="sr-only">${escapeHtml(material.nome || 'Equipamento')}</span></span>`).join('');
-    return `<article class="wiki-entry enchant-entry" data-entry-id="${escapeHtml(entry.id)}"><header class="wiki-entry-heading"><p class="article-kicker">Encantamento</p><h2>${escapeHtml(entry.nome)}</h2></header><div class="enchant-image-box">${imageOrFallback(entry.imagem, entry.nome, { className: 'enchant-placeholder', text: '✨' })}</div><div class="enchant-copy"><p>${escapeHtml(entry.descricao)}</p><div class="enchant-materials">${materialIcons || '<span class="enchant-no-materials">Compatibilidade ainda não cadastrada.</span>'}</div>${adminEditButton(entry.id)}</div><div class="wiki-entry-continuation" aria-hidden="true"></div></article>`;
+    return `<article class="wiki-entry enchant-entry" data-entry-id="${escapeHtml(entry.id)}"><header class="wiki-entry-heading"><p class="article-kicker">Encantamento</p><h2>${escapeHtml(entry.nome)}</h2></header><div class="enchant-image-box">${imageOrFallback(entry.imagem, entry.nome, { className: 'enchant-placeholder', text: '✨' })}</div><div class="enchant-copy"><p>${escapeHtml(entry.descricao)}</p><div class="enchant-materials">${materialIcons || '<span class="enchant-no-materials">Compatibilidade ainda não cadastrada.</span>'}</div></div><div class="wiki-entry-continuation" aria-hidden="true"></div></article>`;
   }
 
   // Texturas de itens do Minecraft disponíveis via PrismarineJS/minecraft-assets.
@@ -412,7 +444,7 @@
     // Minecraft Wiki · https://minecraft.wiki/w/Oak · Oak_JE14.png
     const art = entry.id==="theosis-bigorna" ? anvilPNG : isSleep(entry) ? "https://minecraft.wiki/images/thumb/Red_Bed_%28N%29_JE3.png/150px-Red_Bed_%28N%29_JE3.png?4d561" : oak ? 'https://minecraft.wiki/images/thumb/Oak_JE14.png/199px-Oak_JE14.png?720ef' : horse ? 'data:image/png;base64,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' : entry.imagem || (item ? 'https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20.2/items/'+item+'.png' : book);
     const chips = topics(entry).map(fact => `<button type="button" class="article-chip" data-topic="${escapeHtml(fact)}" aria-pressed="false">${escapeHtml(fact)}</button>`).join('');
-    return `<article class="wiki-entry article-entry" data-entry-id="${escapeHtml(entry.id)}"><header class="wiki-entry-heading"><p class="article-kicker">${escapeHtml(entry.subtitulo || '')}</p><h2>${escapeHtml(entry.titulo)}</h2></header><div class="article-image-box"><img referrerpolicy="no-referrer" src="${escapeHtml(art)}" alt="${escapeHtml(entry.titulo)}" onerror="this.onerror=null;this.src='${book}'"></div><div class="article-copy"><p>${escapeHtml(entry.descricao)}</p>${chips ? `<div class="article-chips">${chips}</div>` : ''}${adminEditButton(entry.id)}</div>${bookExtras(entry,horse)}<div class="wiki-entry-continuation" aria-hidden="true"></div></article>`;
+    return `<article class="wiki-entry article-entry" data-entry-id="${escapeHtml(entry.id)}"><header class="wiki-entry-heading"><p class="article-kicker">${escapeHtml(entry.subtitulo || '')}</p><h2>${escapeHtml(entry.titulo)}</h2></header><div class="article-image-box"><img referrerpolicy="no-referrer" src="${escapeHtml(art)}" alt="${escapeHtml(entry.titulo)}" onerror="this.onerror=null;this.src='${book}'"></div><div class="article-copy"><p>${escapeHtml(entry.descricao)}</p>${chips ? `<div class="article-chips">${chips}</div>` : ''}</div>${bookExtras(entry,horse)}<div class="wiki-entry-continuation" aria-hidden="true"></div></article>`;
   }
 
   const narrators = {
@@ -498,6 +530,15 @@
     .wiki-category-menu li a.wiki-category-menu-link {display:block;box-sizing:border-box;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:none}
     .reading-leaf button.article-chip {font-family:inherit;cursor:pointer;color:#4a311c}
     .reading-leaf button.article-chip:is(:hover,:focus-visible,[aria-pressed=true]) {background:#623574;color:white;border-color:#48235d}
+    #wiki-admin-toolbar.is-visible {display:block;width:auto;left:12px;bottom:max(12px,env(safe-area-inset-bottom));padding:0;border:0;background:none}
+    #wiki-tools-toggle {display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(#8653ba,#3b185c);border:2px solid #ffe5a1;color:white;font:700 28px/1 system-ui;padding:0;box-shadow:0 3px 9px #180b36aa}
+    #wiki-tools-panel:not([hidden]) {position:absolute;left:0;bottom:54px;width:min(17rem,90vw);display:grid;gap:6px;padding:10px;background:#221332;border:1px solid #d9b6ff;border-radius:12px;box-shadow:0 4px 18px #13052177}
+    #wiki-tools-panel [hidden],#wiki-tools-panel[hidden]{display:none}
+    #wiki-tools-panel [data-action=delete]{color:#ffbcba}
+    @media(max-width:55.99rem){
+      .wiki-category-identity .wiki-category-title {position:relative;top:2px}
+      .wiki-category-book .wiki-category-page-left .wiki-category-reading {padding-top:calc(1.1rem + 8px)}
+    }
     .topic-search {display:block;position:relative;flex:1 1 0;min-width:0}
     .topic-search input[type=search] {padding:7px 2.25rem 7px .65rem;min-height:42px;height:100%}
     .topic-search::after {content:"";position:absolute;right:.55rem;top:50%;transform:translateY(-50%);width:1.35rem;height:1.35rem;image-rendering:pixelated;pointer-events:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%23623714%22%20d%3D%22M4%200h1v1h-1zM5%200h1v1h-1zM6%200h1v1h-1zM7%200h1v1h-1zM8%200h1v1h-1zM9%200h1v1h-1zM2%201h1v1h-1zM3%201h1v1h-1zM10%201h1v1h-1zM11%201h1v1h-1zM1%202h1v1h-1zM12%202h1v1h-1zM1%203h1v1h-1zM12%203h1v1h-1zM0%204h1v1h-1zM13%204h1v1h-1zM0%205h1v1h-1zM13%205h1v1h-1zM0%206h1v1h-1zM13%206h1v1h-1zM0%207h1v1h-1zM13%207h1v1h-1zM0%208h1v1h-1zM13%208h1v1h-1zM1%209h1v1h-1zM12%209h1v1h-1zM1%2010h1v1h-1zM11%2010h1v1h-1zM12%2010h1v1h-1zM2%2011h1v1h-1zM3%2011h1v1h-1zM10%2011h1v1h-1zM11%2011h1v1h-1zM13%2011h1v1h-1zM4%2012h1v1h-1zM5%2012h1v1h-1zM6%2012h1v1h-1zM7%2012h1v1h-1zM8%2012h1v1h-1zM9%2012h1v1h-1zM11%2012h1v1h-1zM14%2012h1v1h-1zM12%2013h1v1h-1zM15%2013h1v1h-1zM13%2014h1v1h-1zM15%2014h1v1h-1zM14%2015h1v1h-1zM15%2015h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23efb329%22%20d%3D%22M4%202h1v1h-1zM5%202h1v1h-1zM6%202h1v1h-1zM7%202h1v1h-1zM8%202h1v1h-1zM9%202h1v1h-1zM3%203h1v1h-1zM10%203h1v1h-1zM2%204h1v1h-1zM11%204h1v1h-1zM2%205h1v1h-1zM11%205h1v1h-1zM2%206h1v1h-1zM11%206h1v1h-1zM2%207h1v1h-1zM11%207h1v1h-1zM2%208h1v1h-1zM11%208h1v1h-1zM3%209h1v1h-1zM10%209h1v1h-1zM4%2010h1v1h-1zM5%2010h1v1h-1zM6%2010h1v1h-1zM7%2010h1v1h-1zM8%2010h1v1h-1zM9%2010h1v1h-1zM12%2011h1v1h-1zM13%2012h1v1h-1zM14%2013h1v1h-1zM14%2014h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23b96b12%22%20d%3D%22M10%202h1v1h-1zM11%202h1v1h-1zM11%203h1v1h-1zM12%204h1v1h-1zM12%205h1v1h-1zM12%206h1v1h-1zM12%207h1v1h-1zM1%208h1v1h-1zM12%208h1v1h-1zM2%209h1v1h-1zM11%209h1v1h-1zM2%2010h1v1h-1zM3%2010h1v1h-1zM10%2010h1v1h-1zM4%2011h1v1h-1zM5%2011h1v1h-1zM6%2011h1v1h-1zM7%2011h1v1h-1zM8%2011h1v1h-1zM9%2011h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23ffe575%22%20d%3D%22M4%201h1v1h-1zM5%201h1v1h-1zM6%201h1v1h-1zM7%201h1v1h-1zM8%201h1v1h-1zM9%201h1v1h-1zM2%202h1v1h-1zM3%202h1v1h-1zM2%203h1v1h-1zM1%204h1v1h-1zM1%205h1v1h-1zM1%206h1v1h-1zM1%207h1v1h-1zM12%2012h1v1h-1zM13%2013h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23fffbed%22%20d%3D%22M4%203h1v1h-1zM9%203h1v1h-1zM3%204h1v1h-1zM10%204h1v1h-1zM5%205h1v1h-1zM6%205h1v1h-1zM5%206h1v1h-1zM3%208h1v1h-1zM10%208h1v1h-1zM4%209h1v1h-1zM9%209h1v1h-1z%22%2F%3E%3C%2Fsvg%3E")}
@@ -739,8 +780,8 @@
       }));
     }
     refreshMenu();
-    root.querySelectorAll('[data-edit-id]').forEach(button => button.addEventListener('click', () => openEditor(button.dataset.editId)));
-    root.querySelectorAll('[data-delete-id]').forEach(button => button.addEventListener('click', () => deleteEntry(button.dataset.deleteId)));
+
+
     bindBookScale();
     bindReading();
   }
