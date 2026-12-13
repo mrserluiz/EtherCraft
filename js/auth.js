@@ -1,6 +1,7 @@
 import { auth, db, firebaseConfigured } from './firebase.js';
 import {
   createUserWithEmailAndPassword,
+  GoogleAuthProvider, signInWithPopup,
   signInWithEmailAndPassword,
   signOut,
   onAuthStateChanged,
@@ -130,7 +131,7 @@ async function createFirestoreProfile(user, minecraftName, discordId) {
 
   await setDoc(doc(db, 'usuarios', user.uid), {
     nome: user.displayName || 'Jogador',
-    email: user.email || '',
+    ...(!user.providerData.some(p=>p.providerId==='google.com') ? {email:user.email || ''} : {}),
     minecraftNick: minecraftName || '',
     ...(discordId ? { discordId } : {}),
     avatar: { type: 'emoji', value: '🧙' },
@@ -145,11 +146,64 @@ if (!firebaseConfigured || !auth || !db) {
   showMessage('Firebase ainda não foi conectado completamente a esta página.', 'error');
 } else {
   onAuthStateChanged(auth, async (user) => {
+    if (user && user.providerData.some(p=>p.providerId==='google.com')) {
+      if(authActionInProgress) return;
+      return completeGoogle(user);
+    }
     await publishAuthState(user);
     renderUser(user);
     if (user && !authActionInProgress) goToProfile();
   });
 }
+
+const googleButton=document.getElementById('google-login');
+const setup=document.getElementById('google-setup');
+async function completeGoogle(user) {
+  try {
+    const existing=await getDoc(doc(db,'usuarios',user.uid));
+    if(auth.currentUser?.uid!==user.uid) return;
+    if(existing.exists()) return goToProfile();
+    guestPanel.hidden=true;
+    accountPanel.hidden=true;
+    setup.hidden=false;
+    setup.elements.name.focus();
+  } catch {
+    await signOut(auth);
+    showMessage('Não foi possível consultar seu perfil. Tente novamente.', 'error');
+  }
+}
+googleButton?.addEventListener('click',async()=>{
+  if(!auth || authActionInProgress) return;
+  clearMessage();
+  authActionInProgress=true;
+  setBusy(guestPanel,true);
+  try {
+    const provider=new GoogleAuthProvider();
+    provider.setCustomParameters({prompt:'select_account'});
+    const {user}=await signInWithPopup(auth,provider);
+    await completeGoogle(user);
+  } catch(error) {
+    if(error.code!=='auth/popup-closed-by-user') showMessage(error.code==='auth/popup-blocked'?'Permita pop-ups para entrar com o Google.':friendlyError(error),'error');
+  } finally {authActionInProgress=false;setBusy(guestPanel,false);}
+});
+setup?.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const user=auth.currentUser, data=new FormData(setup);
+  const name=data.get('name').trim(), nick=data.get('minecraftName').trim();
+  if(!user || !name || !nick) return showMessage('Preencha os dois nomes.', 'error');
+  setBusy(setup,true);
+  try {
+    if(!(await getDoc(doc(db,'usuarios',user.uid))).exists()){
+      await updateProfile(user,{displayName:name,photoURL:null});
+      await createFirestoreProfile(user,nick,data.get('discordId').trim());
+    }
+    goToProfile();
+  } catch {showMessage('Não foi possível salvar seu perfil. Tente novamente.', 'error');}
+  finally {setBusy(setup,false);}
+});
+document.getElementById('google-cancel')?.addEventListener('click',async()=>{
+  await signOut(auth); setup.reset(); setup.hidden=true; guestPanel.hidden=false;
+});
 
 tabLogin?.addEventListener('click', () => switchTab('login'));
 tabRegister?.addEventListener('click', () => switchTab('register'));
