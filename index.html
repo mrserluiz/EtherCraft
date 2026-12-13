@@ -81,6 +81,18 @@
       }
       .site-header {padding-block:.5rem}
       .hero-content {row-gap:var(--home-gap,.65rem)}
+      .zio-greet[aria-expanded=false] .zio-talk::after {
+        right:6px;bottom:-19px;
+        box-shadow:0 0 0 2px #371a4a,
+          15px 4px 0 -2px #fff4d9,15px 4px 0 0 #371a4a,
+          25px 15px 0 -3px #fff4d9,25px 15px 0 -1.5px #371a4a;
+      }
+      .zio-greet.compact-hello[aria-expanded=false] .zio-talk::after {
+        top:4px;bottom:auto;right:-20px;
+        box-shadow:0 0 0 2px #371a4a,
+          15px -8px 0 -2px #fff4d9,15px -8px 0 0 #371a4a,
+          30px -6px 0 -3px #fff4d9,30px -6px 0 -1.5px #371a4a;
+      }
       .zio-greet[aria-expanded=true],
       .zio-greet[aria-expanded=true] ~ #zio-options {
         --zio-foot: max(12px,env(safe-area-inset-bottom,0px));
@@ -116,8 +128,8 @@
       .zio-greet[aria-expanded=true] .zio-talk::after {
         right:36%;bottom:-24px;width:14px;height:14px;
         box-shadow:0 0 0 2px #371a4a,
-          17px 15px 0 -2px #fff4d9,17px 15px 0 0 #371a4a,
-          31px 27px 0 -4px #fff4d9,31px 27px 0 -2px #371a4a;
+          20px 6px 0 -2px #fff4d9,20px 6px 0 0 #371a4a,
+          32px 22px 0 -4px #fff4d9,32px 22px 0 -2px #371a4a;
       }
       .zio-greet[aria-expanded=true] ~ #zio-options:not([hidden]) {
         transform:none;transition:none;display:grid;gap:4px;
