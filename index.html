@@ -207,13 +207,13 @@
     const observer = new IntersectionObserver(entries => {
       if (entries[entries.length-1].isIntersecting) showLegs();
       else if (!zio.getAnimations().some(a => a.animationName === 'peek-in' && a.playState === 'running')) legs.replaceChildren();
-    }, {rootMargin:'6px'});
+    });
     observer.observe(legs);
     zio.addEventListener('animationstart', e => {
       if (e.animationName === 'peek-in') showLegs();
     });
     zio.addEventListener('animationend', e => {
-      if (e.animationName === 'peek-in' && legs.getBoundingClientRect().top > innerHeight + 6) legs.replaceChildren();
+      if (e.animationName === 'peek-in' && legs.getBoundingClientRect().top >= innerHeight) legs.replaceChildren();
     });
   }
   const bubble = zio.querySelector('.zio-talk');
