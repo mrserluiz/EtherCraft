@@ -84,6 +84,10 @@ async function ensureFirestoreProfile(user) {
   const ref = doc(db, 'usuarios', user.uid);
   const snap = await getDoc(ref);
   if (snap.exists()) return snap.data();
+  if(user.providerData.some(p=>p.providerId==='google.com')){
+    location.replace('login.html');
+    return null;
+  }
 
   const legacy = localProfile(user.uid);
   const data = {
@@ -228,12 +232,12 @@ function renderUser(user) {
   if (adminLink) adminLink.hidden = !isAdmin;
   profileIdentity?.classList.toggle('is-admin', isAdmin);
 
-  nameText.textContent = user.displayName || currentProfile?.nome || 'Jogador';
+  nameText.textContent = currentProfile?.nome || user.displayName || 'Jogador';
   minecraftNameText.textContent = `Minecraft: ${currentProfile?.minecraftNick || '—'}`;
   emailText.textContent = user.email || '';
   verificationText.textContent = user.emailVerified ? 'E-mail verificado ✓' : 'E-mail ainda não verificado';
   verificationText.classList.toggle('is-verified', user.emailVerified);
-  nameInput.value = user.displayName || currentProfile?.nome || '';
+  nameInput.value = currentProfile?.nome || user.displayName || '';
   if(discordInput) discordInput.value = currentProfile?.discordId || '';
   const badges = document.getElementById('journey-badges');
   if(badges){
@@ -299,7 +303,7 @@ if (!firebaseConfigured || !auth || !db) {
     try {
       await reload(user);
       currentProfile = await ensureFirestoreProfile(auth.currentUser || user);
-      renderUser(auth.currentUser || user);
+      if(currentProfile) renderUser(auth.currentUser || user);
     } catch (error) {
       profileLoading.hidden = true;
       showMessage(`Não foi possível carregar seu perfil no Firestore. (${error?.code || 'erro'})`, 'error');
