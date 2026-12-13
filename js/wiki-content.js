@@ -335,7 +335,7 @@
     const slots = Array.from({ length: 9 }, (_, index) => {
       const key = entry.grade?.[index];
       const item = key ? ingredients[key] : null;
-      return `<div class="crafting-slot" title="${escapeHtml(item?.nome || 'Slot vazio')}">${item ? imageOrFallback(item.icone, item.nome, { className: 'crafting-empty', text: '◆' }) : '<span class="crafting-empty">·</span>'}</div>`;
+      return `<div class="crafting-slot" style="position:relative" title="${escapeHtml(item?.nome || 'Slot vazio')}">${item ? imageOrFallback(item.icone, item.nome, { className: 'crafting-empty', text: '◆' }) : '<span class="crafting-empty">·</span>'}${item?.quantidade > 1 ? '<b style="position:absolute;bottom:0;right:0;color:white;background:#35213d;padding:1px 3px;line-height:1">'+escapeHtml(String(item.quantidade))+'</b>' : ''}</div>`;
     }).join('');
     const result = entry.resultado || {};
     return `<article class="wiki-entry recipe-entry" data-entry-id="${escapeHtml(entry.id)}">
