@@ -344,7 +344,10 @@
   }
   fit();
   window.addEventListener('resize',fit);
-  window.addEventListener('scroll',follow,{passive:true});
+  window.addEventListener('scroll',()=>{
+    closeMenu();
+    follow();
+  },{passive:true});
   document.fonts?.ready.then(fit);
 })();
 </script>
