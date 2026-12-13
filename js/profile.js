@@ -33,6 +33,7 @@ const emailText = document.getElementById('profile-email');
 const verificationText = document.getElementById('profile-verification');
 const form = document.getElementById('profile-form');
 const nameInput = document.getElementById('profile-display-name');
+const discordInput = document.getElementById('profile-discord');
 const minecraftNameInput = document.getElementById('profile-minecraft-input');
 const logoutButton = document.getElementById('profile-logout');
 const favoritesContainer = document.getElementById('profile-favorites');
@@ -233,6 +234,19 @@ function renderUser(user) {
   verificationText.textContent = user.emailVerified ? 'E-mail verificado ✓' : 'E-mail ainda não verificado';
   verificationText.classList.toggle('is-verified', user.emailVerified);
   nameInput.value = user.displayName || currentProfile?.nome || '';
+  if(discordInput) discordInput.value = currentProfile?.discordId || '';
+  const badges = document.getElementById('journey-badges');
+  if(badges){
+    const milestones = [['✉','E-mail verificado',user.emailVerified],['⛏','Nome no jogo',currentProfile?.minecraftNick],['★','Primeiro favorito',currentProfile?.favoritos?.length]];
+    badges.replaceChildren(...milestones.map(([icon,title,earned])=>{
+      const item=document.createElement('span');
+      item.className=earned?'earned':'locked';
+      item.textContent=icon+' '+title;
+      item.title=earned?'Conquistado':'Pendente';
+      item.setAttribute('aria-label',title+' — '+item.title);
+      return item;
+    }));
+  }
   minecraftNameInput.value = currentProfile?.minecraftNick || '';
   renderAvatarChoice(currentProfile?.avatar);
   renderNavigationData();
@@ -299,6 +313,7 @@ form?.addEventListener('submit', async (event) => {
   clearMessage();
   const displayName = nameInput.value.trim();
   const minecraftName = minecraftNameInput.value.trim();
+  const discordId = discordInput?.value.trim() ?? currentProfile.discordId ?? '';
   const submitButton = form.querySelector('button[type="submit"]');
   submitButton.disabled = true;
   try {
@@ -306,10 +321,12 @@ form?.addEventListener('submit', async (event) => {
     await updateDoc(doc(db, 'usuarios', auth.currentUser.uid), {
       nome: displayName,
       email: auth.currentUser.email || '',
-      minecraftNick: minecraftName
+      minecraftNick: minecraftName,
+      discordId
     });
     currentProfile.nome = displayName;
     currentProfile.minecraftNick = minecraftName;
+    currentProfile.discordId = discordId;
     await reload(auth.currentUser);
     renderUser(auth.currentUser);
     showMessage('Perfil atualizado no Firebase.', 'success');
