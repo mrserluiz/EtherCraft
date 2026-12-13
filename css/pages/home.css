@@ -130,14 +130,14 @@
 .zio-greet:is(:hover,:focus-visible,:active) .zio-talk {box-shadow:inset 0 -4px #dfc18d,0 0 18px #ffca68cc}
 .wave,.forearm {position:absolute;transform-style:preserve-3d;width:3em;height:6em}
 .wave {left:1em;top:8em;transform-origin:50% 1.6em;transform:rotateZ(92deg) rotateX(12deg)}
-.forearm {left:0;top:5.65em;transform-origin:50% .35em;transform:rotateZ(48deg)}
-.zio-greet:not(.greeted) .forearm {animation:hello-zio 1.32s ease-in-out infinite}
-.zio-greet.greeted .forearm {transform:rotateZ(32deg)}
-@keyframes hello-zio {0%,100%{transform:rotateZ(34deg)}50%{transform:rotateZ(86deg)}}
+.forearm {left:0;top:6em}
+.zio-greet:not(.greeted) .wave {animation:hello-zio 1.25s ease-in-out infinite}
+.zio-greet.greeted .wave {transform:rotateZ(102deg) rotateX(15deg)}
+@keyframes hello-zio {0%,100%{transform:rotateZ(96deg) rotateX(20deg)}50%{transform:rotateZ(134deg) rotateX(15deg)}}
 @keyframes peek-in {0%{transform:translate(105%,28%) rotate(9deg)}55%{transform:translate(-4%,-13%) rotate(-3deg)}78%{transform:translate(1%,1%)}91%{transform:translate(0,-3%)}100%{transform:translate(0,0)}}
 @media(max-width:80rem){.hero{padding-bottom:14rem}}
 @media(max-width:40rem){.realm-sky{width:33%;height:70%}.hero{padding:3rem 0 12rem}.realm-hills{height:24%}}
-@media(prefers-reduced-motion:reduce){.zio-greet,.zio-greet:not(.motion-on) .forearm{animation:none}}
+@media(prefers-reduced-motion:reduce){.zio-greet,.zio-greet:not(.motion-on) .wave{animation:none}}
 
 .zb i {background-position:var(--uv);background-repeat:no-repeat}
 .zb.layer {scale:1.055;pointer-events:none}
@@ -166,3 +166,11 @@
   .zio-greet.motion-on{animation:peek-in .95s ease-out both}
 
 }
+
+button.zio-greet{background:none;border:0;padding:0;text-align:left;font:inherit;cursor:pointer}
+.zio-greet[aria-expanded=true]{scale:min(1,var(--open-size));z-index:52}
+.zio-greet[aria-expanded=true] .zio-talk{white-space:normal;width:11rem;bottom:11.5rem;min-height:6rem}
+#zio-options{position:fixed;right:12.2rem;bottom:1.3rem;z-index:53;width:11rem;transform-origin:right bottom;transform:translate(calc(12.2rem * (1 - var(--open-size))),calc(1.3rem * (1 - var(--open-size)))) scale(var(--open-size))}
+#zio-options[hidden]{display:none}
+#zio-options a{display:grid;place-items:center;height:3rem;margin-top:.24rem;border-radius:11px;border:3px solid #371a4a;background:#fff4d9;color:#70239b;font-weight:bold;text-decoration:none;box-shadow:0 3px #31174e88}
+#zio-options a:is(:hover,:focus-visible){background:#70239b;color:white;box-shadow:0 0 14px #ffdc81}
