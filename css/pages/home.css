@@ -141,3 +141,22 @@
 
 @media(min-width:80.01rem){.hero{min-height:max(30rem,calc(100svh - var(--header-height-desktop) - 4.5rem))}}
 
+
+@media(max-width:40rem){
+  .hero{padding:2.5rem 0 15rem;align-items:start}
+  .hero-content{gap:.65rem}
+  .hero-actions{grid-template-columns:1fr 1fr;gap:.45rem}
+  .hero-actions .btn{font-size:.79rem;min-height:2.25rem}
+  .hero-actions .btn-primary{grid-column:1/-1}
+  .hero-subtitle{font-size:.9rem}
+}
+.zio-motion {display:none}
+@media(prefers-reduced-motion:reduce){
+  .zio-greet:not(.is-away):not(.motion-on):not(.greeted) + .zio-motion{
+    display:block;position:fixed;right:calc(var(--zio-size) * 13rem);bottom:calc(var(--zio-size) * 8.4rem);
+    z-index:51;background:#351545;color:#fff4d9;border:1px solid #edc689;border-radius:.5rem;
+    padding:.3rem .5rem;font:inherit;font-size:.72rem;cursor:pointer
+  }
+  .zio-greet.motion-on{animation:peek-in .95s ease-out both}
+  .zio-greet.motion-on:not(.greeted) .zb.wave{animation:hello-zio .63s ease-in-out infinite alternate}
+}
