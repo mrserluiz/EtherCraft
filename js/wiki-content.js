@@ -1,8 +1,9 @@
 (() => {
   function mergeGuides(type, saved, guides) {
     if(type==='encantamentos'){
-      const byId=new Map(guides.map(g=>[g.id,g]));
-      for(const e of saved) if(e.id!=='encantamento-exemplo') byId.set(e.id,{...byId.get(e.id),...e});
+      const real=e=>e.id!=='encantamento-exemplo' && !/^encantamento de exemplo$/i.test((e.nome||e.titulo||'').trim());
+      const byId=new Map(guides.filter(real).map(g=>[g.id,g]));
+      for(const e of saved) if(real(e)) byId.set(e.id,{...byId.get(e.id),...e});
       return [...byId.values()];
     }
     const keep = saved.filter(e => {
@@ -216,11 +217,27 @@
   }
 
   async function loadEntries() {
+    if(type==='encantamentos'){
+      let catalog=[];
+      try {
+        catalog=mergeGuides(type,[],await loadJsonFallback());
+        if(catalog.length){entries=catalog;render();}
+      } catch(error){console.warn('Grimório indisponível',error);}
+      try {
+        const saved=await (await ensureWikiStorage()).loadEntries(type,dataUrl);
+        const combined=mergeGuides(type,saved,catalog);
+        if(combined.length && (!catalog.length || saved.some(e=>combined.some(c=>c.id===e.id)))){
+          entries=combined;render();
+        }
+      } catch(error){console.warn('Edições do grimório indisponíveis',error);}
+      if(!entries.length)root.innerHTML='<p class="wiki-empty">Não foi possível abrir o grimório. Atualize a página.</p>';
+      return;
+    }
     try {
       const storage = await ensureWikiStorage();
       entries = await storage.loadEntries(type, dataUrl);
       if (!entries.length) entries = await loadJsonFallback();
-      else if (['mecanicas','dimensoes','receitas','encantamentos'].includes(type)) {
+      else if (['mecanicas','dimensoes','receitas'].includes(type)) {
         const guides = await loadJsonFallback().catch(() => []);
         entries = mergeGuides(type, entries, guides);
       }
