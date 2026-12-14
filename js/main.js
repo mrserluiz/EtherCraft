@@ -239,3 +239,20 @@ window.EtherCraftProfileData = {
   recentKey: ETHERCRAFT_RECENT_KEY,
   favoritesKey: ETHERCRAFT_FAVORITES_KEY
 };
+
+
+// Natal 2026 • trocar 'auto' por 'off' para desativar em todo o site.
+(() => {
+  const natal='auto';
+  const now=Date.now();
+  if(natal==='off' || now<Date.parse('2026-12-01T00:00:00-03:00') ||
+     now>=Date.parse('2027-01-07T00:00:00-03:00')) return;
+  const file=new URL('natal-2026.js?v=1',document.currentScript.src);
+  const start=()=>{
+    const script=document.createElement('script');
+    script.src=file.href;
+    document.head.append(script);
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
