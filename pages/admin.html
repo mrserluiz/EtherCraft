@@ -90,12 +90,21 @@
         </div>
       </section>
 
+      <section id="zio-admin" class="admin-card" hidden style="margin-top:1rem">
+        <h2>Biblioteca da Zio</h2>
+        <p>Importação reservada a administradores.</p>
+        <p><a href="../docs/zio/modelo-dialogos.md" download>Baixar modelo Markdown</a></p>
+        <label>Arquivo Markdown <input type="file" accept=".md,text/markdown"></label>
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto"></pre>
+        <button type="button" disabled>Importar diálogos</button>
+        <p data-zio-status role="status" aria-live="polite"></p>
+      </section>
       <a class="admin-back" href="perfil.html">← Voltar ao perfil</a>
     </div>
   </main>
 
   <footer class="site-footer"><div class="container footer-content"><p>&copy; 2026 EtherCraft. Todos os direitos reservados.</p></div></footer>
   <script src="../js/main.js?v=20260906-firestore1" defer></script>
-  <script type="module" src="../js/admin.js?v=20260906-admin1"></script>
+  <script type="module" src="../js/admin.js?v=20261214-zio1"></script>
 </body>
 </html>
