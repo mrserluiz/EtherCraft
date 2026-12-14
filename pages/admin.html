@@ -38,6 +38,12 @@
     .admin-back{display:inline-flex;margin-top:1rem;color:#d9c6ff;font-weight:800}
     [hidden]{display:none!important}
     @media(max-width:40rem){.admin-main{padding-inline:.75rem}.admin-card{padding:.9rem}}
+    #admin-sections[hidden],#festas[hidden],#gestao[hidden]{display:none!important}
+    #admin-sections{display:flex;gap:.55rem;flex-wrap:wrap;margin:1rem 0}
+    #admin-sections button,#festas button{font:inherit;color:#fff;background:#302046;border:1px solid #9c83bd;border-radius:.65rem;padding:.65rem .9rem;cursor:pointer;min-height:44px}
+    #admin-sections button[aria-pressed=true],#festas button[aria-pressed=true]{background:#683488;color:#fff2ba;border-color:#f9d88a;box-shadow:inset 0 -3px #f9d88a}
+    #festas p{margin:.8rem 0}#festas button{margin:0 .25rem .4rem 0}
+    #festas button:disabled{opacity:.65;cursor:wait}
   </style>
   <script defer src="../js/pixel-icons.js?v=1"></script>
 </head>
@@ -66,6 +72,21 @@
 
       <div id="admin-message" class="admin-message" role="status" aria-live="polite">Verificando permissão administrativa...</div>
 
+      <div id="admin-sections" hidden role="group" aria-label="Seções administrativas">
+        <button type="button" aria-controls="gestao" aria-pressed="true">Usuários e Zio</button>
+        <button type="button" aria-controls="festas" aria-pressed="false">Decorações festivas</button>
+      </div>
+      <section id="festas" class="admin-card" hidden>
+        <h2>Natal</h2>
+        <p>Esta escolha vale para todo o site. O modo automático exibe a decoração de 1º de dezembro de 2026 a 6 de janeiro de 2027, no horário de Brasília.</p>
+        <div role="group" aria-label="Decoração de Natal">
+          <button type="button" data-mode="on" disabled>Ativar</button>
+          <button type="button" data-mode="off" disabled>Desativar</button>
+          <button type="button" data-mode="auto" disabled>Automático</button>
+        </div>
+        <p role="status" aria-live="polite">Consultando configuração…</p>
+      </section>
+      <div id="gestao">
       <section id="admin-users-card" class="admin-card" hidden>
         <div class="admin-card-head">
           <div>
@@ -99,12 +120,13 @@
         <button type="button" disabled>Importar diálogos</button>
         <p data-zio-status role="status" aria-live="polite"></p>
       </section>
+      </div>
       <a class="admin-back" href="perfil.html">← Voltar ao perfil</a>
     </div>
   </main>
 
   <footer class="site-footer"><div class="container footer-content"><p>&copy; 2026 EtherCraft. Todos os direitos reservados.</p></div></footer>
-  <script src="../js/main.js?v=20260906-firestore1" defer></script>
-  <script type="module" src="../js/admin.js?v=20261214-zio1"></script>
+  <script src="../js/main.js?v=festas2" defer></script>
+  <script type="module" src="../js/admin.js?v=festas2"></script>
 </body>
 </html>
