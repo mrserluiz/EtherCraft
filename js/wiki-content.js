@@ -3,7 +3,12 @@
     if(type==='encantamentos'){
       const real=e=>e.id!=='encantamento-exemplo' && !/^encantamento de exemplo$/i.test((e.nome||e.titulo||'').trim());
       const byId=new Map(guides.filter(real).map(g=>[g.id,g]));
-      for(const e of saved) if(real(e)) byId.set(e.id,{...byId.get(e.id),...e});
+      for(const e of saved) if(real(e)){
+        const original=byId.get(e.id);
+        const merged={...original,...e};
+        if(original?.nomeAnterior && e.nome===original.nomeAnterior) merged.nome=original.nome;
+        byId.set(e.id,merged);
+      }
       return [...byId.values()];
     }
     const keep = saved.filter(e => {
@@ -56,7 +61,7 @@
       'as-colheita':'plantio cultivo agricultura horta plantacao estufa'
     };
     const name = row.nome || row.titulo || '';
-    return [name,row.subtitulo,row.descricao,row.conselho,row.notaMargem,row.tags,row.destaques,
+    return [name,row.nomeAnterior,row.subtitulo,row.descricao,row.conselho,row.notaMargem,row.tags,row.destaques,
       row.materiais?.map?.(m=>m.nome||m),row.resultado?.nome,row.drop?.nome,related[row.id],
       /^sono comunitário$/i.test(name) ? 'cama dormir noite descanso ronco' : ''].flat().join(' ');
   }
@@ -814,7 +819,7 @@
       return;
     }
     const hashId = decodeURIComponent(window.location.hash.replace(/^#/, ''));
-    const hashEntry = entries.find(item => String(item.id) === hashId || slugify(item.nome || item.titulo) === hashId);
+    const hashEntry = entries.find(item => String(item.id) === hashId || slugify(item.nome || item.titulo) === hashId || (item.nomeAnterior && slugify(item.nomeAnterior) === hashId));
     const menuRows = window.EtherHud ? window.EtherHud.menu(entries) : entries;
     const sortedEntries = menuRows.slice().sort((first, second) => {
       if(grouped){const diff=compareIndex(sectionOf(first),sectionOf(second));if(diff)return diff;
