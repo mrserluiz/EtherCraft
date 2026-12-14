@@ -9,7 +9,10 @@
         if(original?.nomeAnterior && e.nome===original.nomeAnterior) merged.nome=original.nome;
         byId.set(e.id,merged);
       }
-      return [...byId.values()];
+      return [...byId.values()].map(entry=>{
+        const nome=entry.nome?.replace(/\s*·\s*(CE|SE)\s*$/i,'').trim();
+        return nome && nome!==entry.nome ? {...entry,nome,nomeComSigla:entry.nome} : entry;
+      });
     }
     const keep = saved.filter(e => {
       if (type==='receitas' && (e.id==='receita-exemplo' || /^Receita de Exemplo$/i.test(e.titulo))) return false;
@@ -61,7 +64,7 @@
       'as-colheita':'plantio cultivo agricultura horta plantacao estufa'
     };
     const name = row.nome || row.titulo || '';
-    return [name,row.nomeAnterior,row.subtitulo,row.descricao,row.conselho,row.notaMargem,row.tags,row.destaques,
+    return [name,row.nomeComSigla,row.nomeAnterior,row.subtitulo,row.descricao,row.conselho,row.notaMargem,row.tags,row.destaques,
       row.materiais?.map?.(m=>m.nome||m),row.resultado?.nome,row.drop?.nome,related[row.id],
       /^sono comunitário$/i.test(name) ? 'cama dormir noite descanso ronco' : ''].flat().join(' ');
   }
@@ -819,7 +822,7 @@
       return;
     }
     const hashId = decodeURIComponent(window.location.hash.replace(/^#/, ''));
-    const hashEntry = entries.find(item => String(item.id) === hashId || slugify(item.nome || item.titulo) === hashId || (item.nomeAnterior && slugify(item.nomeAnterior) === hashId));
+    const hashEntry = entries.find(item => String(item.id) === hashId || slugify(item.nome || item.titulo) === hashId || (item.nomeComSigla && slugify(item.nomeComSigla) === hashId) || (item.nomeAnterior && slugify(item.nomeAnterior) === hashId));
     const menuRows = window.EtherHud ? window.EtherHud.menu(entries) : entries;
     const sortedEntries = menuRows.slice().sort((first, second) => {
       if(grouped){const diff=compareIndex(sectionOf(first),sectionOf(second));if(diff)return diff;
