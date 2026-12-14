@@ -816,7 +816,15 @@
     syncBookScale();
   }
 
+  function articleHeading(value) {
+    return typeof value==='string' ? value.replace(/\p{L}/u,letter=>letter.toLocaleUpperCase('pt-BR')) : value;
+  }
+
   function render() {
+    for(const entry of entries){
+      if(entry.nome) entry.nome=articleHeading(entry.nome);
+      if(entry.titulo) entry.titulo=articleHeading(entry.titulo);
+    }
     if (!entries.length) {
       root.innerHTML = '<div class="wiki-empty-panel"><span>📚</span><p>Nenhum conteúdo cadastrado nesta área ainda.</p></div>';
       return;
