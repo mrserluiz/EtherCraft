@@ -1,19 +1,14 @@
 // EtherCraft • Natal. Elementos visuais removíveis sem alterar o layout do site.
 (() => {
-  if(document.getElementById('ec-natal')) return;
+  if(window.etherNatal) return;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const key='ethercraft.natal.2026';
-  let enabled=true;
-  try { enabled=localStorage.getItem(key)!=='off' } catch {}
+  let enabled=false;
   const make=(parent,tag,cls)=>{
     const el=document.createElement(tag);
     el.className=cls; parent.append(el); return el;
   };
-  const button=make(document.querySelector('.site-footer')||document.body,'button','ec-season');
-  button.id='ec-natal';button.type='button';
   const style=make(document.head,'style','ec-season-style');
   style.textContent=`
-    .ec-season{display:block;margin:12px auto;padding:10px 16px;background:#251639;color:#fff1ca;border:1px solid #dcb771;border-radius:9px;font:inherit;cursor:pointer;position:relative;z-index:49}
     .ec-winter,.ec-winter *{pointer-events:none!important;user-select:none}
     .ec-flakes{position:fixed;inset:0;width:100%;height:100%;z-index:48}
     .ec-pine{position:fixed;bottom:0;width:clamp(74px,13vw,208px);height:auto;z-index:47;filter:drop-shadow(0 3px 3px #0b102955)}
@@ -27,7 +22,7 @@
       .ec-winter .twinkle{animation:ec-glow 2.7s ease-in-out infinite alternate}
       @keyframes ec-glow{from{opacity:.48}to{opacity:1}}
     }
-    @media print{.ec-winter,.ec-season{display:none!important}}
+    @media print{.ec-winter{display:none!important}}
   `;
   const nodes=[],supports=[];
   function decoration(parent,tag,cls){
@@ -123,7 +118,6 @@
     }
   }
   function apply(){
-    button.textContent=enabled?'Desativar decoração de Natal':'Ativar decoração de Natal';
     cancelAnimationFrame(frame);window.removeEventListener('resize',size);
     nodes.splice(0).forEach(n=>n.remove());
     supports.splice(0).forEach(n=>{n.classList.remove('ec-support');if(n.classList.contains('face'))n.style.removeProperty('margin-top')});
@@ -133,16 +127,14 @@
     canvas=decoration(document.body,'canvas','ec-flakes');ctx=canvas.getContext('2d');
     size();window.addEventListener('resize',size);animate();
   }
-  button.onclick=()=>{enabled=!enabled;try{localStorage.setItem(key,enabled?'on':'off')}catch{}apply()};
   motion.addEventListener('change',animate);document.addEventListener('visibilitychange',animate);
   const observer=new MutationObserver(guideHat);
-  if(new URLSearchParams(location.search).get('zio')==='guia')observer.observe(document.body,{subtree:true,childList:true});
-  apply();
-  const expire=()=>{
-    if(Date.now()<Date.parse('2027-01-07T00:00:00-03:00'))return;
-    enabled=false;observer.disconnect();apply();button.remove();style.remove();
-    motion.removeEventListener('change',animate);document.removeEventListener('visibilitychange',animate);
-    clearInterval(clock);
+  window.etherNatal=active=>{
+    if(enabled===active)return;
+    enabled=active;
+    observer.disconnect();
+    if(enabled && new URLSearchParams(location.search).get('zio')==='guia')observer.observe(document.body,{subtree:true,childList:true});
+    apply();
   };
-  const clock=setInterval(expire,60000);expire();
+  window.etherNatal(window.etherNatalActive===true);
 })();
