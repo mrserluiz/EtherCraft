@@ -7,6 +7,7 @@ import {
   getDoc,
   getDocs,
   query,
+  onSnapshot, setDoc, getDocFromServer, serverTimestamp,
   orderBy
 } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
 
@@ -74,6 +75,50 @@ async function loadUsers() {
   usersCard.hidden = false;
 }
 
+const tabs=document.getElementById('admin-sections');
+const festive=document.getElementById('festas');
+const regular=document.getElementById('gestao');
+let stopFestive=()=>{};
+function openFestive(user){
+  if(!tabs||auth.currentUser?.uid!==user.uid)return;
+  const ref=doc(db,'wiki','festividades','entries','natal');
+  const controls=[...festive.querySelectorAll('[data-mode]')];
+  const status=festive.querySelector('[role=status]');
+  let closed=false,busy=false,ready=false,current='auto';
+  function update(){
+    for(const b of controls){
+      b.disabled=busy||!ready;
+      b.setAttribute('aria-pressed',String(ready&&current===b.dataset.mode));
+    }
+  }
+  function select(id){
+    regular.hidden=id!=='gestao';festive.hidden=id!=='festas';
+    for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.getAttribute('aria-controls')===id));
+  }
+  for(const b of tabs.children)b.onclick=()=>select(b.getAttribute('aria-controls'));
+  tabs.hidden=false;
+  select(location.hash==='#festas'?'festas':'gestao');
+  update();
+  const unsubscribe=onSnapshot(ref,{includeMetadataChanges:true},snap=>{
+    if(closed||snap.metadata.hasPendingWrites)return;
+    current=snap.data()?.modo||'auto';
+    ready=!snap.metadata.fromCache;
+    status.textContent=ready?({auto:'Calendário automático em uso.',on:'Ativa até alteração manual.',off:'Desativada até alteração manual.'}[current]||'Escolha um modo.'):'Aguardando conexão…';
+    update();
+  },()=>{ready=false;update();status.textContent='Falha ao consultar a decoração no Firebase.'});
+  stopFestive=()=>{closed=true;unsubscribe();tabs.hidden=true;select('gestao');controls.forEach(b=>{b.onclick=null;b.disabled=true})};
+  for(const b of controls)b.onclick=async()=>{
+    if(closed||busy||!ready||current===b.dataset.mode)return;
+    busy=true;update();status.textContent='Salvando…';
+    try{
+      const profile=await getDocFromServer(doc(db,'usuarios',user.uid));
+      if(closed||auth.currentUser?.uid!==user.uid||profile.data()?.role!=='admin')throw Error();
+      await setDoc(ref,{modo:b.dataset.mode,atualizadoEm:serverTimestamp()},{merge:true});
+    }catch{if(!closed)status.textContent='Não foi possível salvar. Confira o acesso administrativo.'}
+    finally{if(!closed){busy=false;update()}}
+  };
+}
+
 async function verifyAdmin(user) {
   const profileSnapshot = await getDoc(doc(db, 'usuarios', user.uid));
   if (!profileSnapshot.exists()) return false;
@@ -86,6 +131,7 @@ if (!firebaseConfigured || !auth || !db) {
   await authPersistenceReady;
 
   onAuthStateChanged(auth, async (user) => {
+    stopFestive();
     closeZio();
     usersCard.hidden = true;
     usersBody.replaceChildren();
@@ -101,6 +147,7 @@ if (!firebaseConfigured || !auth || !db) {
         return;
       }
 
+      openFestive(user);
       await loadUsers();
       hideMessage();
       try { await openZio(user); } catch (error) { showMessage('Biblioteca da Zio indisponível: '+(error?.code || error?.message || 'erro'), 'error'); }
