@@ -34,5 +34,12 @@
   <script src="../js/main.js?v=20260906-firestore1" defer></script>
   <script type="module" src="../js/auth.js?v=google24"></script>
 <script src="../js/zio-guia.js?v=1"></script>
-</body>
+<script>
+  (() => {
+    const nav=document.querySelector('.site-nav'), main=document.querySelector('.login-main');
+    if(!nav||!main)return;
+    const align=()=>{main.style.paddingTop='max(7rem, '+(Math.ceil(nav.getBoundingClientRect().height)+24)+'px)'};
+    align();new ResizeObserver(align).observe(nav);
+  })();
+</script></body>
 </html>
