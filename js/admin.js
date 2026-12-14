@@ -1,3 +1,4 @@
+import {openZio,closeZio} from './zio-admin.js?v=20261214-zio1';
 import { auth, db, firebaseConfigured, authPersistenceReady } from './firebase.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js';
 import {
@@ -85,6 +86,9 @@ if (!firebaseConfigured || !auth || !db) {
   await authPersistenceReady;
 
   onAuthStateChanged(auth, async (user) => {
+    closeZio();
+    usersCard.hidden = true;
+    usersBody.replaceChildren();
     if (!user) {
       window.location.replace('login.html');
       return;
@@ -99,6 +103,7 @@ if (!firebaseConfigured || !auth || !db) {
 
       await loadUsers();
       hideMessage();
+      try { await openZio(user); } catch (error) { showMessage('Biblioteca da Zio indisponível: '+(error?.code || error?.message || 'erro'), 'error'); }
     } catch (error) {
       showMessage(`Não foi possível carregar a área administrativa. (${error?.code || 'erro'})`, 'error');
     }
