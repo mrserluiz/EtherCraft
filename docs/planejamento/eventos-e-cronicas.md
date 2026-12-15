@@ -43,7 +43,7 @@ A temporada prevalece em conflitos. A equipe pode permitir coexistência ou cada
 
 ## Fins de semana de minigames
 
-O Evento da Semana também pode ser um minigame em outra dimensão. A ideia é reunir os jogadores para se divertir no servidor durante o fim de semana, sem interferir na história do mundo medieval.
+O Evento da Semana também pode ser um minigame no EtherPark. A ideia é reunir os jogadores para se divertir no servidor durante o fim de semana, sem interferir na história do mundo medieval.
 
 - **Rotação inicial** — SkyWars, BedWars, The Walls, Esconde-esconde, Batalha de Construções e Capture a Bandeira.
 - **Sugestões para ampliar a rotação** — Corrida de Parkour, Spleef, Corrida de Barcos no Gelo e Corrida de Elytra.
@@ -51,9 +51,11 @@ O Evento da Semana também pode ser um minigame em outra dimensão. A ideia é r
 - **Programação** — anunciar a escolha na segunda-feira pelo site e pelo Discord. A prioridade dos Especiais de Temporada continua valendo.
 - **Histórico separado** — guardar resultados e destaques das partidas fora das Crônicas do Reino. Vitórias e derrotas nessa dimensão não alteram a lore medieval nem desencadeiam missões no reino.
 
-### Dimensão dos Jogos — ranking, fichas e prêmios
+### EtherPark — ranking, fichas e prêmios
 
-A inspiração é um fliperama. Quem participa dos minigames no fim de semana ganha fichas e, ao voltar ao mundo medieval, encontra a **Loja de Fichas**. A loja oferece roupas e outros prêmios como benefício extra pela participação. A Dimensão dos Jogos terá um ranking próprio. Os jogadores poderão ganhar fichas nas partidas e trocá-las por prêmios utilizáveis no mundo medieval. A ligação entre os dois mundos acontece pelas recompensas. Os resultados das competições continuam fora da história do reino.
+**O EtherPark é a Dimensão dos Jogos.** Os minigames de fim de semana compartilham a dimensão que já abriga as atrações do parque e os shows. A regra de um jogo ativo por vez vale para a rotação de minigames.
+
+A inspiração é um fliperama. Quem participa dos minigames no fim de semana ganha fichas e, ao voltar ao mundo medieval, encontra a **Loja de Fichas**. A loja oferece roupas e outros prêmios como benefício extra pela participação. O EtherPark terá um ranking próprio. Os jogadores poderão ganhar fichas nas partidas e trocá-las por prêmios utilizáveis no mundo medieval. A ligação entre os dois mundos acontece pelas recompensas. Os resultados das competições continuam fora da história do reino.
 
 **Fluxo proposto**
 
