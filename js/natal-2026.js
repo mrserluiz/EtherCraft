@@ -153,10 +153,16 @@
     @media(min-width:768px) and (hover:hover) and (pointer:fine){.ec-peek{width:clamp(64px,8vw,92px)}}
     .ec-peek.ec-show{transform:translateX(var(--in)) rotate(var(--tilt))}
     .ec-peek img{display:block;width:100%;image-rendering:pixelated;pointer-events:none}
+    .ec-peek img.ec-shake{animation:ec-shake .24s ease-in-out}
+    @keyframes ec-shake{
+      25%{transform:rotate(calc(-1 * var(--shake,14deg)))}
+      55%{transform:rotate(var(--shake,14deg))}
+      80%{transform:rotate(calc(-.55 * var(--shake,14deg)))}
+    }
     .ec-peek.ec-rare{filter:drop-shadow(0 0 7px #ffe866)}
     .ec-peek:focus-visible{outline:2px solid #ffe28c}
     .ec-toast{position:fixed;z-index:81;top:54%;left:50%;transform:translate(-50%,-50%);background:#281639;color:#fff1c3;padding:12px 16px;max-width:85vw;width:max-content;text-align:center;border:2px solid #edca77;border-radius:10px;pointer-events:none}
-    @media(prefers-reduced-motion:reduce){.ec-sled.flying{animation-duration:16s}.flying .ec-chute{animation-duration:1.35s}.ec-parcel{animation-duration:2.1s}.flying .ec-dust{animation-duration:2s}.flying .ec-hoof-a,.flying .ec-hoof-b{animation-duration:1s}.flying .ec-hoof-b{animation-delay:-.5s}.ec-peek{transition:none}}
+    @media(prefers-reduced-motion:reduce){.ec-sled.flying{animation-duration:16s}.flying .ec-chute{animation-duration:1.35s}.ec-parcel{animation-duration:2.1s}.flying .ec-dust{animation-duration:2s}.flying .ec-hoof-a,.flying .ec-hoof-b{animation-duration:1s}.flying .ec-hoof-b{animation-delay:-.5s}.ec-peek{transition:transform .42s ease-out;--shake:5deg}}
     @media print{.ec-peek,.ec-toast{display:none}}
   `;
   function scenery(){
@@ -281,7 +287,9 @@
     }
     b.onclick=()=>{
       clearTimeout(timer);taps++;
-      if(!motion.matches)img.animate?.([{transform:'rotate(-14deg)'},{transform:'rotate(14deg)'},{transform:'rotate(-8deg)'},{transform:'none'}],240);
+      img.classList.remove('ec-shake');
+      void img.offsetWidth;
+      img.classList.add('ec-shake');
       if(rare&&taps<3){message(taps===1?'Mais dois toques!':'Só mais um toque!');timer=setTimeout(leave,5500);return}
       b.disabled=true;if(rare)claim();
       timer=setTimeout(leave,300);
