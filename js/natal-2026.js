@@ -12,12 +12,12 @@
     .ec-winter,.ec-winter *{pointer-events:none!important;user-select:none}
     .ec-flakes{position:fixed;inset:0;width:100%;height:100%;z-index:48}
     .ec-pine{position:fixed;bottom:0;width:clamp(74px,13vw,208px);height:auto;z-index:47;filter:drop-shadow(0 3px 3px #0b102955)}
-    .ec-wire{display:flex;position:absolute;inset:auto 0 -9px;height:16px;overflow:hidden;justify-content:center}
-    .ec-wire svg{width:144px;height:16px;flex:none}
+    .ec-wire{display:flex;position:absolute;inset:auto 0 -15px;height:28px;overflow:hidden;justify-content:center}
+    .ec-wire svg{width:144px;height:28px;flex:none}
     .ec-winter svg,.ec-pine{shape-rendering:crispEdges}
     .ec-bank{position:absolute;top:-2px;left:6%;width:88%;height:10px;z-index:1;filter:drop-shadow(0 2px #91cbe5)}
     .ec-support{position:relative}
-    @media(max-width:650px){.ec-pine{width:64px}.ec-wire{bottom:-6px}.ec-wire svg{width:108px;height:12px}.ec-bank{height:7px}}
+    @media(max-width:650px){.ec-pine{width:64px}.ec-wire{bottom:-6.5px;height:21px}.ec-wire svg{width:108px;height:21px}.ec-bank{height:7px}}
     @media(prefers-reduced-motion:no-preference){
       .ec-winter .twinkle{animation:ec-glow 2.7s ease-in-out infinite alternate}
       @keyframes ec-glow{from{opacity:.48}to{opacity:1}}
@@ -50,15 +50,15 @@
   const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
   function light(x,y,i){
     const c=colors[i%4];
-    return '<g class="twinkle" style="animation-delay:-'+(i%5)*.92+'s"><circle cx="'+x+'" cy="'+y+'" r="4" fill="'+c+'" opacity=".18"/>'+rect(x-1,y-1,3,2,c)+rect(x,y-2,1,4,c)+rect(x,y-1,1,1,'#fff')+'</g>';
+    return '<g class="twinkle" style="animation-delay:-'+(i%5)*.92+'s"><circle shape-rendering="geometricPrecision" cx="'+x+'" cy="'+y+'" r="4" fill="'+c+'" opacity=".18"/>'+rect(x-1,y-1,3,2,c)+rect(x,y-2,1,4,c)+rect(x,y-1,1,1,'#fff')+'</g>';
   }
   function trim(){
     const nav=document.querySelector('.site-nav');
     if(nav){
       const wire=decoration(nav,'span','ec-wire');
-      let strand='<svg viewBox="0 0 72 8"><path d="M0 1H9V2H17V3H26V4H46V3H55V2H63V1H72" fill="none" stroke="#14382f"/>';
+      let strand='<svg viewBox="0 -3 72 14"><path d="M0 1H9V2H17V3H26V4H46V3H55V2H63V1H72" fill="none" stroke="#14382f"/>';
       [6,18,30,42,54,66].forEach((x,i)=>strand+=light(x,[2,4,5,5,4,2][i],i));
-      wire.innerHTML=(strand+'</svg>').repeat(Math.ceil(screen.width/100)+6);
+      wire.innerHTML=(strand+'</svg>').repeat(Math.ceil(Math.max(screen.width,innerWidth)/108)+2);
     }
     let pine='';
     for(let k=0;k<6;k++){
@@ -122,15 +122,15 @@
   let flightTimer,timer,peek,notice,hideNotice,measure,claiming=false;
   style.textContent+=`
     .ec-flight{position:absolute;inset:0;z-index:1;opacity:.58;overflow:hidden}
-    .ec-sled{position:absolute;width:var(--sled);left:0;top:60%;visibility:hidden}
-    .ec-sled.flying{visibility:visible;animation:ec-cross 10.66s linear forwards}
+    .ec-sled{position:absolute;width:var(--sled);left:0;top:0;visibility:hidden}
+    .ec-sled.flying{visibility:visible;will-change:transform;animation:ec-cross 10.66s linear forwards}
     .ec-sled svg{width:100%;display:block}
     @keyframes ec-cross{
-      0%{left:calc(-1 * var(--sled));top:61%;transform:rotate(-18deg)}
-      24.39%{left:18%;top:39%;transform:rotate(-12deg)}
-      48.78%{left:43%;top:29%;transform:rotate(0)}
-      73.17%{left:72%;top:39%;transform:rotate(12deg)}
-      100%{left:104%;top:63%;transform:rotate(18deg)}
+      0%{transform:translate3d(calc(-1 * var(--sled)),calc(var(--dy) * 61),0) rotate(-18deg)}
+      24.39%{transform:translate3d(calc(var(--dx) * 18),calc(var(--dy) * 39),0) rotate(-12deg)}
+      48.78%{transform:translate3d(calc(var(--dx) * 43),calc(var(--dy) * 29),0) rotate(0)}
+      73.17%{transform:translate3d(calc(var(--dx) * 72),calc(var(--dy) * 39),0) rotate(12deg)}
+      100%{transform:translate3d(calc(var(--dx) * 104),calc(var(--dy) * 63),0) rotate(18deg)}
     }
     .ec-parcel{position:absolute;left:14%;top:45%;width:10%;aspect-ratio:1;background:#160c26;opacity:0}
     .flying .ec-parcel{animation:ec-drop 1.56s linear}
@@ -151,13 +151,18 @@
     const header=document.querySelector('.site-header'),logo=header?.querySelector('.brand-logo img');
     if(logo){
       const sky=decoration(header,'span','ec-flight');
-      measure=new ResizeObserver(()=>sky.style.setProperty('--sled',logo.offsetWidth/4+'px'));
+      measure=new ResizeObserver(()=>{
+        sky.style.setProperty('--sled',logo.offsetWidth/4+'px');
+        sky.style.setProperty('--dx',sky.clientWidth/100+'px');
+        sky.style.setProperty('--dy',sky.clientHeight/100+'px');
+      });
+      measure.observe(sky);
       measure.observe(logo);
       const sled=make(sky,'span','ec-sled flying');
       sled.addEventListener('animationend',event=>{
         if(event.target!==sled || !sky.isConnected)return;
         sled.classList.remove('flying');
-        flightTimer=setTimeout(()=>sled.classList.add('flying'),15000+Math.random()*16000);
+        flightTimer=setTimeout(()=>sled.classList.add('flying'),8000+Math.random()*4000);
       });
       sled.innerHTML='<svg viewBox="0 0 72 32" fill="#10081e"><path d="M1 16h5v-4h6V9h5V5h-4v3h-3V4h4V2h8v3h3v5h-2v3h4v3h6v-3h5v4h-3v5h-5v3h3v2h5v-3h3v4h-4v2H5v-2h5v-3H6v-4H3zM14 25v3h12v-3z" fill-rule="evenodd"/><path d="M43 13h12l4-6h4V4h-4V1h2v2h4V0h2v5h-2v3h5v4h-7l-4 6 5 4h5v3h-6l-7-6h-8l-5 6h-6v-2h4l4-6-5-5v-3z"/><path d="M26 14Q39 23 58 12" fill="none" stroke="#10081e" stroke-width="1.5"/></svg>';
       for(const delay of [2.5,3.5,7.6,8.8])make(sled,'span','ec-parcel').style.animationDelay=delay+'s';
