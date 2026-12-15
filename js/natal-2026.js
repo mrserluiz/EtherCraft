@@ -18,9 +18,11 @@
     .ec-bank{position:absolute;top:-2px;left:6%;width:88%;height:10px;z-index:1;filter:drop-shadow(0 2px #91cbe5)}
     .ec-support{position:relative}
     @media(max-width:650px){.ec-pine{width:64px}.ec-wire{bottom:-6.5px;height:21px}.ec-wire svg{width:108px;height:21px}.ec-bank{height:7px}}
-    @media(prefers-reduced-motion:no-preference){
-      .ec-winter .twinkle{animation:ec-glow 2.7s ease-in-out infinite alternate}
-      @keyframes ec-glow{from{opacity:.48}to{opacity:1}}
+    .ec-winter .twinkle{animation:ec-glow 1.55s ease-in-out infinite alternate}
+    @keyframes ec-glow{from{opacity:.28}to{opacity:1}}
+    @media(prefers-reduced-motion:reduce){
+      .ec-winter .twinkle{animation-duration:2.6s;animation-name:ec-soft-glow}
+      @keyframes ec-soft-glow{from{opacity:.5}to{opacity:1}}
     }
     @media print{.ec-winter{display:none!important}}
   `;
