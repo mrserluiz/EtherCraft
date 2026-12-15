@@ -45,24 +45,25 @@ A temporada prevalece em conflitos. A equipe pode permitir coexistência ou cada
 
 O Evento da Semana também pode ser um minigame em outra dimensão. A ideia é reunir os jogadores para se divertir no servidor durante o fim de semana, sem interferir na história do mundo medieval.
 
-- **Rotação inicial** — SkyWars, BedWars, The Walls, Esconde-esconde e Batalha de Construções.
+- **Rotação inicial** — SkyWars, BedWars, The Walls, Esconde-esconde, Batalha de Construções e Capture a Bandeira.
+- **Sugestões para ampliar a rotação** — Corrida de Parkour, Spleef, Corrida de Barcos no Gelo e Corrida de Elytra.
 - **Um minigame por fim de semana** — o mesmo jogo pode ter várias partidas de sexta a domingo. Para limitar a carga do servidor, só o jogo escolhido deve manter arenas e tarefas ativas. Ao encerrar o fim de semana, liberar esses recursos.
 - **Programação** — anunciar a escolha na segunda-feira pelo site e pelo Discord. A prioridade dos Especiais de Temporada continua valendo.
 - **Histórico separado** — guardar resultados e destaques das partidas fora das Crônicas do Reino. Vitórias e derrotas nessa dimensão não alteram a lore medieval nem desencadeiam missões no reino.
 
-### Dimensão dos Jogos — ranking, moedas e prêmios
+### Dimensão dos Jogos — ranking, fichas e prêmios
 
-A Dimensão dos Jogos terá um ranking próprio. Os jogadores poderão ganhar moedas nas partidas e trocá-las por prêmios utilizáveis no mundo medieval. A ligação entre os dois mundos acontece pelas recompensas. Os resultados das competições continuam fora da história do reino.
+A inspiração é um fliperama. Quem participa dos minigames no fim de semana ganha fichas e, ao voltar ao mundo medieval, encontra a **Loja de Fichas**. A loja oferece roupas e outros prêmios como benefício extra pela participação. A Dimensão dos Jogos terá um ranking próprio. Os jogadores poderão ganhar fichas nas partidas e trocá-las por prêmios utilizáveis no mundo medieval. A ligação entre os dois mundos acontece pelas recompensas. Os resultados das competições continuam fora da história do reino.
 
 **Fluxo proposto**
 
-1. Ao terminar uma partida válida, registrar o resultado e calcular os pontos do ranking e as moedas ganhas.
-2. Manter a pontuação separada do saldo. Gastar moedas não reduz a posição no ranking.
-3. Permitir que o jogador acumule moedas entre fins de semana, mesmo quando o minigame mudar.
-4. Oferecer um catálogo de prêmios com preço em moedas e indicação de uso no mundo medieval. Manter os inventários das arenas separados e transferir apenas os prêmios resgatados.
+1. Ao terminar uma partida válida, registrar o resultado e calcular os pontos do ranking e as fichas ganhas.
+2. Manter a pontuação separada do saldo. Gastar fichas não reduz a posição no ranking.
+3. Permitir que o jogador acumule fichas entre fins de semana, mesmo quando o minigame mudar.
+4. Oferecer um catálogo de prêmios com preço em fichas e indicação de uso no mundo medieval. Manter os inventários das arenas separados e transferir apenas os prêmios resgatados.
 5. Registrar cada resgate para que, em caso de desconexão ou inventário cheio, seja possível concluir a entrega sem cobrar ou entregar duas vezes.
 
-**A definir** — critérios de pontuação entre modalidades, períodos do ranking, regras de ganho de moedas, prêmios disponíveis e preços. Avaliar o impacto dos prêmios na economia medieval antes de liberar o catálogo.
+**A definir** — critérios de pontuação entre modalidades, períodos do ranking, regras de ganho de fichas, demais prêmios disponíveis e preços. Avaliar o impacto dos prêmios na economia medieval antes de liberar o catálogo.
 
 ## Propostas para a integração
 
