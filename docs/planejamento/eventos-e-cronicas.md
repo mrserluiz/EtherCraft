@@ -50,7 +50,19 @@ O Evento da Semana também pode ser um minigame em outra dimensão. A ideia é r
 - **Programação** — anunciar a escolha na segunda-feira pelo site e pelo Discord. A prioridade dos Especiais de Temporada continua valendo.
 - **Histórico separado** — guardar resultados e destaques das partidas fora das Crônicas do Reino. Vitórias e derrotas nessa dimensão não alteram a lore medieval nem desencadeiam missões no reino.
 
-Como proposta técnica, isolar inventários e progresso da competição. Ainda falta decidir se haverá recompensas que os jogadores possam levar para o mundo principal.
+### Dimensão dos Jogos — ranking, moedas e prêmios
+
+A Dimensão dos Jogos terá um ranking próprio. Os jogadores poderão ganhar moedas nas partidas e trocá-las por prêmios utilizáveis no mundo medieval. A ligação entre os dois mundos acontece pelas recompensas. Os resultados das competições continuam fora da história do reino.
+
+**Fluxo proposto**
+
+1. Ao terminar uma partida válida, registrar o resultado e calcular os pontos do ranking e as moedas ganhas.
+2. Manter a pontuação separada do saldo. Gastar moedas não reduz a posição no ranking.
+3. Permitir que o jogador acumule moedas entre fins de semana, mesmo quando o minigame mudar.
+4. Oferecer um catálogo de prêmios com preço em moedas e indicação de uso no mundo medieval. Manter os inventários das arenas separados e transferir apenas os prêmios resgatados.
+5. Registrar cada resgate para que, em caso de desconexão ou inventário cheio, seja possível concluir a entrega sem cobrar ou entregar duas vezes.
+
+**A definir** — critérios de pontuação entre modalidades, períodos do ranking, regras de ganho de moedas, prêmios disponíveis e preços. Avaliar o impacto dos prêmios na economia medieval antes de liberar o catálogo.
 
 ## Propostas para a integração
 
