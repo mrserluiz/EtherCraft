@@ -254,7 +254,7 @@ window.EtherCraftProfileData = {
     else if(active&&!loading){
       loading=true;
       const script=document.createElement('script');
-      script.src=new URL('natal-2026.js?v=3',base).href;
+      script.src=new URL('natal-2026.js?v=4',base).href;
       script.onerror=()=>{loading=false};
       document.head.append(script);
     }
