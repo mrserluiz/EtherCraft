@@ -134,10 +134,19 @@
       73.17%{transform:translate3d(calc(var(--dx) * 72),calc(var(--dy) * 39),0) rotate(12deg)}
       100%{transform:translate3d(calc(var(--dx) * 104),calc(var(--dy) * 63),0) rotate(18deg)}
     }
-    .ec-parcel{position:absolute;left:14%;top:45%;width:10%;aspect-ratio:1;background:#160c26;opacity:0}
-    .flying .ec-parcel{animation:ec-drop 1.56s linear}
+    .ec-hoof-b{opacity:0}
+    .flying .ec-hoof-a,.flying .ec-hoof-b{animation:ec-step .64s steps(1,end) infinite}
+    .flying .ec-hoof-b{animation-delay:-.32s}
+    @keyframes ec-step{0%{opacity:1}50%{opacity:0}}
+    .ec-chute{position:absolute;left:10%;top:62%}
+    .flying .ec-chute{animation:ec-release .9s linear infinite}
+    @keyframes ec-release{from{opacity:0}to{opacity:1}}
+    .ec-parcel{position:absolute;width:max(5px,calc(var(--sled) * .086));aspect-ratio:1;background:linear-gradient(to right,transparent 40%,#fbe4ac 40% 60%,transparent 60%),var(--wrap);animation:ec-drop 1.55s cubic-bezier(.42,0,.86,.6) forwards}
     .ec-parcel:before{content:'';position:absolute;inset:-15% -15% 72%;background:inherit}
-    @keyframes ec-drop{0%{opacity:1}100%{opacity:0;transform:translate(-9vw,13vh) rotate(100deg)}}
+    @keyframes ec-drop{0%{opacity:1;transform:translate(0,0)}65%{opacity:1}100%{opacity:0;transform:translate(2vw,calc(var(--dy) * 68)) rotate(105deg)}}
+    .ec-dust{position:absolute;left:3%;top:70%;width:clamp(2px,.18vw,4px);aspect-ratio:1;background:#fff4bd;box-shadow:0 0 4px #ffc453;opacity:0}
+    .flying .ec-dust{animation:ec-spark 1.2s ease-out infinite}
+    @keyframes ec-spark{0%{opacity:0}15%{opacity:1}100%{opacity:0;transform:translate(calc(var(--sled) * -.72),var(--rise)) scale(.35)}}
     #hero-title.ec-title{position:relative;width:fit-content;max-width:100%;margin-inline:auto}
     .ec-drift>svg{display:block;width:100%;height:100%}.ec-drift{line-height:0;position:absolute;left:-5%;width:110%;bottom:-.07em;height:.72em;filter:drop-shadow(0 2px #91cced);z-index:1}
     .ec-peek{position:fixed;z-index:49;width:clamp(46px,6vw,68px);aspect-ratio:1;padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation;transform:translateX(var(--out));transition:transform .48s ease;filter:drop-shadow(0 3px 2px #16072188)}
@@ -147,7 +156,7 @@
     .ec-peek.ec-rare{filter:drop-shadow(0 0 7px #ffe866)}
     .ec-peek:focus-visible{outline:2px solid #ffe28c}
     .ec-toast{position:fixed;z-index:81;top:54%;left:50%;transform:translate(-50%,-50%);background:#281639;color:#fff1c3;padding:12px 16px;max-width:85vw;width:max-content;text-align:center;border:2px solid #edca77;border-radius:10px;pointer-events:none}
-    @media(prefers-reduced-motion:reduce){.ec-sled.flying{animation-duration:16s}.flying .ec-parcel{display:none}.ec-peek{transition:none}}
+    @media(prefers-reduced-motion:reduce){.ec-sled.flying{animation-duration:16s}.flying .ec-chute{animation-duration:1.35s}.ec-parcel{animation-duration:2.1s}.flying .ec-dust{animation-duration:2s}.flying .ec-hoof-a,.flying .ec-hoof-b{animation-duration:1s}.flying .ec-hoof-b{animation-delay:-.5s}.ec-peek{transition:none}}
     @media print{.ec-peek,.ec-toast{display:none}}
   `;
   function scenery(){
@@ -167,8 +176,30 @@
         sled.classList.remove('flying');
         flightTimer=setTimeout(()=>sled.classList.add('flying'),8000+Math.random()*4000);
       });
-      sled.innerHTML='<svg viewBox="0 0 72 32" fill="#10081e"><path d="M1 16h5v-4h6V9h5V5h-4v3h-3V4h4V2h8v3h3v5h-2v3h4v3h6v-3h5v4h-3v5h-5v3h3v2h5v-3h3v4h-4v2H5v-2h5v-3H6v-4H3zM14 25v3h12v-3z" fill-rule="evenodd"/><path d="M43 13h12l4-6h4V4h-4V1h2v2h4V0h2v5h-2v3h5v4h-7l-4 6 5 4h5v3h-6l-7-6h-8l-5 6h-6v-2h4l4-6-5-5v-3z"/><path d="M26 14Q39 23 58 12" fill="none" stroke="#10081e" stroke-width="1.5"/></svg>';
-      for(const delay of [2.5,3.5,7.6,8.8])make(sled,'span','ec-parcel').style.animationDelay=delay+'s';
+      const deer='<path d="M43 13h12l4-6h4V4h-4V1h2v2h4V0h2v5h-2v3h5v4h-7l-4 7H46l-6-7V9z"/>'+
+        '<path class="ec-hoof-a" d="M45 17h5l-7 8h-6v-2h4zM54 17h5l5 5h5v3h-6z"/>'+
+        '<path class="ec-hoof-b" d="M45 17h4l4 7h-5v-2h-1zM56 17h4l-3 8h-5v-2h3z"/>';
+      sled.innerHTML='<svg viewBox="0 0 106 32" fill="#10081e"><path d="M1 16h5v-4h6V9h5V5h-4v3h-3V4h4V2h8v3h3v5h-2v3h4v3h6v-3h5v4h-3v5h-5v3h3v2h5v-3h3v4h-4v2H5v-2h5v-3H6v-4H3zM14 25v3h12v-3z" fill-rule="evenodd"/>'+deer+
+        '<g transform="translate(34 0)">'+deer+'</g><path d="M26 14Q39 23 58 12Q74 22 92 12" fill="none" stroke="#10081e" stroke-width="1.5"/></svg>';
+      for(let i=0;i<7;i++){
+        const dust=make(sled,'i','ec-dust');
+        dust.style.animationDelay=(-i/7*1.2)+'s';
+        dust.style.setProperty('--rise',[4,-3,8,2,-5,6,0][i]+'px');
+      }
+      // Solte na posição atual. A caixa cai independente do movimento do trenó.
+      const chute=make(sled,'span','ec-chute');
+      const wraps=['#ae3152','#347f79','#8451bd','#da619a','#3871ad'];
+      let count=0;
+      chute.addEventListener('animationiteration',()=>{
+        if(document.hidden || !sky.isConnected || !sled.classList.contains('flying'))return;
+        const origin=chute.getBoundingClientRect(), bounds=sky.getBoundingClientRect();
+        if(origin.x<bounds.left || origin.x>=bounds.right)return;
+        const box=make(sky,'span','ec-parcel');
+        box.style.left=(origin.x-bounds.left)+'px';
+        box.style.top=(origin.y-bounds.top)+'px';
+        box.style.setProperty('--wrap',wraps[count++%wraps.length]);
+        box.onanimationend=box.onanimationcancel=()=>box.remove();
+      });
     }
     const title=document.getElementById('hero-title');
     if(title){
