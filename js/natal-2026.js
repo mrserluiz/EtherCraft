@@ -137,7 +137,7 @@
     .ec-parcel:before{content:'';position:absolute;inset:-15% -15% 72%;background:inherit}
     @keyframes ec-drop{0%{opacity:1}100%{opacity:0;transform:translate(-9vw,13vh) rotate(100deg)}}
     #hero-title.ec-title{position:relative;width:fit-content;max-width:100%;margin-inline:auto}
-    .ec-drift{position:absolute;left:-2%;width:104%;bottom:-.09em;height:.2em;filter:drop-shadow(0 2px #91cced)}
+    .ec-drift{position:absolute;left:-5%;width:110%;bottom:-.07em;height:.72em;filter:drop-shadow(0 2px #91cced);z-index:1}
     .ec-peek{position:fixed;z-index:49;width:clamp(46px,6vw,68px);aspect-ratio:1;padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation;transform:translateX(var(--out));transition:transform .48s ease;filter:drop-shadow(0 3px 2px #16072188)}
     .ec-peek.ec-show{transform:translateX(var(--in)) rotate(var(--tilt))}
     .ec-peek img{display:block;width:100%;image-rendering:pixelated;pointer-events:none}
@@ -170,7 +170,26 @@
     const title=document.getElementById('hero-title');
     if(title){
       title.classList.add('ec-title');
-      decoration(title,'span','ec-drift').innerHTML='<svg width="100%" height="100%" viewBox="0 0 120 10" preserveAspectRatio="none"><path fill="#c4ebff" d="M0 8V6H4V4H11V2H19V4H27V6H42V4H46V3H51V5H68V4H80V2H87V4H96V6H102V3H113V5H118V7H120V8H94V9H63V8H31V10H9V8Z"/><path fill="#fff" d="M2 6H5V4H11V2H19V4H26V6H20V5H12V6ZM41 6V4H46V3H51V6ZM67 6V4H80V2H87V4H95V6ZM102 6V3H113V5H117V6Z"/></svg>';
+      // A neve e os enfeites acompanham o tamanho do título.
+      const drift=decoration(title,'span','ec-drift');
+      const candy='<path fill="#fff" d="M0 16V3H2V1H4V0H9V1H11V3H13V7H9V4H4V16Z"/><path fill="#e5203b" d="M0 13H4V16H0ZM0 7H4V10H0ZM1 2H5V5H1ZM7 0H10V3H7ZM9 5H13V7H9Z"/>';
+      const parcel=(paper,shade,ribbon)=>rect(1,5,16,11,shade)+rect(1,7,13,8,paper)+rect(0,3,18,3,paper)+rect(7,3,3,13,ribbon)+rect(4,0,3,3,ribbon)+rect(10,0,3,3,ribbon);
+      let pine='';
+      for(let x=2;x<238;x+=2){
+        const y=28+Math.round(3*Math.sin(x*.145));
+        pine+=rect(x,y,3,2,'#104735')+rect(x,y-(x%4?2:0),2,3,x%6?'#208250':'#52a74c');
+        if(x%10===0)pine+=rect(x,y,2,2,'#ce1836');
+      }
+      drift.innerHTML='<svg width="100%" height="100%" viewBox="0 0 240 36" preserveAspectRatio="none">'+
+        '<path fill="#bee8fe" d="M0 29V22H4V18H14V16H31V19H47V17H64V15H72V17H87V19H99V16H111V14H129V16H142V19H159V17H172V15H184V18H198V19H210V16H228V18H236V21H240V29H235V32H204V34H169V32H143V33H110V35H78V33H49V34H14V32H4V29Z"/>'+
+        '<path fill="#fff" d="M0 27V20H5V17H14V14H30V16H42V18H51V15H62V13H72V15H81V17H98V14H112V12H128V14H140V16H156V15H168V13H185V15H196V17H211V14H226V16H235V19H240V26H233V29H207V31H177V29H141V30H109V32H80V30H48V31H15V29H4V27Z"/>'+
+        '<g transform="translate(12 6) rotate(-25) scale(-.8 .8)">'+candy+'</g>'+
+        '<g transform="translate(117 3) rotate(20)">'+candy+'</g>'+
+        '<g transform="translate(221 9) rotate(-18) scale(.75)">'+candy+'</g>'+
+        pine+'<g transform="translate(20 20) rotate(-15)">'+parcel('#ee283f','#ae1732','#ffd25a')+'</g>'+
+        '<g transform="translate(177 12) rotate(12)">'+parcel('#24dedc','#078eac','#ffcf35')+'</g>'+
+        '<path fill="#9341c1" d="M53 23V19H55V17H60V19H62V24H60V26H55V23Z"/><path fill="#ff559a" d="M153 26V21H155V19H160V21H162V26H160V28H155V26Z"/>'+
+        rect(55,19,2,2,'#ffeaff')+rect(155,21,2,2,'#fff')+'</svg>';
     }
   }
   function message(value){
