@@ -128,12 +128,13 @@
     .ec-sled.flying{visibility:visible;will-change:transform;animation:ec-cross 10.66s linear forwards}
     .ec-sled svg{width:100%;display:block;overflow:visible}
     .ec-sled svg{shape-rendering:geometricPrecision}
+    /* Arco parabólico com velocidade horizontal constante. */
     @keyframes ec-cross{
-      0%{transform:translate3d(calc(-1 * var(--sled)),calc(var(--dy) * 69),0) rotate(-18deg)}
-      24.39%{transform:translate3d(calc(var(--dx) * 18),calc(var(--dy) * 21),0) rotate(-12deg)}
-      48.78%{transform:translate3d(calc(var(--dx) * 43),calc(var(--dy) * 8),0) rotate(0)}
-      73.17%{transform:translate3d(calc(var(--dx) * 72),calc(var(--dy) * 21),0) rotate(12deg)}
-      100%{transform:translate3d(calc(var(--dx) * 104),calc(var(--dy) * 69),0) rotate(18deg)}
+      ${Array.from({length:33},(_,i)=>{
+        const t=i/32, u=2*t-1;
+        const x='calc(var(--dx) * '+(100*t)+' - var(--sled) * '+(1-t)+')';
+        return (100*t)+'%{transform:translate3d('+x+',calc(var(--dy) * '+(8+33*u*u)+'),0) rotate('+(18*u)+'deg)}';
+      }).join('')}
     }
     .ec-hoof-b{opacity:0}
     .flying .ec-hoof-a,.flying .ec-hoof-b{animation:ec-step .64s steps(1,end) infinite}
