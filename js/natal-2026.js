@@ -130,11 +130,11 @@
     .ec-sled svg path[fill="none"]{stroke:#f6d99e}
     .ec-sled svg{shape-rendering:geometricPrecision}
     @keyframes ec-cross{
-      0%{transform:translate3d(calc(-1 * var(--sled)),calc(var(--dy) * 40),0) rotate(-18deg)}
+      0%{transform:translate3d(calc(-1 * var(--sled)),calc(var(--dy) * 69),0) rotate(-18deg)}
       24.39%{transform:translate3d(calc(var(--dx) * 18),calc(var(--dy) * 21),0) rotate(-12deg)}
       48.78%{transform:translate3d(calc(var(--dx) * 43),calc(var(--dy) * 8),0) rotate(0)}
       73.17%{transform:translate3d(calc(var(--dx) * 72),calc(var(--dy) * 21),0) rotate(12deg)}
-      100%{transform:translate3d(calc(var(--dx) * 104),calc(var(--dy) * 42),0) rotate(18deg)}
+      100%{transform:translate3d(calc(var(--dx) * 104),calc(var(--dy) * 69),0) rotate(18deg)}
     }
     .ec-hoof-b{opacity:0}
     .flying .ec-hoof-a,.flying .ec-hoof-b{animation:ec-step .64s steps(1,end) infinite}
