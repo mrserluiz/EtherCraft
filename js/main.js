@@ -251,11 +251,13 @@ window.EtherCraftProfileData = {
     const active=mode==='on'||(mode==='auto'&&seasonal);
     window.etherNatalActive=active;
     if(window.etherNatal)window.etherNatal(active);
+    else if(!active)window.dispatchEvent(new Event('ethercraft:season-ready'));
     else if(active&&!loading){
       loading=true;
       const script=document.createElement('script');
-      script.src=new URL('natal-2026.js?v=6',base).href;
-      script.onerror=()=>{loading=false};
+      script.src=new URL('natal-2026.js?v=7',base).href;
+      script.onload=()=>window.dispatchEvent(new Event('ethercraft:season-ready'));
+      script.onerror=()=>{loading=false;script.onload()};
       document.head.append(script);
     }
   }
@@ -272,4 +274,50 @@ window.EtherCraftProfileData = {
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
   else start();
+})();
+
+// O primeiro acesso e os links externos continuam com carregamento normal.
+(() => {
+  if (!('onpagereveal' in window)) return;
+  const root = document.documentElement;
+  const season = new Promise(resolve => {
+    const done = () => {
+      window.removeEventListener('ethercraft:season-ready', done);
+      resolve();
+    };
+    window.addEventListener('ethercraft:season-ready', done);
+    setTimeout(done, 950);
+  });
+  function reveal() {
+    root.style.setProperty('--ether-wait', '0ms');
+  }
+  addEventListener('pageshow', e => { if (e.persisted) reveal(); });
+  document.addEventListener('DOMContentLoaded', async () => {
+    const book = document.getElementById('wiki-content-list');
+    let observer;
+    const ready = new Promise(resolve => {
+      if (!book || book.querySelector('.wiki-category-book,.wiki-empty-panel,.wiki-empty')) return resolve();
+      observer = new MutationObserver(() => {
+        if (book.querySelector('.wiki-category-book,.wiki-empty-panel,.wiki-empty')) resolve();
+      });
+      observer.observe(book, { childList:true, subtree:true });
+    });
+    const deadline = new Promise(resolve => setTimeout(resolve, 1200));
+    try {
+      const loaded = document.readyState === 'complete' ? Promise.resolve() :
+        new Promise(resolve => addEventListener('load', resolve, { once:true }));
+      await Promise.race([Promise.all([ready, loaded, season]), deadline]);
+      const images = Array.from(document.images).filter(img => {
+        if (!img.src || img.loading === 'lazy') return false;
+        const box = img.getBoundingClientRect();
+        return box.width && box.bottom > 0 && box.top < innerHeight;
+      });
+      await Promise.race([deadline, Promise.allSettled([
+        document.fonts?.ready, ...images.map(img => img.decode?.())
+      ])]);
+    } finally {
+      observer?.disconnect();
+      requestAnimationFrame(reveal);
+    }
+  }, {once:true});
 })();
