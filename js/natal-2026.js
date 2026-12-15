@@ -78,7 +78,7 @@
       sprig.style[side]='0';if(side==='right')sprig.style.transform='scaleX(-1)';
       sprig.innerHTML='<svg viewBox="0 0 64 41" style="display:block;width:100%">'+pine+'</svg>';
     }
-    document.querySelectorAll('.feature-card,.wiki-card,.server-info,.hero .btn-primary,.event-card,.rule-card').forEach(el=>{
+    document.querySelectorAll('.feature-card,.wiki-card,.server-info,.hero .btn,.event-card,.rule-card').forEach(el=>{
       if(getComputedStyle(el).position==='static'){el.classList.add('ec-support');supports.push(el)}
       decoration(el,'span','ec-bank').innerHTML='<svg width="100%" height="100%" viewBox="0 0 120 10" preserveAspectRatio="none"><path fill="#f5fcff" d="M0 5V3H5V1H14V0H23V2H37V4H53V2H61V1H67V3H79V5H89V3H103V1H113V3H119V5H107V7H104V5H99V6H75V5H62V8H59V5H26V6H17V9H14V6H8V5Z"/></svg>';
     });
