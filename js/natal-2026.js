@@ -123,16 +123,18 @@
   const gold='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAA8FBMVEX///8zATUwADQ0ATgzAjcyATVVDGx6LJJoDpIzATZrIn6rS9DKW/utKPqnGfs5AU9CCkjPbfpZCHrdi/uhGe6OFtJzBLsyADacJ9lCAV1HAmY3BTJWAYuUCPF2AceCAtp+AdRtArZlAatYAZVHAXdrKSm5mkzAsqHQrU7ImCSLUimFOBvbdAK3VQlEEDBuOzb82C/87pD8+9D85Gb/4SipX1j8xgH83kz5uwL4qAGWWkz7+LX81hxfAKTrlgD8zhDnhwDYZwDkewBzLCKRTkNNAImVThSeVA1MDRvupgXcqgk+AG795VH0mQCEMzjTXwBUMPX+AAAAAXRSTlMAQObYZgAAA+NJREFUWMPtlll3okgUgCNbMC7VKpAWFGQx0xLjYOzgEncTZ7I4/f//zdwqdgW0u1/mYb6cE8+5xf3qUitXV/9zTIHyOG3xGwpnBDTjcdriN9C56SzLXQM8zxfZo5Yiz+Om6xuWzREwTKkMVKpVLtkVzXDVagW3ldKqC0FfSjVPUEdJAaoHgi8oK7tIcaVSrVGrQH5VEKXbcCQpShIFCFYq0FwqcVQxY/xuyuVGo1b1EKNaGUb0g7VGo1y+yRhJIqjVyl9FQKiKXNMfLrYpgwBHRdyeI6jjMkUZAxmCwCkw60WlJUD9YRjGJ1cATzYB/0l42SLDh+ELBELbE/CS6AtoLBAlngjUtnBGoHV0ImiiugBPKjStYEELIRyU9Y6WKxAELAACAYI/EAh1yMdxXdMEoZ65nlmOkzRV1w3TBAXHXX8FRJXnOEg3TUPXVU3iuJy1zDC61ulokmFYCLoWK0C1bTAMalqGoWqAnruUaboFvXRUw2hZsi9oY4Fs4QZ4P71F5+9HmkHwHAa6ktoEEBgk1FGbZ7YzEUjkWU1HjB4KdFw9CFCmoOhzC+X6QL+hoBnGboMnT4YvQvGANI7QjGJK2HY8lEz37u4Pn2+YXs+OlPe9Xg9idz69/sPgSMAyfzrO8NFjCIy+f39qmWQHimbryXWdcYQzmXaZ+GpgqUF3Nho9e7nDETCez58WuoDnUdAXWBBnurS7A4qN9W+7Du77eeVGYAHefIKBBT6TyQT+rdf9TbyGDIFBJk/TDOPJnUQCIEMAxbsJAV4+MP0xgZc/zRCMXfdYQNYPCCakdE+xXK9TBcOhc4nAzRL41cWYmabqCczZNMZ6ve33N5vdkWCyPOZFtjzBq/WyTrDdAImVUKBte7//K0kXoRZBRt19gvv73W5HJ+9pvGD/TjJAIYOjppT7my0oyv6kAouAUDcehwKU25Q7mhqsk2NgI2QuFqZpImQvYyPQ3zwMUj5AsODtnWzEb+9vGBvJBkH+sN8CQJwteHc/nwmwk4CZZekqILVeZ9FegGn8LYF7kcD5DcHjELb7PCkwf+YVHofzgF8SPKYI1J8QjOFIOFPBcrnNETifn86pIDGNsBXzBeNI8JFSwfScYBQIXPflVDA9HPIF83AOMwXbXMEqKH+1IgJDAvRgDOA0PVdBICCnOxYQfAFkHy6tIBAs0gSbzYPyK4LJpYJwxmKCl8NhivPxgXr2FTIEBEg/K1iFN0goeE0KNtlH2vItfoGAwCTIH/9sA/r4SsgS9JeHVMFHQvDjR4aALSRvjz0c696XFdwL9yE7TMa3KsVcCJWeDzWcwALBb4yr/xL/Atj4hemV2OOfAAAAAElFTkSuQmCC';
   let flightTimer,timer,peek,notice,hideNotice,measure,claiming=false;
   style.textContent+=`
-    .ec-flight{position:absolute;inset:0;z-index:1;opacity:.74;overflow:hidden}
+    .ec-flight{position:absolute;inset:0;z-index:1;opacity:.96;overflow:hidden;--sled:82px;--dx:1vw;--dy:2px}
     .ec-sled{position:absolute;width:var(--sled);left:0;top:0;visibility:hidden}
     .ec-sled.flying{visibility:visible;will-change:transform;animation:ec-cross 10.66s linear forwards}
-    .ec-sled svg{width:100%;display:block}
+    .ec-sled svg{width:100%;display:block;overflow:visible;filter:drop-shadow(0 0 1px #fff2cb) drop-shadow(0 0 4px #efc6ff99)}
+    .ec-sled svg path[fill="none"]{stroke:#f6d99e}
+    .ec-sled svg{shape-rendering:geometricPrecision}
     @keyframes ec-cross{
-      0%{transform:translate3d(calc(-1 * var(--sled)),calc(var(--dy) * 61),0) rotate(-18deg)}
-      24.39%{transform:translate3d(calc(var(--dx) * 18),calc(var(--dy) * 39),0) rotate(-12deg)}
-      48.78%{transform:translate3d(calc(var(--dx) * 43),calc(var(--dy) * 29),0) rotate(0)}
-      73.17%{transform:translate3d(calc(var(--dx) * 72),calc(var(--dy) * 39),0) rotate(12deg)}
-      100%{transform:translate3d(calc(var(--dx) * 104),calc(var(--dy) * 63),0) rotate(18deg)}
+      0%{transform:translate3d(calc(-1 * var(--sled)),calc(var(--dy) * 40),0) rotate(-18deg)}
+      24.39%{transform:translate3d(calc(var(--dx) * 18),calc(var(--dy) * 21),0) rotate(-12deg)}
+      48.78%{transform:translate3d(calc(var(--dx) * 43),calc(var(--dy) * 8),0) rotate(0)}
+      73.17%{transform:translate3d(calc(var(--dx) * 72),calc(var(--dy) * 21),0) rotate(12deg)}
+      100%{transform:translate3d(calc(var(--dx) * 104),calc(var(--dy) * 42),0) rotate(18deg)}
     }
     .ec-hoof-b{opacity:0}
     .flying .ec-hoof-a,.flying .ec-hoof-b{animation:ec-step .64s steps(1,end) infinite}
@@ -141,7 +143,7 @@
     .ec-chute{position:absolute;left:10%;top:62%}
     .flying .ec-chute{animation:ec-release .9s linear infinite}
     @keyframes ec-release{from{opacity:0}to{opacity:1}}
-    .ec-parcel{position:absolute;width:max(5px,calc(var(--sled) * .086));aspect-ratio:1;background:linear-gradient(to right,transparent 40%,#fbe4ac 40% 60%,transparent 60%),var(--wrap);animation:ec-drop 1.55s cubic-bezier(.42,0,.86,.6) forwards}
+    .ec-parcel{position:absolute;width:max(7px,calc(var(--sled) * .09));aspect-ratio:1;background:linear-gradient(to right,transparent 40%,#fbe4ac 40% 60%,transparent 60%),var(--wrap);animation:ec-drop 1.55s cubic-bezier(.42,0,.86,.6) forwards}
     .ec-parcel:before{content:'';position:absolute;inset:-15% -15% 72%;background:inherit}
     @keyframes ec-drop{0%{opacity:1;transform:translate(0,0)}65%{opacity:1}100%{opacity:0;transform:translate(2vw,calc(var(--dy) * 68)) rotate(105deg)}}
     .ec-dust{position:absolute;left:3%;top:70%;width:clamp(2px,.18vw,4px);aspect-ratio:1;background:#fff4bd;box-shadow:0 0 4px #ffc453;opacity:0}
@@ -170,7 +172,7 @@
     if(logo){
       const sky=decoration(header,'span','ec-flight');
       measure=new ResizeObserver(()=>{
-        sky.style.setProperty('--sled',logo.offsetWidth/4+'px');
+        sky.style.setProperty('--sled',Math.max(72,Math.min(112,logo.offsetWidth*.45,sky.clientWidth*.25))+'px');
         sky.style.setProperty('--dx',sky.clientWidth/100+'px');
         sky.style.setProperty('--dy',sky.clientHeight/100+'px');
       });
@@ -185,7 +187,7 @@
       const deer='<path d="M43 13h12l4-6h4V4h-4V1h2v2h4V0h2v5h-2v3h5v4h-7l-4 7H46l-6-7V9z"/>'+
         '<path class="ec-hoof-a" d="M45 17h5l-7 8h-6v-2h4zM54 17h5l5 5h5v3h-6z"/>'+
         '<path class="ec-hoof-b" d="M45 17h4l4 7h-5v-2h-1zM56 17h4l-3 8h-5v-2h3z"/>';
-      sled.innerHTML='<svg viewBox="0 0 106 32" fill="#10081e"><path d="M1 16h5v-4h6V9h5V5h-4v3h-3V4h4V2h8v3h3v5h-2v3h4v3h6v-3h5v4h-3v5h-5v3h3v2h5v-3h3v4h-4v2H5v-2h5v-3H6v-4H3zM14 25v3h12v-3z" fill-rule="evenodd"/>'+deer+
+      sled.innerHTML='<svg viewBox="0 0 106 32" fill="#170f29" stroke="#f5e3cd" stroke-width=".7" paint-order="stroke"><path d="M1 16h5v-4h6V9h5V5h-4v3h-3V4h4V2h8v3h3v5h-2v3h4v3h6v-3h5v4h-3v5h-5v3h3v2h5v-3h3v4h-4v2H5v-2h5v-3H6v-4H3zM14 25v3h12v-3z" fill-rule="evenodd"/>'+deer+
         '<g transform="translate(34 0)">'+deer+'</g><path d="M26 14Q39 23 58 12Q74 22 92 12" fill="none" stroke="#10081e" stroke-width="1.5"/></svg>';
       for(let i=0;i<7;i++){
         const dust=make(sled,'i','ec-dust');
