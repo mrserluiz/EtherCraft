@@ -63,6 +63,15 @@ O parque permanece fechado e suas atrações ficam inativas até que um evento f
 - **Nos fins de semana de jogos** — liberar somente a área restrita do pavilhão. A entrada, a participação no minigame e o retorno ao mundo medieval devem respeitar esse limite. Manter bloqueada a circulação pelo restante do parque.
 - **Ao encerrar o fim de semana** — retornar os participantes ao mundo medieval, fechar o acesso ao pavilhão e liberar os recursos do minigame. Manter brinquedos, shows, efeitos e tarefas das atrações desligados.
 
+#### Controle de carga do servidor
+
+O objetivo do fechamento é reduzir o processamento e o uso de memória. Bloquear a entrada, por si só, deixa aberta a possibilidade de tarefas e regiões continuarem ativas.
+
+- **Fora dos eventos** — após retirar os jogadores e salvar o mundo, descarregar o EtherPark quando os plugins permitirem. Evitar que portais, NPCs, trens ou tarefas agendadas voltem a carregá-lo sem necessidade.
+- **Durante os jogos** — carregar sob demanda as regiões (chunks) necessárias ao pavilhão e à modalidade escolhida. Evitar manter regiões das demais atrações carregadas à força. Suspender na origem as rotinas dos brinquedos, da plateia, dos shows e dos efeitos, preservando os serviços usados pelos outros mundos.
+- **Ao encerrar** — salvar resultados e fichas, cancelar as tarefas da sessão e liberar as regiões mantidas pelo minigame. Se o mundo não puder ser descarregado, identificar a dependência e manter as atrações inativas.
+- **Validação futura** — comparar o tempo por tick (MSPT), os chunks e as entidades carregadas antes, durante e depois do evento, com público semelhante. Verificar se o consumo volta ao patamar inicial e se nenhuma rotina se duplica após reabrir o pavilhão.
+
 #### Pavilhão dos Jogos (nome provisório)
 
 O EtherPark já tem um pavilhão vazio. A proposta é aproveitar essa construção como ponto de encontro e registro dos minigames. Quem chega ao parque poderá consultar o jogo da semana e conhecer a história das competições anteriores.
