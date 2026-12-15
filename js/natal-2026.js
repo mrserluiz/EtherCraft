@@ -139,6 +139,7 @@
     #hero-title.ec-title{position:relative;width:fit-content;max-width:100%;margin-inline:auto}
     .ec-drift{position:absolute;left:-5%;width:110%;bottom:-.07em;height:.72em;filter:drop-shadow(0 2px #91cced);z-index:1}
     .ec-peek{position:fixed;z-index:49;width:clamp(46px,6vw,68px);aspect-ratio:1;padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation;transform:translateX(var(--out));transition:transform .48s ease;filter:drop-shadow(0 3px 2px #16072188)}
+    @media(min-width:768px) and (hover:hover) and (pointer:fine){.ec-peek{width:clamp(64px,8vw,92px)}}
     .ec-peek.ec-show{transform:translateX(var(--in)) rotate(var(--tilt))}
     .ec-peek img{display:block;width:100%;image-rendering:pixelated;pointer-events:none}
     .ec-peek.ec-rare{filter:drop-shadow(0 0 7px #ffe866)}
