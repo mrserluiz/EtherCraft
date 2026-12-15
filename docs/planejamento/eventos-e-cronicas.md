@@ -41,6 +41,17 @@ A equipe cria um catálogo com texto e mecânicas. O sorteio escolhe entre event
 
 A temporada prevalece em conflitos. A equipe pode permitir coexistência ou cadastrar uma variante temática. Por exemplo, o torneio de pesca pode virar O Mistério dos Peixes Congelados no Natal. Se a temporada bloquear a reconstrução da ponte, manter a consequência pendente até uma janela compatível.
 
+## Fins de semana de minigames
+
+O Evento da Semana também pode ser um minigame em outra dimensão. A ideia é reunir os jogadores para se divertir no servidor durante o fim de semana, sem interferir na história do mundo medieval.
+
+- **Rotação inicial** — SkyWars, BedWars, The Walls, Esconde-esconde e Batalha de Construções.
+- **Um minigame por fim de semana** — o mesmo jogo pode ter várias partidas de sexta a domingo. Para limitar a carga do servidor, só o jogo escolhido deve manter arenas e tarefas ativas. Ao encerrar o fim de semana, liberar esses recursos.
+- **Programação** — anunciar a escolha na segunda-feira pelo site e pelo Discord. A prioridade dos Especiais de Temporada continua valendo.
+- **Histórico separado** — guardar resultados e destaques das partidas fora das Crônicas do Reino. Vitórias e derrotas nessa dimensão não alteram a lore medieval nem desencadeiam missões no reino.
+
+Como proposta técnica, isolar inventários e progresso da competição. Ainda falta decidir se haverá recompensas que os jogadores possam levar para o mundo principal.
+
 ## Propostas para a integração
 
 - **Administração** cadastra narrativa, objetivos, mecânica, duração, peso no sorteio, intervalo de repetição, jogadores mínimos, recompensas e compatibilidades. Pode agendar, suspender ou encerrar eventos.
