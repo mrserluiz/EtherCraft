@@ -55,13 +55,13 @@ O Evento da Semana também pode ser um minigame no EtherPark. A ideia é reunir 
 
 **O EtherPark é a Dimensão dos Jogos.** Os minigames de fim de semana compartilham a dimensão que já abriga as atrações do parque e os shows. A regra de um jogo ativo por vez vale para a rotação de minigames.
 
-#### Operação do parque durante os minigames
+#### Acesso ao EtherPark
 
-Durante as sessões de jogos, suspender as demais atrações do EtherPark para reduzir a carga do servidor. Como a arena e o pavilhão ficam na mesma dimensão, manter o mundo carregado e preservar o acesso ao pavilhão, à arena ativa e à saída.
+O parque permanece fechado e suas atrações ficam inativas até que um evento futuro autorize a reabertura. O encerramento dos minigames não reativa o parque.
 
-- Antes da abertura, bloquear novos embarques e concluir os ciclos em andamento para desembarcar os jogadores em segurança.
-- Pausar brinquedos, shows, efeitos e tarefas automáticas das atrações durante a sessão, inclusive entre rodadas.
-- Ao encerrar a sessão, liberar os recursos da arena e restaurar apenas as atrações que estavam ativas antes da pausa.
+- **Durante a semana** — manter o EtherPark inteiro fechado aos jogadores, inclusive o pavilhão. Divulgar a programação de segunda-feira pelo site e pelo Discord.
+- **Nos fins de semana de jogos** — liberar somente a área restrita do pavilhão. A entrada, a participação no minigame e o retorno ao mundo medieval devem respeitar esse limite. Manter bloqueada a circulação pelo restante do parque.
+- **Ao encerrar o fim de semana** — retornar os participantes ao mundo medieval, fechar o acesso ao pavilhão e liberar os recursos do minigame. Manter brinquedos, shows, efeitos e tarefas das atrações desligados.
 
 #### Pavilhão dos Jogos (nome provisório)
 
