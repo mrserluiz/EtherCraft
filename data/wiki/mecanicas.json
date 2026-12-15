@@ -1087,4 +1087,24 @@
       "topaz"
     ]
   }
+,
+  {
+    "id": "etherlove",
+    "titulo": "EtherLove — Laços do reino",
+    "subtitulo": "EtherLove • Em desenvolvimento",
+    "tema": "geral",
+    "icone": "💗",
+    "descricao": "Amizades, paixões e histórias a dois também fazem parte da vida no reino. EtherLove é um sistema próprio de relacionamentos entre jogadores, com evolução de afinidade, encontros, pedidos de namoro, noivado e cerimônias de casamento. As transições afetivas dependem do consentimento dos participantes. O projeto tem retomada prevista e ainda aguarda validação para disponibilização no servidor.",
+    "conselho": "Esta é uma apresentação do projeto, não um guia de comandos ativos. As regras definitivas serão divulgadas após os testes.",
+    "destaques": [
+      "Relacionamentos",
+      "Amizade",
+      "Casamento"
+    ],
+    "tags": [
+      "EtherLove",
+      "Em desenvolvimento",
+      "Interações sociais"
+    ]
+  }
 ]
