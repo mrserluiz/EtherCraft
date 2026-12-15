@@ -126,8 +126,7 @@
     .ec-flight{position:absolute;inset:0;z-index:1;opacity:.96;overflow:hidden;--sled:82px;--dx:1vw;--dy:2px}
     .ec-sled{position:absolute;width:var(--sled);left:0;top:0;visibility:hidden}
     .ec-sled.flying{visibility:visible;will-change:transform;animation:ec-cross 10.66s linear forwards}
-    .ec-sled svg{width:100%;display:block;overflow:visible;filter:drop-shadow(0 0 1px #fff2cb) drop-shadow(0 0 4px #efc6ff99)}
-    .ec-sled svg path[fill="none"]{stroke:#f6d99e}
+    .ec-sled svg{width:100%;display:block;overflow:visible}
     .ec-sled svg{shape-rendering:geometricPrecision}
     @keyframes ec-cross{
       0%{transform:translate3d(calc(-1 * var(--sled)),calc(var(--dy) * 69),0) rotate(-18deg)}
@@ -187,7 +186,7 @@
       const deer='<path d="M43 13h12l4-6h4V4h-4V1h2v2h4V0h2v5h-2v3h5v4h-7l-4 7H46l-6-7V9z"/>'+
         '<path class="ec-hoof-a" d="M45 17h5l-7 8h-6v-2h4zM54 17h5l5 5h5v3h-6z"/>'+
         '<path class="ec-hoof-b" d="M45 17h4l4 7h-5v-2h-1zM56 17h4l-3 8h-5v-2h3z"/>';
-      sled.innerHTML='<svg viewBox="0 0 106 32" fill="#170f29" stroke="#f5e3cd" stroke-width=".7" paint-order="stroke"><path d="M1 16h5v-4h6V9h5V5h-4v3h-3V4h4V2h8v3h3v5h-2v3h4v3h6v-3h5v4h-3v5h-5v3h3v2h5v-3h3v4h-4v2H5v-2h5v-3H6v-4H3zM14 25v3h12v-3z" fill-rule="evenodd"/>'+deer+
+      sled.innerHTML='<svg viewBox="0 0 106 32" fill="#10081e"><path d="M1 16h5v-4h6V9h5V5h-4v3h-3V4h4V2h8v3h3v5h-2v3h4v3h6v-3h5v4h-3v5h-5v3h3v2h5v-3h3v4h-4v2H5v-2h5v-3H6v-4H3zM14 25v3h12v-3z" fill-rule="evenodd"/>'+deer+
         '<g transform="translate(34 0)">'+deer+'</g><path d="M26 14Q39 23 58 12Q74 22 92 12" fill="none" stroke="#10081e" stroke-width="1.5"/></svg>';
       for(let i=0;i<7;i++){
         const dust=make(sled,'i','ec-dust');
