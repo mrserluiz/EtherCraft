@@ -55,6 +55,21 @@ O Evento da Semana também pode ser um minigame no EtherPark. A ideia é reunir 
 
 **O EtherPark é a Dimensão dos Jogos.** Os minigames de fim de semana compartilham a dimensão que já abriga as atrações do parque e os shows. A regra de um jogo ativo por vez vale para a rotação de minigames.
 
+#### Pavilhão dos Jogos (nome provisório)
+
+O EtherPark já tem um pavilhão vazio. A proposta é aproveitar essa construção como ponto de encontro e registro dos minigames. Quem chega ao parque poderá consultar o jogo da semana e conhecer a história das competições anteriores.
+
+Sugestões para distribuir as informações no espaço existente:
+
+- **Entrada** — mural com o anúncio de segunda-feira, horários e regras do próximo jogo.
+- **Área central** — acesso à modalidade ativa naquele fim de semana.
+- **Galeria de campeões** — placares e registros das edições anteriores, com data, modalidade e vencedores. Preservar a galeria mesmo quando as arenas estiverem desligadas.
+- **Balcão de fichas** — consulta de saldo e prévia dos prêmios. A troca continua prevista na Loja de Fichas, na volta ao mundo medieval.
+
+A disposição final depende das dimensões e dos acessos do pavilhão.
+
+#### Fichas e recompensas
+
 A inspiração é um fliperama. Quem participa dos minigames no fim de semana ganha fichas e, ao voltar ao mundo medieval, encontra a **Loja de Fichas**. A loja oferece roupas e outros prêmios como benefício extra pela participação. O EtherPark terá um ranking próprio. Os jogadores poderão ganhar fichas nas partidas e trocá-las por prêmios utilizáveis no mundo medieval. A ligação entre os dois mundos acontece pelas recompensas. Os resultados das competições continuam fora da história do reino.
 
 **Fluxo proposto**
