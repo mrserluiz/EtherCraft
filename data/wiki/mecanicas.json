@@ -1094,8 +1094,8 @@
     "subtitulo": "EtherLove • Em desenvolvimento",
     "tema": "geral",
     "icone": "💗",
-    "descricao": "Amizades, paixões e histórias a dois também fazem parte da vida no reino. EtherLove é um sistema próprio de relacionamentos entre jogadores, com evolução de afinidade, encontros, pedidos de namoro, noivado e cerimônias de casamento. As transições afetivas dependem do consentimento dos participantes. O projeto tem retomada prevista e ainda aguarda validação para disponibilização no servidor.",
-    "conselho": "Esta é uma apresentação do projeto, não um guia de comandos ativos. As regras definitivas serão divulgadas após os testes.",
+    "descricao": "Amizades, paixões e histórias a dois também fazem parte da vida no reino. EtherLove é um sistema próprio de relacionamentos entre jogadores, com evolução de afinidade, encontros, pedidos de namoro, noivado e cerimônias de casamento. As transições afetivas dependem do consentimento dos participantes. O projeto tem retomada prevista e ainda aguarda validação para disponibilização no servidor. Comandos previstos: /love (menu de relações), /rp <jogador> (interação de afinidade), /ab <jogador> (abraço), /bj <jogador> (beijo), /namorar <jogador> (pedido de namoro), /noivar <jogador> (pedido de noivado), /ls (aceitar), /ln (recusar), /tpc (chamar o cônjuge) e /obaoba <jogador> (interação entre cônjuges). Encontros (/date) e divórcio (/divorcio) também integram o planejamento; detalhes e sintaxe final aguardam validação.",
+    "conselho": "Comandos de referência do desenvolvimento, não confirmados como ativos. Namoro, noivado e casamento exigem transições consentidas; aguarde o anúncio de lançamento.",
     "destaques": [
       "Relacionamentos",
       "Amizade",
