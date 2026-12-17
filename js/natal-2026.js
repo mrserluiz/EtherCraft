@@ -113,14 +113,25 @@
     else if(ctx)ctx.clearRect(0,0,canvas.width,canvas.height);
   }
   function guideHat(){
-    const guide=document.querySelector('aside[aria-label="Conselho da Zio"]')?.shadowRoot;
-    const head=guide?.querySelector('.zb.head.layer') || guide?.querySelector('.zb.head');
-    if(enabled && head && !head.querySelector('.ec-cap')){
-      const depth=decoration(head,'style','ec-depth');
-      depth.textContent='.face .zb.head{transform-style:preserve-3d}';
-      hat(head,true);
-      const face=guide.querySelector('.face');
-      if(face){face.classList.add('ec-support');face.style.marginTop='5em';supports.push(face)}
+    if(!enabled)return;
+    for(let i=nodes.length-1;i>=0;i--){
+      if(!nodes[i].isConnected)nodes.splice(i,1);
+    }
+    for(const box of document.querySelectorAll('aside[aria-label="Conselho da Zio"]')){
+      const face=box.shadowRoot?.querySelector('.face');
+      if(!face || face.querySelector('.ec-cap'))continue;
+      // O retrato e o gorro têm volumes independentes, com a mesma perspectiva.
+      const style=decoration(face,'style','ec-depth');
+      style.textContent=`
+        .line .face{transform:none;transform-style:flat;isolation:isolate;margin-top:5em}
+        .face .zb.head,.face .ec-hat-plane{
+          transform:perspective(400px) rotateY(24deg) rotateZ(-7deg) rotateY(-6deg) rotateX(4deg);
+          transform-style:preserve-3d;transform-origin:center
+        }
+        .face .zb.head.layer{z-index:1}
+        .face .ec-hat-plane{position:absolute;inset:0;z-index:2;pointer-events:none}
+      `;
+      hat(decoration(face,'span','ec-hat-plane'),true);
     }
   }
   const base=document.currentScript.src;
@@ -326,12 +337,14 @@
     size();window.addEventListener('resize',size);animate();
   }
   motion.addEventListener('change',animate);document.addEventListener('visibilitychange',animate);
-  const observer=new MutationObserver(guideHat);
+  const observer=new MutationObserver(changes=>{
+    if(changes.some(change=>Array.from(change.addedNodes).some(node=>node.nodeName==='ASIDE')))guideHat();
+  });
   window.etherNatal=active=>{
     if(enabled===active)return;
     enabled=active;
     observer.disconnect();
-    if(enabled && new URLSearchParams(location.search).get('zio')==='guia')observer.observe(document.body,{subtree:true,childList:true});
+    if(enabled)observer.observe(document.body,{subtree:true,childList:true});
     apply();
   };
   window.etherNatal(window.etherNatalActive===true);
