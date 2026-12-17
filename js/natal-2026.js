@@ -31,10 +31,12 @@
     const e=make(parent,tag,'ec-winter '+cls);
     e.setAttribute('aria-hidden','true');nodes.push(e);return e;
   }
-  function hat(head){
+  function hat(head,guideMode=false){
     if(!head || head.querySelector('.ec-cap'))return;
     const cap=decoration(head,'span','ec-cap');
     cap.style.cssText='position:absolute;inset:0;transform:translateY(calc(4px + 1.9em));transform-style:preserve-3d;pointer-events:none';
+    // No retrato, fixe a faixa na camada externa da skin, em unidades do modelo.
+    if(guideMode)cap.style.transform='translateY(1.35em)';
     // Cubos em unidades da skin, com seis faces e luz vinda de cima.
     for(const [x,y,w,h,d,color] of [
       [-.65,-1.35,9.3,1.85,9.3,'#fff9e9'],[-.25,-3.35,8.5,2,8.5,'#c11938'],
@@ -112,9 +114,11 @@
   }
   function guideHat(){
     const guide=document.querySelector('aside[aria-label="Conselho da Zio"]')?.shadowRoot;
-    const head=guide?.querySelector('.zb.head:not(.layer)');
+    const head=guide?.querySelector('.zb.head.layer') || guide?.querySelector('.zb.head');
     if(enabled && head && !head.querySelector('.ec-cap')){
-      hat(head);
+      const depth=decoration(head,'style','ec-depth');
+      depth.textContent='.face .zb.head{transform-style:preserve-3d}';
+      hat(head,true);
       const face=guide.querySelector('.face');
       if(face){face.classList.add('ec-support');face.style.marginTop='5em';supports.push(face)}
     }
