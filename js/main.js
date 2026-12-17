@@ -255,7 +255,7 @@ window.EtherCraftProfileData = {
     else if(active&&!loading){
       loading=true;
       const script=document.createElement('script');
-      script.src=new URL('natal-2026.js?v=9',base).href;
+      script.src=new URL('natal-2026.js?v=10',base).href;
       script.onload=()=>window.dispatchEvent(new Event('ethercraft:season-ready'));
       script.onerror=()=>{loading=false;script.onload()};
       document.head.append(script);
