@@ -27,9 +27,9 @@
   </header>
 
   <div class="lights" aria-hidden="true"></div>
-  <p class="preview-note">Prévia visual • nenhum sorteio real será realizado</p>
+  <p class="preview-note">Consultando evento…</p>
   <div class="progress" aria-label="Progresso"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
-  <section class="content-card">
+  <section class="content-card" hidden>
 
     <!-- BLOQUEIO -->
     <div class="step" id="step-blocked">
@@ -39,14 +39,14 @@
 
     <!-- STEP 1 -->
     <div class="step step-active" id="step-1">
-      <label>Digite seu nome para testar</label>
-      <input type="text" id="input-nome">
-      <button id="btn-nome">Continuar</button>
+      <label>Seu nome no Minecraft</label>
+      <input type="text" id="input-nome" readonly>
+      <button id="btn-nome">Confirmar inscrição</button>
     </div>
 
     <!-- STEP 2 -->
     <div class="step" id="step-2">
-      <button id="btn-sortear" class="primary">Sortear amigo secreto</button>
+      <button id="btn-sortear" class="primary">Ver meu amigo secreto</button>
     </div>
 
     <!-- STEP 3 -->
@@ -77,18 +77,18 @@
     <!-- STEP 5 -->
     <div class="step" id="step-5">
       <label>Nome do item</label>
-      <input type="text" id="nome-item">
+      <input type="text" id="nome-item" maxlength="64">
 
       <label>Mensagem</label>
-      <textarea id="mensagem"></textarea>
+      <textarea id="mensagem" maxlength="500"></textarea>
 
       <button id="btn-confirmar">Finalizar</button>
     </div>
 
     <!-- STEP 6 -->
     <div class="step" id="step-6">
-      <h3>Prévia concluída 🎉</h3>
-      <p>Nenhum dado foi enviado. Obrigado por testar!</p>
+      <h3>Envio concluído 🎉</h3>
+      <p>Obrigado por participar!</p>
     </div>
 
   </section>
@@ -97,20 +97,23 @@
 </main>
 
 <!-- JS do evento -->
-<script>
-(() => {
-const by=id=>document.getElementById(id);
-let selected=null;
-function show(n){document.querySelectorAll('.step').forEach(el=>el.classList.toggle('step-active',el.id==='step-'+n));document.querySelectorAll('.progress span').forEach((el,i)=>el.classList.toggle('on',i<n));}
-by('btn-nome').onclick=()=>{if(!by('input-nome').value.trim()){by('input-nome').focus();return;}show(2);};
-by('btn-sortear').onclick=()=>{by('resultado-sorteio').textContent='Aventureiro de teste';show(3);};
-by('btn-continuar-escolha').onclick=()=>show(4);
-document.querySelectorAll('.choice').forEach(el=>{el.setAttribute('aria-pressed','false');el.onclick=()=>{selected=el.dataset.id;document.querySelectorAll('.choice').forEach(c=>{c.classList.toggle('active',c===el);c.setAttribute('aria-pressed',String(c===el));});by('btn-escolha').disabled=false;};});
-by('btn-escolha').onclick=()=>{if(selected)show(5);};
-by('btn-confirmar').onclick=()=>{for(const id of ['nome-item','mensagem']){if(!by(id).value.trim()){by(id).focus();return;}}show(6);};
+<script type="module">
+import {auth,db,authPersistenceReady} from '../../../js/firebase.js';
+import {onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js';
+import {doc,onSnapshot,getDocFromServer,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
+const by=id=>document.getElementById(id), card=document.querySelector('.content-card'), note=document.querySelector('.preview-note'), event=doc(db,'eventos','amigo-secreto-2026');
+let config={},user=null,entry=null,nick='',selected=null,stop=()=>{},ready=false,profileReady=false,entryReady=false,busy=false;
+function show(n){card.hidden=false;document.querySelectorAll('.step').forEach(el=>el.classList.toggle('step-active',el.id==='step-'+n));document.querySelectorAll('.progress span').forEach((el,i)=>el.classList.toggle('on',i<n));}
+function render(){card.hidden=true;if(!ready||!config.ativo){note.textContent='Evento indisponível no momento.';return;}if(!user){note.replaceChildren(document.createTextNode('Entre na sua conta para participar. '));const a=document.createElement('a');a.href='../../../pages/login.html';a.textContent='Fazer login';note.append(a);return;}if(!profileReady||!entryReady){note.textContent='Carregando participação…';return;}if(!nick){note.textContent='Complete seu perfil com o nick do Minecraft.';return;}if(entry?.finalizado){note.textContent='Participação concluída.';show(6);return;}if(config.fase==='encerrado'){note.textContent='Evento encerrado.';return;}if(config.fase==='inscricoes'&&!entry){note.textContent='Inscrições abertas';by('input-nome').value=nick;show(1);return;}if(config.fase==='presentes'&&entry?.sorteadoUid){note.textContent='Seu presente de Natal';by('resultado-sorteio').textContent=entry.sorteadoNick;show(2);return;}note.textContent=entry?'Inscrição confirmada. Aguarde o sorteio.':'Inscrições encerradas.';}
+async function action(fn){if(busy)return;busy=true;try{await fn()}catch(e){note.textContent='Não foi possível concluir: '+(e.message||e.code)}finally{busy=false}}
+by('btn-nome').onclick=()=>action(async()=>{const ref=doc(event,'participantes',user.uid);await runTransaction(db,async tx=>{const c=(await tx.get(event)).data(),p=await tx.get(ref);if(!c?.ativo||c.fase!=='inscricoes'||p.exists())throw Error('Inscrição indisponível');tx.set(ref,{nick,finalizado:false,inscritoEm:serverTimestamp()});});});
+by('btn-sortear').onclick=()=>show(3);by('btn-continuar-escolha').onclick=()=>show(4);
+document.querySelectorAll('.choice').forEach(el=>{el.onclick=()=>{selected=el.dataset.id;document.querySelectorAll('.choice').forEach(c=>c.classList.toggle('active',c===el));by('btn-escolha').disabled=false;};});
+by('btn-escolha').onclick=()=>{if(selected)show(5)};
+by('btn-confirmar').onclick=()=>action(async()=>{const item=by('nome-item').value.trim(),mensagem=by('mensagem').value.trim();if(!item||!mensagem||!selected)throw Error('Preencha todos os campos');const ref=doc(event,'participantes',user.uid);await runTransaction(db,async tx=>{const c=(await tx.get(event)).data(),p=(await tx.get(ref)).data();if(!c?.ativo||c.fase!=='presentes'||!p?.sorteadoUid||p.finalizado)throw Error('Participação indisponível');tx.update(ref,{escolha:selected,item,mensagem,finalizado:true});});});
 document.querySelectorAll('.choice img').forEach(img=>{const fallback=()=>img.hidden=true;img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback();});
-show(1);
-})();
+onSnapshot(event,{includeMetadataChanges:true},s=>{ready=!s.metadata.fromCache&&!s.metadata.hasPendingWrites;config=s.data()||{};render()},()=>{ready=false;render()});
+await authPersistenceReady;onAuthStateChanged(auth,async u=>{stop();user=u;entry=null;nick='';profileReady=entryReady=false;render();if(!u)return;try{const p=await getDocFromServer(doc(db,'usuarios',u.uid));if(auth.currentUser?.uid!==u.uid)return;nick=p.data()?.minecraftNick||'';profileReady=true;stop=onSnapshot(doc(event,'participantes',u.uid),{includeMetadataChanges:true},s=>{if(auth.currentUser?.uid!==u.uid)return;entryReady=!s.metadata.fromCache&&!s.metadata.hasPendingWrites;entry=s.data();render()},()=>{entryReady=false;render()});}catch(e){note.textContent='Não foi possível carregar seu perfil.';}});
 </script>
 
 </body>
