@@ -2,22 +2,33 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#28104f">
   <title>Amigo Secreto • EtherCraft</title>
 
   <!-- CSS do evento -->
-  <link rel="stylesheet" href="../../js/modules/amigo-secreto/style.css?v=20260926-fontpt1">
+  <link rel="stylesheet" href="../../../css/reset.css">
+  <link rel="stylesheet" href="../../../css/base.css?v=pdn30">
+  <link rel="stylesheet" href="../../../css/components.css">
+  <style>
+  .event-wrap{max-width:600px;margin:auto;padding:20px 16px 48px;text-align:center;position:relative;z-index:1}.header-image{width:180px;max-width:60%;margin:auto;display:block}.event-wrap h1{font-size:clamp(1.8rem,7vw,2.8rem);margin:12px 0}.event-wrap h2{font-size:1.5rem}.content-card{margin-top:20px;padding:24px 18px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:16px;box-shadow:var(--shadow-soft)}.step{display:none}.step.step-active{display:grid;gap:16px;animation:appear .25s ease}.event-wrap button:not(.choice){width:100%;padding:14px;border:1px solid #e5d1ff;border-radius:10px;background:linear-gradient(#e5d1ff,#ae79ed);color:#211036;font:inherit;cursor:pointer}.event-wrap button:disabled{opacity:.5;cursor:not-allowed}.event-wrap input,.event-wrap textarea{width:100%;padding:12px;border:1px solid #aa89dc;border-radius:8px;background:#201337;color:white;font:inherit}.choices-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.choice{min-width:0;padding:8px 2px;border:1px solid #a88bd1;border-radius:10px;background:#49306d;color:white;font:inherit;font-size:.65rem;cursor:pointer;overflow-wrap:anywhere}.choice.active{outline:2px solid #f0dc7a;background:#7150a2}.choice img{width:100%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated}.preview-note{font-size:.75rem;color:#f0dc7a}.progress{display:flex;gap:6px;margin:18px 0}.progress span{flex:1;height:5px;background:#ffffff30;border-radius:4px}.progress span.on{background:#f0dc7a}.lights{height:10px;margin:16px 0;background:radial-gradient(circle,#a4ffe0 0 3px,transparent 5px) 0 0/32px 10px,radial-gradient(circle,#ffd77e 0 3px,transparent 5px) 16px 0/32px 10px}.back-link{display:inline-block;margin-top:20px;color:#e3d9f4}.snow{position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(circle,white 1px,transparent 2px),radial-gradient(circle,white 1.5px,transparent 2.5px);background-size:83px 97px,137px 149px;animation:snow 18s linear infinite}@keyframes snow{to{background-position:20px 194px,-20px 298px}}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.snow,.step.step-active{animation:none}}@media(max-width:380px){.choices-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
   <script defer src="../../../js/pixel-icons.js?v=1"></script>
 </head>
 <body>
 
-<main class="container">
+<div class="snow" aria-hidden="true"></div>
+<main class="event-wrap">
 
   <header class="header">
-    <img src="../../assets/images/logo.png" class="header-image">
+    <img src="../../../assets/images/Ether_Logo.png" class="header-image" alt="EtherCraft">
     <h1 class="site-title">Amigo Secreto</h1>
-    <p class="site-subtitle">Participe do sorteio 🎁</p>
+    <p class="site-subtitle">Natal EtherCraft 2026 🎁</p>
   </header>
 
+  <div class="lights" aria-hidden="true"></div>
+  <p class="preview-note">Prévia visual • nenhum sorteio real será realizado</p>
+  <div class="progress" aria-label="Progresso"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
   <section class="content-card">
 
     <!-- BLOQUEIO -->
@@ -28,7 +39,7 @@
 
     <!-- STEP 1 -->
     <div class="step step-active" id="step-1">
-      <label>Digite seu nome</label>
+      <label>Digite seu nome para testar</label>
       <input type="text" id="input-nome">
       <button id="btn-nome">Continuar</button>
     </div>
@@ -50,14 +61,14 @@
       <p class="step-title">🎀 Escolha um presente 🎀</p>
 
       <div class="choices-grid">
-        <button class="choice" data-id="CAPACETE"><img src="assets/images/eventos/amigo-secreto/01.png" alt="Opção 1"></button>
-        <button class="choice" data-id="PEITORAL"><img src="assets/images/eventos/amigo-secreto/02.png" alt="Opção 2"></button>
-        <button class="choice" data-id="CALÇA"><img src="assets/images/eventos/amigo-secreto/03.png" alt="Opção 3"></button>
-        <button class="choice" data-id="BOTA"><img src="assets/images/eventos/amigo-secreto/04.png" alt="Opção 4"></button>
-        <button class="choice" data-id="ESPADA"><img src="assets/images/eventos/amigo-secreto/0A.png" alt="Opção 5"></button>
-        <button class="choice" data-id="PICARETA"><img src="assets/images/eventos/amigo-secreto/0B.png" alt="Opção 6"></button>
-        <button class="choice" data-id="LANÇA"><img src="assets/images/eventos/amigo-secreto/0C.png" alt="Opção 7"></button>
-        <button class="choice" data-id="MARTELO"><img src="assets/images/eventos/amigo-secreto/0D.png" alt="Opção 8"></button>
+        <button class="choice" data-id="CAPACETE"><img src="../../../assets/images/eventos/amigo-secreto/01.png" alt=""><span>CAPACETE</span></button>
+        <button class="choice" data-id="PEITORAL"><img src="../../../assets/images/eventos/amigo-secreto/02.png" alt=""><span>PEITORAL</span></button>
+        <button class="choice" data-id="CALÇA"><img src="../../../assets/images/eventos/amigo-secreto/03.png" alt=""><span>CALÇA</span></button>
+        <button class="choice" data-id="BOTA"><img src="../../../assets/images/eventos/amigo-secreto/04.png" alt=""><span>BOTA</span></button>
+        <button class="choice" data-id="ESPADA"><img src="../../../assets/images/eventos/amigo-secreto/0A.png" alt=""><span>ESPADA</span></button>
+        <button class="choice" data-id="PICARETA"><img src="../../../assets/images/eventos/amigo-secreto/0B.png" alt=""><span>PICARETA</span></button>
+        <button class="choice" data-id="LANÇA"><img src="../../../assets/images/eventos/amigo-secreto/0C.png" alt=""><span>LANÇA</span></button>
+        <button class="choice" data-id="MARTELO"><img src="../../../assets/images/eventos/amigo-secreto/0D.png" alt=""><span>MARTELO</span></button>
       </div>
 
       <button id="btn-escolha" disabled>Continuar</button>
@@ -76,16 +87,31 @@
 
     <!-- STEP 6 -->
     <div class="step" id="step-6">
-      <h3>Envio concluído 🎉</h3>
-      <p>Obrigado por participar!</p>
+      <h3>Prévia concluída 🎉</h3>
+      <p>Nenhum dado foi enviado. Obrigado por testar!</p>
     </div>
 
   </section>
 
+<a class="back-link" href="../../../pages/eventos.html">Voltar aos eventos</a>
 </main>
 
 <!-- JS do evento -->
-<script type="module" src="../../js/modules/amigo-secreto/app.js"></script>
+<script>
+(() => {
+const by=id=>document.getElementById(id);
+let selected=null;
+function show(n){document.querySelectorAll('.step').forEach(el=>el.classList.toggle('step-active',el.id==='step-'+n));document.querySelectorAll('.progress span').forEach((el,i)=>el.classList.toggle('on',i<n));}
+by('btn-nome').onclick=()=>{if(!by('input-nome').value.trim()){by('input-nome').focus();return;}show(2);};
+by('btn-sortear').onclick=()=>{by('resultado-sorteio').textContent='Aventureiro de teste';show(3);};
+by('btn-continuar-escolha').onclick=()=>show(4);
+document.querySelectorAll('.choice').forEach(el=>{el.setAttribute('aria-pressed','false');el.onclick=()=>{selected=el.dataset.id;document.querySelectorAll('.choice').forEach(c=>{c.classList.toggle('active',c===el);c.setAttribute('aria-pressed',String(c===el));});by('btn-escolha').disabled=false;};});
+by('btn-escolha').onclick=()=>{if(selected)show(5);};
+by('btn-confirmar').onclick=()=>{for(const id of ['nome-item','mensagem']){if(!by(id).value.trim()){by(id).focus();return;}}show(6);};
+document.querySelectorAll('.choice img').forEach(img=>{const fallback=()=>img.hidden=true;img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback();});
+show(1);
+})();
+</script>
 
 </body>
 </html>
