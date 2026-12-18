@@ -1,0 +1,77 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return isSignedIn()
+        && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.role == "admin";
+    }
+    function isZio() {
+      return isSignedIn()
+        && request.auth.uid == "YfZxRuJ1SfOv0L3US5ATJehh2Q32";
+    }
+
+    // USUÁRIOS
+    match /usuarios/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow create: if (isSignedIn() && request.auth.uid == userId
+        && request.resource.data.role == "player") || isAdmin();
+      allow update: if (isSignedIn() && request.auth.uid == userId
+        && request.resource.data.role == resource.data.role) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // WIKI PÚBLICA
+    match /wiki/{categoria}/entries/{entryId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ZIO - CONHECIMENTO RESERVADO
+    match /zio_conhecimento/{documento=**} {
+      allow read: if isAdmin() || isZio();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // AMIGO SECRETO 2026
+    match /eventos/amigo-secreto-2026 {
+      allow get: if true;
+      allow create, update: if isAdmin();
+
+      match /participantes/{uid} {
+        function dono() {
+          return isSignedIn() && request.auth.uid == uid;
+        }
+        function evento() {
+          return get(/databases/$(database)/documents/eventos/amigo-secreto-2026).data;
+        }
+        allow get: if dono() || isAdmin();
+        allow list: if isAdmin();
+        allow create: if dono()
+          && evento().ativo == true && evento().fase == 'inscricoes'
+          && request.resource.data.keys().hasOnly(['nick','finalizado','inscritoEm'])
+          && request.resource.data.keys().hasAll(['nick','finalizado','inscritoEm'])
+          && request.resource.data.nick is string
+          && request.resource.data.nick.size() > 0
+          && request.resource.data.nick == get(/databases/$(database)/documents/usuarios/$(uid)).data.minecraftNick
+          && request.resource.data.finalizado == false
+          && request.resource.data.inscritoEm == request.time;
+        allow update: if isAdmin() || (
+          dono() && evento().ativo == true && evento().fase == 'presentes'
+          && resource.data.sorteadoUid is string
+          && resource.data.finalizado == false
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['escolha','item','mensagem','finalizado'])
+          && request.resource.data.finalizado == true
+          && request.resource.data.escolha in ['CAPACETE','PEITORAL','CALÇA','BOTA','ESPADA','PICARETA','LANÇA','MARTELO']
+          && request.resource.data.item is string
+          && request.resource.data.item.size() > 0 && request.resource.data.item.size() <= 64
+          && request.resource.data.mensagem is string
+          && request.resource.data.mensagem.size() > 0 && request.resource.data.mensagem.size() <= 500
+        );
+      }
+    }
+  }
+}
