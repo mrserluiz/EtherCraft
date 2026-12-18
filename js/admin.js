@@ -1,3 +1,4 @@
+import {openEventEditor} from './eventos-editor.js?v=2';
 import {adminPanel} from './amigo-secreto-admin.js?v=1';
 import {openZio,closeZio} from './zio-admin.js?v=20261214-zio1';
 import { auth, db, firebaseConfigured, authPersistenceReady } from './firebase.js';
@@ -79,7 +80,7 @@ async function loadUsers() {
 const tabs=document.getElementById('admin-sections');
 const festive=document.getElementById('festas');
 const regular=document.getElementById('gestao');
-let stopFestive=()=>{},stopAmigo=()=>{};
+let stopFestive=()=>{},stopAmigo=()=>{},stopEvents=()=>{};
 function openFestive(user){
   if(!tabs||auth.currentUser?.uid!==user.uid)return;
   const ref=doc(db,'wiki','festividades','entries','natal');
@@ -93,7 +94,7 @@ function openFestive(user){
     }
   }
   function select(id){
-    regular.hidden=id!=='gestao';festive.hidden=id!=='festas';document.getElementById('amigo-admin').hidden=id!=='amigo-admin';
+    document.getElementById('event-editor').hidden=id!=='event-editor';regular.hidden=id!=='gestao';festive.hidden=id!=='festas';document.getElementById('amigo-admin').hidden=id!=='amigo-admin';
     for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.getAttribute('aria-controls')===id));
   }
   for(const b of tabs.children)b.onclick=()=>select(b.getAttribute('aria-controls'));
@@ -134,6 +135,7 @@ if (!firebaseConfigured || !auth || !db) {
   onAuthStateChanged(auth, async (user) => {
     stopFestive();
     stopAmigo();
+    stopEvents();
     closeZio();
     usersCard.hidden = true;
     usersBody.replaceChildren();
@@ -150,6 +152,7 @@ if (!firebaseConfigured || !auth || !db) {
       }
 
       openFestive(user);
+      stopEvents=openEventEditor(user);
       stopAmigo=await adminPanel(user,document.getElementById('amigo-admin'));
       await loadUsers();
       hideMessage();
