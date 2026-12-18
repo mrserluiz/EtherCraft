@@ -109,6 +109,7 @@ function texture(key) {
   }
   return cache.get(key);
 }
+art.set('🎆',art.get('🎉'));names.set('🎆','Fogos');art.set('🎄','D7284 D5376 L6486 D39ba L49a9 D2cdd L3cbc M7d8e G7272 R6969 G9b9b');names.set('🎄','Natal');
 const pattern = new RegExp('['+[...art.keys()].join('')+']\\uFE0F?', 'gu');
 const ignored = 'script,style,noscript,textarea,select,option,svg,code,pre,[contenteditable],.ec-pixel';
 function replaceText(node) {
