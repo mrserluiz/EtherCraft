@@ -75,9 +75,9 @@
       <div id="admin-sections" hidden role="group" aria-label="Seções administrativas">
         <button type="button" aria-controls="gestao" aria-pressed="true">Usuários e Zio</button>
         <button type="button" aria-controls="amigo-admin" aria-pressed="false">Amigo Secreto</button>
-        <button type="button" aria-controls="festas" aria-pressed="false">Decorações festivas</button>
+        <button type="button" aria-controls="event-editor" aria-pressed="false">Eventos</button><button type="button" aria-controls="festas" aria-pressed="false">Decorações festivas</button>
       </div>
-      <section id="festas" class="admin-card" hidden>
+      <section id="event-editor" class="admin-card" hidden><h2>Editar eventos</h2><p>Use &amp;k para embaralhar letras e &amp;r para voltar ao normal. Deixe um campo vazio para manter o texto original.</p><div style="display:grid;gap:12px;margin:16px 0"><label>Evento <select data-event style="background:#302046;color:white;padding:8px"><option>amigo-secreto-2026</option><option>etherdragon</option><option>etherpark</option><option>etherloves</option><option>natal-2025</option></select></label><label>Título <input data-title maxlength="160" style="display:block;width:100%;color:#fff;background:#302046;padding:8px"></label><label>Dizeres <textarea data-copy maxlength="3000" rows="5" style="display:block;width:100%;color:#fff;background:#302046;padding:8px"></textarea></label><button class="btn btn-primary" data-save disabled>Salvar textos</button><p data-status role="status"></p></div></section><section id="festas" class="admin-card" hidden>
         <h2>Natal</h2>
         <p>Esta escolha vale para todo o site. O modo automático exibe a decoração de 1º de dezembro de 2026 a 6 de janeiro de 2027, no horário de Brasília.</p>
         <div role="group" aria-label="Decoração de Natal">
@@ -135,6 +135,6 @@
 
   <footer class="site-footer"><div class="container footer-content"><p>&copy; 2026 EtherCraft. Todos os direitos reservados.</p></div></footer>
   <script src="../js/main.js?v=festas2" defer></script>
-  <script type="module" src="../js/admin.js?v=amigo2026"></script>
+  <script type="module" src="../js/admin.js?v=event-editor2"></script>
 </body>
 </html>
