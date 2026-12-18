@@ -1,3 +1,4 @@
+import {adminPanel} from './amigo-secreto-admin.js?v=1';
 import {openZio,closeZio} from './zio-admin.js?v=20261214-zio1';
 import { auth, db, firebaseConfigured, authPersistenceReady } from './firebase.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js';
@@ -78,7 +79,7 @@ async function loadUsers() {
 const tabs=document.getElementById('admin-sections');
 const festive=document.getElementById('festas');
 const regular=document.getElementById('gestao');
-let stopFestive=()=>{};
+let stopFestive=()=>{},stopAmigo=()=>{};
 function openFestive(user){
   if(!tabs||auth.currentUser?.uid!==user.uid)return;
   const ref=doc(db,'wiki','festividades','entries','natal');
@@ -92,7 +93,7 @@ function openFestive(user){
     }
   }
   function select(id){
-    regular.hidden=id!=='gestao';festive.hidden=id!=='festas';
+    regular.hidden=id!=='gestao';festive.hidden=id!=='festas';document.getElementById('amigo-admin').hidden=id!=='amigo-admin';
     for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.getAttribute('aria-controls')===id));
   }
   for(const b of tabs.children)b.onclick=()=>select(b.getAttribute('aria-controls'));
@@ -132,6 +133,7 @@ if (!firebaseConfigured || !auth || !db) {
 
   onAuthStateChanged(auth, async (user) => {
     stopFestive();
+    stopAmigo();
     closeZio();
     usersCard.hidden = true;
     usersBody.replaceChildren();
@@ -148,6 +150,7 @@ if (!firebaseConfigured || !auth || !db) {
       }
 
       openFestive(user);
+      stopAmigo=await adminPanel(user,document.getElementById('amigo-admin'));
       await loadUsers();
       hideMessage();
       try { await openZio(user); } catch (error) { showMessage('Biblioteca da Zio indisponível: '+(error?.code || error?.message || 'erro'), 'error'); }
