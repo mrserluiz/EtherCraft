@@ -33,10 +33,10 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://mrserluiz.github.io/EtherCraft/" />
 
-  <meta property="og:title" content="EtherCraft | Regras do Servidor" />
+  <meta property="og:title" content="EtherCraft | Eventos do Servidor" />
   <meta property="og:description" content="Servidor Minecraft para Java e Bedrock." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://mrserluiz.github.io/EtherCraft/pages/regras.html" />
+  <meta property="og:url" content="https://mrserluiz.github.io/EtherCraft/pages/eventos.html" />
   <meta property="og:image" content="https://mrserluiz.github.io/EtherCraft/assets/images/Ether_Logo.png" />
   <meta property="og:locale" content="pt_BR" />
 
@@ -45,7 +45,7 @@
   <link rel="stylesheet" href="../css/components.css?v=20260604-5" />
   <link rel="stylesheet" href="../css/pages/regras.css?v=20260604-5" />
   <script defer src="../js/pixel-icons.js?v=1"></script>
-</head>
+<style>.event-hub .container{max-width:850px}.event-hub h2{font-size:clamp(1.25rem,4vw,1.8rem);margin:0 0 12px}.event-muted{color:#e3d9f4;font-size:.9rem}.event-feature,.event-archive details{background:#211432;border:1px solid #8564ad;border-radius:14px;padding:20px;margin:12px 0}.event-feature h3{font-size:1.4rem;margin:8px 0}.event-feature p{margin:8px 0}.event-action{display:inline-block;background:linear-gradient(#e4caff,#a675e1);color:#211036;padding:12px 18px;border-radius:9px;margin-top:10px}.archive-heading{margin-top:32px!important}.event-archive details{padding:0;overflow:hidden}.event-archive summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:16px;min-height:52px}.event-archive summary::-webkit-details-marker{display:none}.event-archive summary:after{content:'+';font-size:1.5rem;color:#d9baff}.event-archive details[open] summary:after{content:'−'}.event-archive summary small{display:block;color:#d9c6ef;font-size:.75rem;margin-top:6px}.archive-body{border-top:1px solid #8564ad;padding:16px;line-height:1.65;overflow-wrap:anywhere}.archive-body h3{font-size:1rem;margin:8px 0}.event-hub [hidden]{display:none!important}@media(max-width:480px){.event-feature,.archive-body{padding:14px}.event-action{display:block;text-align:center}}</style></head>
 <body>
   <!-- MENU DE NAVEGACAO FIXO NO TOPO -->
   <nav class="site-nav" aria-label="Navegacao principal">
@@ -68,43 +68,28 @@
       </div>
     </section>
 
-    <section class="section" id="amigo-evento" hidden style="display:none"><div class="container content-panel"><h2>🎁 Amigo Secreto 2026</h2><p>Participe do Natal EtherCraft.</p><a class="btn btn-primary" href="../js/modules/amigo-secreto/index.html">Abrir evento</a></div></section>
-<script type="module">
-import {db} from '../js/firebase.js';
-import {doc,onSnapshot} from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
-const el=document.getElementById('amigo-evento');
-const show=on=>{el.hidden=!on;el.style.display=on?'':'none';};
-onSnapshot(doc(db,'eventos','amigo-secreto-2026'),{includeMetadataChanges:true},s=>show(!s.metadata.fromCache&&s.data()?.ativo===true),()=>show(false));
-</script>
-<section class="section" aria-labelledby="diferenciais-title">
-      <div class="container">
-        <div class="section-heading">
-          <h2 id="diferenciais-title">❓#####❓</h2>
-          <p class="eyebrow">.....</p>
-        </div>
-        <div class="content-panel">
-          <p>O reino logo terá novidades pora todo o mundo.</p>
-        </div>
-      </div>
-    </section>
-    <br>
-    <section class="section" aria-labelledby="etherloves-title">
-      <div class="container">
-        <div class="section-heading">
-          <h2 id="etherloves-title">💞EtherLoves💘</h2>
-          <p class="eyebrow">Dia dos Namorados - A Deusa do amor voltou</p>
-        </div>
-        <div class="content-panel">
+    <section class="section event-hub"><div class="container">
+<h2>Eventos disponíveis</h2><p class="event-muted" id="event-empty" role="status">Consultando eventos…</p>
+<article id="amigo-evento" class="event-feature" hidden><p class="eyebrow">Natal EtherCraft 2026</p><h3>🎁 Amigo Secreto</h3><p>Escolha e personalize um presente exclusivo para outro aventureiro.</p><p id="amigo-phase" class="event-muted"></p><a class="event-action" href="../js/modules/amigo-secreto/index.html">Participar do evento</a></article>
+<h2 class="archive-heading">Eventos anteriores</h2><p class="event-muted">Reviva as histórias e celebrações do reino.</p>
+<div class="event-archive">
+<details id="natal-2026-archive" hidden><summary><span>🎁 Amigo Secreto 2026<small>Natal • 2026</small></span></summary><div class="archive-body"><p>Esta edição do Amigo Secreto chegou ao fim. Obrigado a todos os aventureiros que participaram!</p></div></details>
+<details><summary><span>💞 EtherLoves<small>12 a 14 de junho de 2026</small></span></summary><div class="archive-body"><h3>Dia dos Namorados — A Deusa do amor voltou</h3>
           <p>O reino celebra o retorno de <b>Deusa Lysandra</b>, que espalhou Rosas Encantadas por todo o mundo.
           <br>Os aventureiros devem coletar pétalas mágicas para restaurar a Árvore dos Laços, localizada na praça principal.</p><br>
           <h3>🌹 Mecânica Principal</h3>
           <p style="text-align:left;"><b>Durante o evento:</b></p><br>
           <p>Colete flores de Pappola (rosas) que aparecem pelo mapa, e toque por itens unicos com a <b>Deusa Lysandra</b> novalizada no <blockquote>/Warp Centro</blockquote></p><br>
           <p style="text-align:right;"><small>Evento dia 12/06/26 ate dia 14/06/26</small></p>
-        </div>
-      </div>
-    </section>
-  </main>
+        </div></details>
+</div></div></section>
+<script type="module">
+import {db} from '../js/firebase.js';
+import {doc,onSnapshot} from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
+const el=document.getElementById('amigo-evento'),empty=document.getElementById('event-empty'),archive=document.getElementById('natal-2026-archive');
+onSnapshot(doc(db,'eventos','amigo-secreto-2026'),{includeMetadataChanges:true},s=>{if(s.metadata.fromCache||s.metadata.hasPendingWrites)return;const c=s.data()||{},active=c.ativo===true&&c.fase!=='encerrado';el.hidden=!active;empty.hidden=active;empty.textContent='Nenhum evento disponível no momento. Novas aventuras estão por vir!';archive.hidden=c.fase!=='encerrado';document.getElementById('amigo-phase').textContent=({inscricoes:'Inscrições abertas',sorteio:'Aguardando sorteio',presentes:'Escolha dos presentes'})[c.fase]||'';},()=>{el.hidden=true;empty.hidden=false;empty.textContent='Não foi possível consultar os eventos agora.';});
+</script>
+</main>
 
   <footer class="site-footer">
     <div class="container footer-content">
