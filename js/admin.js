@@ -1,4 +1,4 @@
-import {openEventEditor} from './eventos-editor.js?v=4';
+import {openEventEditor} from './eventos-editor.js?v=5';
 import {adminPanel} from './amigo-secreto-admin.js?v=1';
 import {openZio,closeZio} from './zio-admin.js?v=20261214-zio1';
 import { auth, db, firebaseConfigured, authPersistenceReady } from './firebase.js';
@@ -99,7 +99,7 @@ function openFestive(user){
   }
   for(const b of tabs.children)b.onclick=()=>select(b.getAttribute('aria-controls'));
   tabs.hidden=false;
-  select(location.hash==='#festas'?'festas':'gestao');
+  select(location.hash==='#event-editor'?'event-editor':location.hash==='#festas'?'festas':'gestao');
   update();
   const unsubscribe=onSnapshot(ref,{includeMetadataChanges:true},snap=>{
     if(closed||snap.metadata.hasPendingWrites)return;
