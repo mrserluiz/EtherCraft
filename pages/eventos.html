@@ -68,7 +68,15 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="diferenciais-title">
+    <section class="section" id="amigo-evento" hidden style="display:none"><div class="container content-panel"><h2>🎁 Amigo Secreto 2026</h2><p>Participe do Natal EtherCraft.</p><a class="btn btn-primary" href="../js/modules/amigo-secreto/index.html">Abrir evento</a></div></section>
+<script type="module">
+import {db} from '../js/firebase.js';
+import {doc,onSnapshot} from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
+const el=document.getElementById('amigo-evento');
+const show=on=>{el.hidden=!on;el.style.display=on?'':'none';};
+onSnapshot(doc(db,'eventos','amigo-secreto-2026'),{includeMetadataChanges:true},s=>show(!s.metadata.fromCache&&s.data()?.ativo===true),()=>show(false));
+</script>
+<section class="section" aria-labelledby="diferenciais-title">
       <div class="container">
         <div class="section-heading">
           <h2 id="diferenciais-title">❓#####❓</h2>
