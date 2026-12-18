@@ -74,6 +74,7 @@
 
       <div id="admin-sections" hidden role="group" aria-label="Seções administrativas">
         <button type="button" aria-controls="gestao" aria-pressed="true">Usuários e Zio</button>
+        <button type="button" aria-controls="amigo-admin" aria-pressed="false">Amigo Secreto</button>
         <button type="button" aria-controls="festas" aria-pressed="false">Decorações festivas</button>
       </div>
       <section id="festas" class="admin-card" hidden>
@@ -86,7 +87,14 @@
         </div>
         <p role="status" aria-live="polite">Consultando configuração…</p>
       </section>
-      <div id="gestao">
+      <section id="amigo-admin" class="admin-card" hidden>
+<h2>Amigo Secreto 2026</h2><p data-status role="status">Aguardando conexão…</p>
+<div style="display:grid;gap:.8rem;margin:1rem 0">
+<label><input type="checkbox" data-active disabled> Evento ativo</label>
+<label>Fase <select data-phase disabled style="background:#302046;color:white;padding:.5rem"><option value="inscricoes">Inscrições</option><option value="sorteio">Inscrições fechadas / sorteio</option><option value="presentes">Escolha dos presentes</option><option value="encerrado">Encerrado</option></select></label>
+<button class="btn btn-primary" data-save disabled>Salvar configuração</button><button class="btn btn-secondary" data-draw disabled>Realizar sorteio definitivo</button>
+</div><p data-count>0 inscritos</p><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Jogador</th><th>Sorteado</th><th>Presente</th><th>Nome do item</th><th>Mensagem</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+</section><div id="gestao">
       <section id="admin-users-card" class="admin-card" hidden>
         <div class="admin-card-head">
           <div>
@@ -127,6 +135,6 @@
 
   <footer class="site-footer"><div class="container footer-content"><p>&copy; 2026 EtherCraft. Todos os direitos reservados.</p></div></footer>
   <script src="../js/main.js?v=festas2" defer></script>
-  <script type="module" src="../js/admin.js?v=festas2"></script>
+  <script type="module" src="../js/admin.js?v=amigo2026"></script>
 </body>
 </html>
