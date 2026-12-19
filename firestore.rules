@@ -65,7 +65,7 @@ service cloud.firestore {
           && resource.data.finalizado == false
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['escolha','item','mensagem','finalizado'])
           && request.resource.data.finalizado == true
-          && request.resource.data.escolha in ['CAPACETE','PEITORAL','CALÇA','BOTA','ESPADA','PICARETA','LANÇA','MARTELO','PÁ','ENXADA']
+          && request.resource.data.escolha in ['CAPACETE','PEITORAL','CALÇA','BOTA','ESPADA','PICARETA','LANÇA','MARTELO','PÁ','ENXADA','MACHADO']
           && request.resource.data.item is string
           && request.resource.data.item.size() > 0 && request.resource.data.item.size() <= 64
           && request.resource.data.mensagem is string
