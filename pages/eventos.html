@@ -63,6 +63,15 @@
 .crate-sign:before{display:none}
 .crate-tape i:before{display:none}
 .crate-tape i:after{background:url('../assets/images/eventos/banners/crate-wool.png') repeat-x;background-size:auto 100%;image-rendering:pixelated}
+</style><style>
+.event-banner{isolation:isolate;clip-path:inset(0 round 9px)}
+.construction{overflow:hidden;inset:0}
+.crate-board:before,.crate-board:after{display:none}
+.construction .crate-support{position:absolute;top:0;bottom:0;width:6%;background:url('../assets/images/eventos/banners/crate-support.png') center/100% 100% no-repeat;image-rendering:pixelated;pointer-events:none}
+.construction .crate-support.left{left:3%}.construction .crate-support.right{right:3%}
+.crate-tape{filter:none}
+.crate-tape i{width:calc(100% + 80px);animation:crate-slide 5s linear infinite}
+.crate-tape i:after{background-size:80px 100%;background-repeat:repeat-x}
 </style></head>
 <body>
   <!-- MENU DE NAVEGACAO FIXO NO TOPO -->
@@ -110,7 +119,7 @@ import {doc,onSnapshot} from 'https://www.gstatic.com/firebasejs/12.18.0/firebas
 const el=document.getElementById('amigo-evento'),empty=document.getElementById('event-empty'),archive=document.getElementById('natal-2026-archive');
 onSnapshot(doc(db,'eventos','amigo-secreto-2026'),{includeMetadataChanges:true},s=>{if(s.metadata.fromCache||s.metadata.hasPendingWrites)return;const c=s.data()||{},active=c.ativo===true&&c.fase!=='encerrado';el.hidden=!active;empty.hidden=active;empty.textContent='Nenhum evento disponível no momento. Novas aventuras estão por vir!';archive.hidden=c.fase!=='encerrado';document.getElementById('amigo-upcoming').hidden=active||c.fase==='encerrado';document.getElementById('amigo-phase').textContent=({inscricoes:'Inscrições abertas',sorteio:'Aguardando sorteio',presentes:'Escolha dos presentes'})[c.fase]||'';},()=>{el.hidden=true;empty.hidden=false;empty.textContent='Não foi possível consultar os eventos agora.';});
 </script>
-<script type="module" src="../js/eventos-editor.js?v=8"></script></main>
+<script type="module" src="../js/eventos-editor.js?v=9"></script></main>
 
   <footer class="site-footer">
     <div class="container footer-content">
