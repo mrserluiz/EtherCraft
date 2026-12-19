@@ -95,6 +95,16 @@ function raster(key) {
 const labels = 'Mago|Espadas|Escudo|Arco|Varinha|Dragão|Dragão|Lobo|Raposa|Gato|Sapo|Coroa|Diamante|Fogo|Neve|Folhas|Raio|Lua|Estrela|Favorito|Favoritar|Nuvem|Poção|Moedas|Montanhas|Orbe|Café|Estátua|Engrenagem|Reproduzir|Olho|Mundo|Ajuda|Corações|Amor|Rosa|DNA|Ferramentas|Ferramentas|Galáxia|Brilho|Livro|Editar|Excluir|Livros|Em construção|Concluído|Pendente|Prancheta|Repetir|Voltar|Aguarde|Sucesso|Verificado|Erro|Festa|Presente|Laço|Bússola|Botas|Capacete|Vara de pesca|Picareta|Bebida|Madeira|Outono|Trigo'.split('|');
 const names = new Map([...art.keys()].map((key,i)=>[key,labels[i]]));
 const cache = new Map();
+const scriptURL = document.currentScript.src;
+const iconRoot = new URL('../assets/icons/pixel/', scriptURL);
+const customNames = {'👑':'crown','🐉':'dragon','🐲':'dragon-face','⚔':'swords','🎁':'gift','🎄':'christmas','✏':'edit','💎':'diamond','🎆':'fireworks','📖':'book','⚙':'settings'};
+function customTexture(key,tile){
+  const name=customNames[key]||'u'+key.codePointAt(0).toString(16);
+  const url=new URL(name+'.png',iconRoot).href;
+  const img=new Image();
+  img.onload=()=>{tile.classList.remove('game-icon','game-icon--crown');tile.style.backgroundImage='url("'+url+'")';};
+  img.src=url;
+}
 function texture(key) {
   if (!cache.has(key)) {
     const canvas = document.createElement('canvas');
@@ -129,6 +139,7 @@ function replaceText(node) {
       tile.classList.add('game-icon','game-icon--crown');
       tile.style.removeProperty('background');
     } else tile.style.backgroundImage = 'url('+texture(key)+')';
+    customTexture(key,tile);
     // Mantém o valor original para controles que consultam textContent.
     const source = document.createElement('span');
     source.hidden = true;
