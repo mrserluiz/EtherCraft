@@ -72,6 +72,12 @@
 .crate-tape{filter:none}
 .crate-tape i{width:calc(100% + 80px);animation:crate-slide 5s linear infinite}
 .crate-tape i:after{background-size:80px 100%;background-repeat:repeat-x}
+</style><style>
+.event-banner.locked .construction{inset:-1px;overflow:hidden}
+.construction .crate-board{inset:0;filter:drop-shadow(0 2px 2px #0008)}
+.construction .crate-sign{width:34%;height:auto;aspect-ratio:128/68;box-shadow:none;filter:drop-shadow(3px 4px 2px #0009)}
+.construction .crate-support{filter:drop-shadow(2px 0 2px #0009)}
+.construction .crate-tape{filter:drop-shadow(0 2px 2px #0008)}
 </style></head>
 <body>
   <!-- MENU DE NAVEGACAO FIXO NO TOPO -->
@@ -119,7 +125,7 @@ import {doc,onSnapshot} from 'https://www.gstatic.com/firebasejs/12.18.0/firebas
 const el=document.getElementById('amigo-evento'),empty=document.getElementById('event-empty'),archive=document.getElementById('natal-2026-archive');
 onSnapshot(doc(db,'eventos','amigo-secreto-2026'),{includeMetadataChanges:true},s=>{if(s.metadata.fromCache||s.metadata.hasPendingWrites)return;const c=s.data()||{},active=c.ativo===true&&c.fase!=='encerrado';el.hidden=!active;empty.hidden=active;empty.textContent='Nenhum evento disponível no momento. Novas aventuras estão por vir!';archive.hidden=c.fase!=='encerrado';document.getElementById('amigo-upcoming').hidden=active||c.fase==='encerrado';document.getElementById('amigo-phase').textContent=({inscricoes:'Inscrições abertas',sorteio:'Aguardando sorteio',presentes:'Escolha dos presentes'})[c.fase]||'';},()=>{el.hidden=true;empty.hidden=false;empty.textContent='Não foi possível consultar os eventos agora.';});
 </script>
-<script type="module" src="../js/eventos-editor.js?v=9"></script></main>
+<script type="module" src="../js/eventos-editor.js?v=10"></script></main>
 
   <footer class="site-footer">
     <div class="container footer-content">
