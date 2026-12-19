@@ -249,6 +249,37 @@ document.fonts.ready.then(fitProfileName);
 document.fonts.addEventListener('loadingdone', fitProfileName);
 
 let stopXP;
+
+let stopIdentity;
+function watchMinecraftIdentity(uid) {
+  const panel=document.createElement('div');
+  panel.className='profile-verification';
+  panel.setAttribute('aria-live','polite');
+  minecraftNameText.parentElement.after(panel);
+  let identity,request,loaded=false,requestLoaded=false,failed=false;
+  function draw(){
+    panel.replaceChildren();
+    if(failed){panel.textContent='Não foi possível consultar a identidade.';return;}
+    if(!loaded||!requestLoaded){panel.textContent='Consultando identidade Minecraft…';return;}
+    if(identity?.state==='verified' && typeof identity.uuid==='string'){
+      panel.classList.add('is-verified');panel.textContent='Identidade verificada ✓';return;
+    }
+    panel.classList.remove('is-verified');
+    if(identity?.state==='pending' && typeof identity.code==='string'){
+      panel.textContent='Seu código precisa ser ativado em EtherCraft: '+identity.code;
+      return;
+    }
+    if(request){panel.textContent='Aguardando geração do código de ativação.';return;}
+    const button=document.createElement('button');button.type='button';button.className='profile-button profile-secondary';button.textContent='Solicitar código de ativação';
+    button.onclick=async()=>{button.disabled=true;try{if(auth.currentUser?.uid!==uid)throw Error('Sessão alterada');await setDoc(doc(db,'minecraftIdentityRequests',uid),{requestedAt:serverTimestamp()});}catch(e){showMessage('Não foi possível solicitar o código. ('+(e.code||'erro')+')','error');button.disabled=false;}};
+    panel.append(button);
+  }
+  const error=()=>{failed=true;draw();};
+  const a=onSnapshot(doc(db,'minecraftIdentity',uid),{includeMetadataChanges:true},s=>{if(s.metadata.fromCache||s.metadata.hasPendingWrites)return;identity=s.data();loaded=true;draw();},error);
+  const b=onSnapshot(doc(db,'minecraftIdentityRequests',uid),{includeMetadataChanges:true},s=>{if(s.metadata.fromCache||s.metadata.hasPendingWrites)return;request=s.data();requestLoaded=true;draw();},error);
+  draw();return ()=>{a();b();panel.remove();};
+}
+
 // Dígitos de 5 × 7. O contorno ocupa um pixel em cada lado.
 const xpDigits = [
   [14,17,19,21,25,17,14], [4,12,4,4,4,4,31], [14,17,1,2,4,8,31],
@@ -440,7 +471,7 @@ if (!firebaseConfigured || !auth || !db) {
 } else {
   await authPersistenceReady;
   onAuthStateChanged(auth, async (user) => {
-    stopXP?.();
+    stopXP?.(); stopIdentity?.();
     if (!user) {
       window.location.replace('login.html');
       return;
@@ -448,7 +479,7 @@ if (!firebaseConfigured || !auth || !db) {
     try {
       await reload(user);
       currentProfile = await ensureFirestoreProfile(auth.currentUser || user);
-      if(currentProfile && auth.currentUser?.uid===user.uid) {renderUser(auth.currentUser); stopXP=watchXP(user.uid);}
+      if(currentProfile && auth.currentUser?.uid===user.uid) {renderUser(auth.currentUser); stopXP=watchXP(user.uid); stopIdentity=watchMinecraftIdentity(user.uid);}
     } catch (error) {
       profileLoading.hidden = true;
       showMessage(`Não foi possível carregar seu perfil no Firestore. (${error?.code || 'erro'})`, 'error');
