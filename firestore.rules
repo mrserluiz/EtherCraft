@@ -69,6 +69,32 @@ service cloud.firestore {
           || (resource.data.state == 'delivered' && request.resource.data.state in ['opened','review']));
     }
 
+
+    // V553 isolated laboratory; one immutable run, no official event writes.
+    match /zio_gift_debug/v553 {
+      function validGift(g) {
+        return g is map && g.keys().hasOnly(['choice','title','message'])
+          && g.keys().hasAll(['choice','title','message'])
+          && g.choice in ['CAPACETE','PEITORAL','CALÇA','BOTA','ESPADA','PICARETA','LANÇA','MARTELO','PÁ','ENXADA','MACHADO']
+          && g.title is string && g.title.size() > 0 && g.title.size() <= 64
+          && g.message is string && g.message.size() > 0 && g.message.size() <= 500;
+      }
+      allow get: if isAdmin() || isZio();
+      allow create: if isAdmin() && request.resource.data.keys().hasOnly(['state'])
+        && request.resource.data.state == 'registered';
+      allow update: if (isZio() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state'])
+        && ((resource.data.state == 'registered' && request.resource.data.state == 'drawn')
+          || (resource.data.state == 'pending' && request.resource.data.state == 'processing')
+          || (resource.data.state == 'processing' && request.resource.data.state in ['placed','review'])
+          || (resource.data.state == 'placed' && request.resource.data.state in ['opened','review','cleaned'])
+          || (resource.data.state == 'opened' && request.resource.data.state == 'cleaned')))
+        || (isAdmin() && resource.data.state == 'drawn'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state','gifts'])
+          && request.resource.data.state == 'pending'
+          && request.resource.data.gifts is list && request.resource.data.gifts.size() == 3
+          && validGift(request.resource.data.gifts[0]) && validGift(request.resource.data.gifts[1]) && validGift(request.resource.data.gifts[2]));
+    }
+
     // AMIGO SECRETO 2026
     match /eventos/amigo-secreto-2026 {
       allow get: if true;
