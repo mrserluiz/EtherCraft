@@ -36,6 +36,22 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+    // Isolated one-shot Zio debug delivery. No production event access.
+    match /zio_gift_debug/v551 {
+      allow get: if isAdmin() || isZio();
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['recipient','title','message','state'])
+        && request.resource.data.keys().hasAll(['recipient','title','message','state'])
+        && request.resource.data.recipient == 'd16dd2fa-2075-4835-bdfe-257055317817'
+        && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 64
+        && request.resource.data.message is string && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 500
+        && request.resource.data.state == 'pending';
+      allow update: if isZio()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state'])
+        && ((resource.data.state == 'pending' && request.resource.data.state == 'processing')
+          || (resource.data.state == 'processing' && request.resource.data.state in ['delivered','review']));
+    }
+
     // AMIGO SECRETO 2026
     match /eventos/amigo-secreto-2026 {
       allow get: if true;
