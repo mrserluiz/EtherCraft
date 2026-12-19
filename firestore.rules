@@ -14,6 +14,28 @@ service cloud.firestore {
         && request.auth.uid == "YfZxRuJ1SfOv0L3US5ATJehh2Q32";
     }
 
+
+    // Identity V56: browser may request a code, never assert a UUID.
+    match /minecraftIdentity/{uid} {
+      allow get: if isZio() || (isSignedIn() && request.auth.uid == uid);
+      allow create, update, delete: if isZio();
+    }
+    match /minecraftIdentityRequests/{uid} {
+      allow get: if isZio() || (isSignedIn() && request.auth.uid == uid);
+      allow list: if isZio();
+      allow create: if isSignedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['requestedAt'])
+        && request.resource.data.requestedAt == request.time
+        && !exists(/databases/$(database)/documents/minecraftIdentity/$(uid));
+      allow delete: if isZio();
+    }
+    match /minecraftIdentityOwners/{uuid} {
+      allow read, write: if isZio();
+    }
+    match /minecraftIdentityCodes/{code} {
+      allow read, write: if isZio();
+    }
+
     // USUÁRIOS
     match /usuarios/{userId} {
       allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
