@@ -26,5 +26,24 @@ export async function adminPanel(user,root){
  const stopLab=onSnapshot(labRef,{includeMetadataChanges:true},s=>{available=!s.exists()&&!s.metadata.fromCache&&!s.metadata.hasPendingWrites;drawLab.disabled=!available;sendLab.disabled=!available||!sender;labStatus.textContent=s.exists()?({pending:'Aguardando entrega',processing:'Entregando',delivered:'Caixa entregue',opened:'Presente aberto e equipamento entregue',review:'Em revisão'}[s.data().state]||'Estado desconhecido'):'Nenhum teste enviado.';},e=>{available=false;drawLab.disabled=sendLab.disabled=true;labStatus.textContent=e.message;});
  drawLab.onclick=()=>{if(!available)return;sender=['Zio','Aventureiro de Armênia','Guardião do Porto'][crypto.getRandomValues(new Uint32Array(1))[0]%3];lab.querySelector('[data-sender]').textContent='Amigo fictício: '+sender;sendLab.disabled=false;};
  sendLab.onclick=async()=>{sendLab.disabled=true;try{await verify();const title=lab.querySelector('input').value.trim(),message=lab.querySelector('textarea').value.trim();if(!sender||!title||!message)throw Error('Complete o sorteio, nome e mensagem');await runTransaction(db,async tx=>{if((await tx.get(labRef)).exists())throw Error('Teste já registrado');tx.set(labRef,{recipient:'d16dd2fa-2075-4835-bdfe-257055317817',sender,title,message,state:'pending'});});}catch(e){labStatus.textContent=e.message;sendLab.disabled=!available||!sender;}};
- update();return ()=>{stopLab();lab.remove();stop();debug.remove();closed=true;a();b();save.onclick=draw.onclick=null;ready=false;update();body.replaceChildren();};
+
+ const lab3=document.createElement('section');lab3.style.marginTop='2rem';
+ lab3.innerHTML='<h3>V5.5.3 — Laboratório isolado</h3><p>Participantes: MrSerluiz e Zio (simulada). O sorteio será confirmado pelo servidor.</p><button type="button" data-register disabled>Cadastrar participantes de teste</button><p data-state role="status"></p><form hidden><div data-gifts></div><button type="submit">Finalizar escolhas de teste</button></form>';
+ root.append(lab3);
+ const ref3=doc(db,'zio_gift_debug','v553'),reg3=lab3.querySelector('[data-register]'),form3=lab3.querySelector('form'),status3=lab3.querySelector('[data-state]');
+ const choices3=['CAPACETE','PEITORAL','CALÇA','BOTA','ESPADA','PICARETA','LANÇA','MARTELO','PÁ','ENXADA','MACHADO'];
+ ['Estrela de Armênia','Luz da Noite de Natal','Relíquia da Zio'].forEach((name,i)=>{
+   const field=document.createElement('fieldset');field.innerHTML='<legend>Presente '+(i+1)+'</legend><label>Equipamento <select></select></label><label>Nome <input required maxlength="64"></label><label>Lore <textarea required maxlength="500"></textarea></label>';
+   for(const choice of choices3){const opt=document.createElement('option');opt.value=opt.textContent=choice;field.querySelector('select').append(opt);}
+   field.querySelector('select').value='PICARETA';field.querySelector('input').value=name;field.querySelector('textarea').value='Que seu Natal seja repleto de aventuras e felicidades!';
+   lab3.querySelector('[data-gifts]').append(field);
+ });
+ const stop3=onSnapshot(ref3,{includeMetadataChanges:true},s=>{
+   const ready3=!s.metadata.fromCache&&!s.metadata.hasPendingWrites&&!closed;
+   const state=s.data()?.state;reg3.disabled=!ready3||s.exists();form3.hidden=!ready3||state!=='drawn';
+   status3.textContent=({registered:'Inscritos — aguardando sorteio no Minecraft',drawn:'Sorteado: MrSerluiz ↔ Zio. Personalize os presentes.',pending:'Aguardando distribuição',processing:'Distribuindo',placed:'Caixas na árvore',opened:'Presentes abertos',review:'Em revisão',cleaned:'Debug encerrado'}[state]||'Nenhum teste cadastrado.');
+ },e=>{reg3.disabled=true;form3.hidden=true;status3.textContent=e.message;});
+ reg3.onclick=async()=>{reg3.disabled=true;try{await verify();await runTransaction(db,async tx=>{if((await tx.get(ref3)).exists())throw Error('Teste já cadastrado');tx.set(ref3,{state:'registered'});});}catch(e){status3.textContent=e.message;}};
+ form3.onsubmit=async e=>{e.preventDefault();const submit=form3.querySelector('button');submit.disabled=true;try{await verify();const gifts=[...form3.querySelectorAll('fieldset')].map(f=>({choice:f.querySelector('select').value,title:f.querySelector('input').value.trim(),message:f.querySelector('textarea').value.trim()}));if(gifts.some(g=>!g.title||!g.message))throw Error('Preencha todos os campos');await runTransaction(db,async tx=>{if((await tx.get(ref3)).data()?.state!=='drawn')throw Error('Sorteio não confirmado');tx.update(ref3,{gifts,state:'pending'});});}catch(e){status3.textContent=e.message;}finally{submit.disabled=false;}};
+ update();return ()=>{stop3();lab3.remove();stopLab();lab.remove();stop();debug.remove();closed=true;a();b();save.onclick=draw.onclick=null;ready=false;update();body.replaceChildren();};
 }
