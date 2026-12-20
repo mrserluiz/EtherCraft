@@ -78,11 +78,18 @@ service cloud.firestore {
           && d.state == 'pending' && d.gifts is list && d.gifts.size() == 3
           && gift(d.gifts[0]) && gift(d.gifts[1]) && gift(d.gifts[2]);
       }
+      function requestReset() {
+        let d = request.resource.data;
+        return isAdmin() && self(resource.data.uid)
+          && resource.data.state in ['registered','drawn','pending','delivered','closed']
+          && d.diff(resource.data).affectedKeys().hasOnly(['state'])
+          && d.state == 'reset_requested';
+      }
       allow get: if isAdmin() || isZio();
       allow create: if register();
       allow update: if (isZio() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state','summary']))
         || (resource.data.state == 'cleaned' && register() && resource.data.run != request.resource.data.run)
-        || finish();
+        || finish() || requestReset();
     }
 
     // USUÁRIOS
