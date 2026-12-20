@@ -94,12 +94,12 @@ function openFestive(user){
     }
   }
   function select(id){
-    document.getElementById('event-editor').hidden=id!=='event-editor';regular.hidden=id!=='gestao';festive.hidden=id!=='festas';document.getElementById('amigo-admin').hidden=id!=='amigo-admin';
+    document.getElementById('event-editor').hidden=id!=='event-editor';regular.hidden=id!=='gestao';festive.hidden=id!=='festas';document.getElementById('amigo-admin').hidden=id!=='amigo-admin';document.getElementById('ziolabs').hidden=id!=='ziolabs';
     for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.getAttribute('aria-controls')===id));
   }
   for(const b of tabs.children)b.onclick=()=>select(b.getAttribute('aria-controls'));
   tabs.hidden=false;
-  select(location.hash==='#event-editor'?'event-editor':location.hash==='#festas'?'festas':'gestao');
+  select(location.hash==='#event-editor'?'event-editor':location.hash==='#festas'?'festas':location.hash==='#ziolabs'?'ziolabs':'gestao');
   update();
   const unsubscribe=onSnapshot(ref,{includeMetadataChanges:true},snap=>{
     if(closed||snap.metadata.hasPendingWrites)return;
