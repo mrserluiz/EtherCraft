@@ -1,0 +1,24 @@
+name: Teste Livro Guardião
+on:
+  push:
+    paths: ['firestore.rules', 'tests/guardian/**', '.github/workflows/guardian-check.yml']
+permissions:
+  contents: read
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tests/guardian
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save firebase@12 @firebase/rules-unit-testing@5 firebase-tools@14
+      - run: npx firebase emulators:exec --only firestore --project demo-ethercraft 'node check.mjs'

@@ -1,3 +1,4 @@
+import {watchIdentity,watchReward} from './guardian-book.js?v=561';
 import { auth, db, firebaseConfigured, authPersistenceReady } from './firebase.js';
 import {
   onAuthStateChanged,
@@ -252,32 +253,13 @@ let stopXP;
 
 let stopIdentity;
 function watchMinecraftIdentity(uid) {
-  const panel=document.createElement('div');
+  const panel=document.createElement('div'),reward=document.createElement('div');
   panel.className='profile-verification';
   panel.setAttribute('aria-live','polite');
-  minecraftNameText.parentElement.after(panel);
-  let identity,request,loaded=false,requestLoaded=false,failed=false;
-  function draw(){
-    panel.replaceChildren();
-    if(failed){panel.textContent='Não foi possível consultar a identidade.';return;}
-    if(!loaded||!requestLoaded){panel.textContent='Consultando identidade Minecraft…';return;}
-    if(identity?.state==='verified' && typeof identity.uuid==='string'){
-      panel.classList.add('is-verified');panel.textContent='Identidade verificada ✓';return;
-    }
-    panel.classList.remove('is-verified');
-    if(identity?.state==='pending' && typeof identity.code==='string'){
-      panel.textContent='Seu código precisa ser ativado em EtherCraft: '+identity.code;
-      return;
-    }
-    if(request){panel.textContent='Aguardando geração do código de ativação.';return;}
-    const button=document.createElement('button');button.type='button';button.className='profile-button profile-secondary';button.textContent='Solicitar código de ativação';
-    button.onclick=async()=>{button.disabled=true;try{if(auth.currentUser?.uid!==uid)throw Error('Sessão alterada');await setDoc(doc(db,'minecraftIdentityRequests',uid),{requestedAt:serverTimestamp()});}catch(e){showMessage('Não foi possível solicitar o código. ('+(e.code||'erro')+')','error');button.disabled=false;}};
-    panel.append(button);
-  }
-  const error=()=>{failed=true;draw();};
-  const a=onSnapshot(doc(db,'minecraftIdentity',uid),{includeMetadataChanges:true},s=>{if(s.metadata.fromCache||s.metadata.hasPendingWrites)return;identity=s.data();loaded=true;draw();},error);
-  const b=onSnapshot(doc(db,'minecraftIdentityRequests',uid),{includeMetadataChanges:true},s=>{if(s.metadata.fromCache||s.metadata.hasPendingWrites)return;request=s.data();requestLoaded=true;draw();},error);
-  draw();return ()=>{a();b();panel.remove();};
+  minecraftNameText.parentElement.after(panel,reward);
+  const a=watchIdentity(panel,uid,currentProfile?.minecraftNick||'');
+  const b=watchReward(reward,uid);
+  return ()=>{a();b();panel.remove();reward.remove();};
 }
 
 // Dígitos de 5 × 7. O contorno ocupa um pixel em cada lado.
@@ -506,6 +488,7 @@ form?.addEventListener('submit', async (event) => {
     });
     currentProfile.nome = displayName;
     currentProfile.minecraftNick = minecraftName;
+    stopIdentity?.();stopIdentity=watchMinecraftIdentity(auth.currentUser.uid);
     currentProfile.discordId = discordId;
     await reload(auth.currentUser);
     renderUser(auth.currentUser);

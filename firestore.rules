@@ -15,25 +15,74 @@ service cloud.firestore {
     }
 
 
-    // Identity V56: browser may request a code, never assert a UUID.
+    // O navegador pede um código. A prova de posse e o índice reverso pertencem ao servidor.
+    function self(uid) { return isSignedIn() && request.auth.uid == uid; }
+    function requestValid(uid, lab) {
+      let d = request.resource.data;
+      return self(uid) && (!lab || isAdmin())
+        && d.keys().hasOnly(['requestedAt', 'action', 'nick'])
+        && d.requestedAt == request.time
+        && d.nick is string && d.nick.size() <= 64 && d.nick.size() > 0
+        && d.nick == get(/databases/$(database)/documents/usuarios/$(uid)).data.minecraftNick
+        && (d.action == 'issue' || (lab && d.action == 'reset'));
+    }
     match /minecraftIdentity/{uid} {
-      allow get: if isZio() || (isSignedIn() && request.auth.uid == uid);
-      allow create, update, delete: if isZio();
+      allow get: if isZio() || self(uid);
+      allow create, update: if isZio() && (request.resource.data.state != 'verified'
+        || !exists(/databases/$(database)/documents/minecraftIdentityRequests/$(uid)));
     }
     match /minecraftIdentityRequests/{uid} {
-      allow get: if isZio() || (isSignedIn() && request.auth.uid == uid);
-      allow list: if isZio();
-      allow create: if isSignedIn() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['requestedAt'])
-        && request.resource.data.requestedAt == request.time
-        && !exists(/databases/$(database)/documents/minecraftIdentity/$(uid));
-      allow delete: if isZio();
+      allow get: if isZio() || self(uid);
+      allow list, delete: if isZio();
+      allow create, update: if isZio() || (requestValid(uid,false)
+        && (!exists(/databases/$(database)/documents/minecraftIdentity/$(uid))
+          || get(/databases/$(database)/documents/minecraftIdentity/$(uid)).data.state != 'verified'));
     }
-    match /minecraftIdentityOwners/{uuid} {
-      allow read, write: if isZio();
+    match /minecraftIdentityOwners/{uuid} { allow read, create: if isZio(); }
+    match /minecraftIdentityCodes/{hash} { allow read, write: if isZio(); }
+
+    match /minecraftIdentityLab/{uid} {
+      allow get: if isZio() || (self(uid) && isAdmin());
+      allow create, update: if isZio() && (request.resource.data.state != 'verified'
+        || !exists(/databases/$(database)/documents/minecraftIdentityLabRequests/$(uid)));
     }
-    match /minecraftIdentityCodes/{code} {
-      allow read, write: if isZio();
+    match /minecraftIdentityLabRequests/{uid} {
+      allow get: if isZio() || (self(uid) && isAdmin());
+      allow list, delete: if isZio();
+      allow create, update: if isZio() || requestValid(uid,true);
+    }
+    match /minecraftIdentityLabOwners/{uuid} { allow read, write: if isZio(); }
+    match /minecraftIdentityLabCodes/{hash} { allow read, write: if isZio(); }
+    match /eventClaims/{id} { allow get, create: if isZio(); }
+    match /eventRewards/{uid}/entries/{eventId} {
+      allow get, list: if self(uid) || isZio();
+      allow create, update: if isZio();
+    }
+    match /zio_gift_debug/v56 {
+      function gift(g) {
+        return g is map && g.keys().hasOnly(['choice','title','message'])
+          && g.choice in ['CAPACETE','PEITORAL','CALÇA','BOTA','ESPADA','PICARETA','LANÇA','MARTELO','PÁ','ENXADA','MACHADO']
+          && g.title is string && g.title.size() > 0 && g.title.size() <= 64
+          && g.message is string && g.message.size() > 0 && g.message.size() <= 500;
+      }
+      function register() {
+        let d = request.resource.data;
+        return isAdmin() && d.keys().hasOnly(['run','uid','state'])
+          && d.run is string && d.run.matches('[a-f0-9-]{36}') && self(d.uid)
+          && d.state == 'registered';
+      }
+      function finish() {
+        let d = request.resource.data;
+        return isAdmin() && self(resource.data.uid) && resource.data.state == 'drawn'
+          && d.diff(resource.data).affectedKeys().hasOnly(['state','gifts'])
+          && d.state == 'pending' && d.gifts is list && d.gifts.size() == 3
+          && gift(d.gifts[0]) && gift(d.gifts[1]) && gift(d.gifts[2]);
+      }
+      allow get: if isAdmin() || isZio();
+      allow create: if register();
+      allow update: if (isZio() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state','summary']))
+        || (resource.data.state == 'cleaned' && register() && resource.data.run != request.resource.data.run)
+        || finish();
     }
 
     // USUÁRIOS
@@ -58,63 +107,9 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
-    // Isolated one-shot Zio debug delivery. No production event access.
-    match /zio_gift_debug/v551 {
-      allow get: if isAdmin() || isZio();
-      allow create: if isAdmin()
-        && request.resource.data.keys().hasOnly(['recipient','title','message','state'])
-        && request.resource.data.keys().hasAll(['recipient','title','message','state'])
-        && request.resource.data.recipient == 'd16dd2fa-2075-4835-bdfe-257055317817'
-        && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 64
-        && request.resource.data.message is string && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 500
-        && request.resource.data.state == 'pending';
-      allow update: if isZio()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state'])
-        && ((resource.data.state == 'pending' && request.resource.data.state == 'processing')
-          || (resource.data.state == 'processing' && request.resource.data.state in ['delivered','review']));
-    }
-
-    match /zio_gift_debug/v552 {
-      allow get: if isAdmin() || isZio();
-      allow create: if isAdmin()
-        && request.resource.data.keys().hasOnly(['recipient','title','message','state','sender'])
-        && request.resource.data.keys().hasAll(['recipient','title','message','state','sender'])
-        && request.resource.data.recipient == 'd16dd2fa-2075-4835-bdfe-257055317817'
-        && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 64
-        && request.resource.data.message is string && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 500
-        && request.resource.data.sender in ['Zio','Aventureiro de Armênia','Guardião do Porto']
-        && request.resource.data.state == 'pending';
-      allow update: if isZio()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state'])
-        && ((resource.data.state == 'pending' && request.resource.data.state == 'processing')
-          || (resource.data.state == 'processing' && request.resource.data.state in ['delivered','review'])
-          || (resource.data.state == 'delivered' && request.resource.data.state in ['opened','review']));
-    }
-
-
-    // V553 isolated laboratory; one immutable run, no official event writes.
-    match /zio_gift_debug/v553 {
-      function validGift(g) {
-        return g is map && g.keys().hasOnly(['choice','title','message'])
-          && g.keys().hasAll(['choice','title','message'])
-          && g.choice in ['CAPACETE','PEITORAL','CALÇA','BOTA','ESPADA','PICARETA','LANÇA','MARTELO','PÁ','ENXADA','MACHADO']
-          && g.title is string && g.title.size() > 0 && g.title.size() <= 64
-          && g.message is string && g.message.size() > 0 && g.message.size() <= 500;
-      }
-      allow get: if isAdmin() || isZio();
-      allow create: if isAdmin() && request.resource.data.keys().hasOnly(['state'])
-        && request.resource.data.state == 'registered';
-      allow update: if (isZio() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state'])
-        && ((resource.data.state == 'registered' && request.resource.data.state == 'drawn')
-          || (resource.data.state == 'pending' && request.resource.data.state == 'processing')
-          || (resource.data.state == 'processing' && request.resource.data.state in ['placed','review'])
-          || (resource.data.state == 'placed' && request.resource.data.state in ['opened','review','cleaned'])
-          || (resource.data.state == 'opened' && request.resource.data.state == 'cleaned')))
-        || (isAdmin() && resource.data.state == 'drawn'
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state','gifts'])
-          && request.resource.data.state == 'pending'
-          && request.resource.data.gifts is list && request.resource.data.gifts.size() == 3
-          && validGift(request.resource.data.gifts[0]) && validGift(request.resource.data.gifts[1]) && validGift(request.resource.data.gifts[2]));
+    // Histórico somente para leitura. As rotas antigas de entrega foram aposentadas.
+    match /zio_gift_debug/{legacy} {
+      allow get: if legacy in ['v551','v552','v553'] && (isAdmin() || isZio());
     }
 
     // AMIGO SECRETO 2026
@@ -129,8 +124,8 @@ service cloud.firestore {
         function evento() {
           return get(/databases/$(database)/documents/eventos/amigo-secreto-2026).data;
         }
-        allow get: if dono() || isAdmin();
-        allow list: if isAdmin();
+        allow get: if dono() || isAdmin() || isZio();
+        allow list: if isAdmin() || isZio();
         allow create: if dono()
           && evento().ativo == true && evento().fase == 'inscricoes'
           && request.resource.data.keys().hasOnly(['nick','finalizado','inscritoEm'])
