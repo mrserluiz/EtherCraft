@@ -38,7 +38,7 @@
 .lab-info ol{padding-left:1.2rem}.lab-info ol:empty{display:none}.lab-info .is-verified{color:#a6ecbf}
 </style>
   <script defer src="../../../js/pixel-icons.js?v=1"></script>
-</head>
+<link rel="manifest" href="../../../assets/icons/site.webmanifest"><script defer src="../../../js/mobile-app.js"></script></head>
 <body>
 
 <div class="snow" aria-hidden="true"></div>
@@ -133,17 +133,40 @@ const by=id=>document.getElementById(id), card=document.querySelector('.content-
 let config={},user=null,entry=null,nick='',selected=null,stop=()=>{},ready=false,profileReady=false,entryReady=false,busy=false,authReady=false,adminPreview=false,authSeq=0;
 const speeches=['','Confirme seu nick para participar da celebração!','O sorteio está pronto! Descubra quem vai receber seu presente.','Guarde este segredo, aventureiro!','Escolha um dos presentes exclusivos deste Natal.','Dê um nome especial ao presente e escreva sua mensagem.','Tudo pronto! Obrigada por participar do Natal EtherCraft.'];
 function show(n){card.hidden=false;by('zio-event-speech').textContent=speeches[n];by('step-counter').hidden=false;by('step-counter').textContent='Etapa '+n+' de 6';document.querySelector('.progress').hidden=false;document.querySelectorAll('.step').forEach(el=>el.classList.toggle('step-active',el.id==='step-'+n));document.querySelectorAll('.progress span').forEach((el,i)=>el.classList.toggle('on',i<n));}
-function render(){if(laboratory||adminPreview)return;card.hidden=true;by('step-counter').hidden=true;document.querySelector('.progress').hidden=true;if(!authReady||!ready){note.textContent='Consultando evento e sessão…';return;}if(!config.ativo||config.fase==='encerrado'){location.replace('../../../404.html?motivo='+(config.fase==='encerrado'?'encerrado':'evento'));return;}if(!user){note.replaceChildren(document.createTextNode('Entre na sua conta para participar. '));const a=document.createElement('a');a.href='../../../pages/login.html';a.textContent='Fazer login';note.append(a);return;}if(!profileReady||!entryReady){note.textContent='Carregando participação…';return;}if(!nick){note.textContent='Complete seu perfil com o nick do Minecraft.';return;}if(entry?.finalizado){note.textContent='Participação concluída.';show(6);return;}if(config.fase==='encerrado'){note.textContent='Evento encerrado.';return;}if(config.fase==='inscricoes'&&!entry){note.textContent='Inscrições abertas';by('input-nome').value=nick;show(1);return;}if(config.fase==='presentes'&&entry?.sorteadoUid){note.textContent='Seu presente de Natal';by('resultado-sorteio').textContent=entry.sorteadoNick;show(2);return;}note.textContent=entry?'Inscrição confirmada. Aguarde o sorteio.':'Inscrições encerradas.';}
+const deadline=Date.parse('2026-12-24T23:56:00-03:00');
+const open=c=>c?.ativo && c.fase==='inscricoes' && !c.sorteado && Date.now()<deadline;
+let writing=false,previous=null;
+function render(){if(laboratory||adminPreview)return;if(writing && user && ready && entryReady && entry && !entry.finalizado && open(config) && config.total>=4)return;
+writing=false;
+card.hidden=true;by('step-counter').hidden=true;document.querySelector('.progress').hidden=true;if(!authReady||!ready){note.textContent='Consultando evento e sessão…';return;}if(!config.ativo||config.fase==='encerrado'){location.replace('../../../404.html?motivo='+(config.fase==='encerrado'?'encerrado':'evento'));return;}if(!user){note.replaceChildren(document.createTextNode('Entre na sua conta para participar. '));const a=document.createElement('a');a.href='../../../pages/login.html';a.textContent='Fazer login';note.append(a);return;}if(!profileReady||!entryReady){note.textContent='Carregando participação…';return;}if(!nick){note.textContent='Complete seu perfil com o nick do Minecraft.';return;}const phase=entry?.sorteadoUid?'draw':entry && open(config)&&config.total>=4?'choose':'wait';
+if(previous && previous!==phase && phase!=='wait')window.dispatchEvent(new CustomEvent('ether-alert',{detail:phase==='draw'?'O sorteio saiu! Veja seu amigo secreto.':'Já somos quatro! Escolha seu presente.'}));
+previous=phase;
+if(entry?.finalizado){
+ note.textContent=entry.sorteadoUid?'Seu amigo secreto é '+entry.sorteadoNick+'!':'Presente preparado! O sorteio será em 25/12.';
+ show(6);return;
+}
+if(entry && open(config)){
+ if(config.total>=4){
+   note.textContent='Escolha seu presente até 24/12 às 23h55 (Brasília). Sorteio em 25/12.';
+   writing=true;show(4);
+ }else{
+   note.textContent='Inscrição confirmada! Volte mais tarde, ainda estamos reunindo os nomes.';
+   by('zio-event-speech').textContent='Com 4 inscritos você poderá escolher o presente. Inscrições e escolhas até 24/12 às 23h55 (Brasília). Sorteio em 25/12!';
+ }
+ return;
+}
+if(entry && entry.sorteadoUid){note.textContent='Seu amigo secreto é '+entry.sorteadoNick+'!';by('zio-event-speech').textContent='O prazo de personalização terminou.';return;}if(config.fase==='encerrado'){note.textContent='Evento encerrado.';return;}if(open(config)&&!entry){note.textContent='Inscrições até 24/12 às 23h55 (Brasília). Sorteio em 25/12.';by('input-nome').value=nick;show(1);return;}note.textContent=entry?'Inscrição confirmada. Aguarde o sorteio.':'Inscrições encerradas.';}
 async function action(fn){if(busy)return;busy=true;try{await fn()}catch(e){note.textContent='Não foi possível concluir: '+(e.message||e.code)}finally{busy=false}}
-by('btn-nome').onclick=()=>action(async()=>{if(laboratory)return;if(adminPreview){by('resultado-sorteio').textContent='Aventureiro de teste';show(2);return;}const ref=doc(event,'participantes',user.uid);await runTransaction(db,async tx=>{const c=(await tx.get(event)).data(),p=await tx.get(ref);if(!c?.ativo||c.fase!=='inscricoes'||p.exists())throw Error('Inscrição indisponível');tx.set(ref,{nick,finalizado:false,inscritoEm:serverTimestamp()});});});
+by('btn-nome').onclick=()=>action(async()=>{if(laboratory)return;if(adminPreview){by('resultado-sorteio').textContent='Aventureiro de teste';show(2);return;}const ref=doc(event,'participantes',user.uid);const register=count=>runTransaction(db,async tx=>{const c=(await tx.get(event)).data(),p=await tx.get(ref);if(!open(c)||p.exists()||c.total>=499)throw Error('Inscrição indisponível');if(count)tx.update(event,{total:(c.total??0)+1});tx.set(ref,{nick,finalizado:false,inscritoEm:serverTimestamp()});});try{await register(true)}catch(e){if(e.code!=='permission-denied'||config.total!=null)throw e;await register(false)}});
 by('btn-sortear').onclick=()=>show(3);by('btn-continuar-escolha').onclick=()=>show(4);
 document.querySelectorAll('.choice').forEach(el=>{el.onclick=()=>{selected=el.dataset.id;document.querySelectorAll('.choice').forEach(c=>{c.classList.toggle('active',c===el);c.setAttribute('aria-pressed',String(c===el))});by('btn-escolha').disabled=false;};});
 by('btn-escolha').onclick=()=>{if(selected)show(5)};
-by('btn-confirmar').onclick=()=>action(async()=>{if(laboratory)return;const item=by('nome-item').value.trim(),mensagem=by('mensagem').value.trim();if(!item||!mensagem||!selected)throw Error('Preencha todos os campos');if(adminPreview){show(6);return;}const ref=doc(event,'participantes',user.uid);await runTransaction(db,async tx=>{const c=(await tx.get(event)).data(),p=(await tx.get(ref)).data();if(!c?.ativo||c.fase!=='presentes'||!p?.sorteadoUid||p.finalizado)throw Error('Participação indisponível');tx.update(ref,{escolha:selected,item,mensagem,finalizado:true});});});
+by('btn-confirmar').onclick=()=>action(async()=>{if(laboratory)return;const item=by('nome-item').value.trim(),mensagem=by('mensagem').value.trim();if(!item||!mensagem||!selected)throw Error('Preencha todos os campos');if(adminPreview){show(6);return;}const ref=doc(event,'participantes',user.uid);await runTransaction(db,async tx=>{const c=(await tx.get(event)).data(),p=(await tx.get(ref)).data();if(!open(c)||!(c.total>=4)||!p||p.finalizado)throw Error('Participação indisponível');tx.update(ref,{escolha:selected,item,mensagem,finalizado:true});});});
 document.querySelectorAll('.choice img').forEach(img=>{const fallback=()=>img.hidden=true;img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback();});
+if(!laboratory && Date.now()<deadline && deadline-Date.now()<2147483000)setTimeout(render,deadline-Date.now()+50);
 if(!laboratory)onSnapshot(event,{includeMetadataChanges:true},s=>{ready=!s.metadata.fromCache&&!s.metadata.hasPendingWrites;config=s.data()||{};render()},()=>{ready=false;note.textContent='Não foi possível consultar o evento.'});
 await authPersistenceReady;
-onAuthStateChanged(auth,async u=>{const seq=++authSeq;stop();adminPreview=false;authReady=false;user=u;entry=null;nick='';profileReady=entryReady=false;render();if(!u){authReady=true;if(laboratory)note.textContent='Entre com sua conta administrativa para acessar o laboratório.';render();return;}try{const p=await getDocFromServer(doc(db,'usuarios',u.uid));if(seq!==authSeq||auth.currentUser?.uid!==u.uid)return;nick=p.data()?.minecraftNick||'';profileReady=true;authReady=true;if(laboratory){
+onAuthStateChanged(auth,async u=>{const seq=++authSeq;stop();previous=null;writing=false;adminPreview=false;authReady=false;user=u;entry=null;nick='';profileReady=entryReady=false;render();if(!u){authReady=true;if(laboratory)note.textContent='Entre com sua conta administrativa para acessar o laboratório.';render();return;}try{const p=await getDocFromServer(doc(db,'usuarios',u.uid));if(seq!==authSeq||auth.currentUser?.uid!==u.uid)return;nick=p.data()?.minecraftNick||'';profileReady=true;authReady=true;if(laboratory){
   if(p.data()?.role!=='admin'){note.textContent='Laboratório reservado à administração.';return;}
   const {startLab}=await import('./lab.js?v=561');
   if(seq!==authSeq||auth.currentUser?.uid!==u.uid)return;
