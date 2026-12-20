@@ -87,7 +87,7 @@ export function startLab(user,nick,show,note,card){
     if(!window.confirm('Reiniciar TODO o laboratório? Os presentes de teste serão invalidados e recolhidos pelo servidor. O evento oficial e seu vínculo de teste serão preservados.'))return;
     void save((tx,d)=>{
       if(d?.uid!==uid||d.run!==round||d.state!==phase)throw Error('Rodada alterada.');
-      tx.update(lab,{state:'reset_requested'});
+      tx.update(lab,{state:'cleaning'});
     });
   };
   hide();
@@ -98,7 +98,7 @@ export function startLab(user,nick,show,note,card){
     if(d&&d.state!=='cleaned'&&d.uid!==uid){hide();note.textContent='Outro administrador está testando.';return;}
     if(round===d?.run&&phase==='drawn'&&d?.state==='drawn')return;
     round=d?.run;phase=d?.state;
-    reset.hidden=!d||['cleaned','cleaning','reset_requested'].includes(phase);
+    reset.hidden=!d||['cleaned','cleaning'].includes(phase);
     reset.disabled=busy;
     hide();items=[];review(d?.gifts||[]);
     by('input-nome').value=nick;
@@ -109,8 +109,6 @@ export function startLab(user,nick,show,note,card){
     }else if(phase==='drawn'){
       by('resultado-sorteio').textContent='Zio';
       note.textContent='Sorteio concluído. Você e Zio trocarão três presentes.';show(2);
-    }else if(phase==='reset_requested'){
-      note.textContent='Reinício solicitado. Aguardando a ZioIA invalidar os presentes antigos e recolher as caixas de teste.';
     }else if(phase==='cleaning'){
       note.textContent='Recolhendo as caixas de teste. '+translateSummary(d.summary);
     }else{
