@@ -119,6 +119,15 @@ service cloud.firestore {
       allow get: if legacy in ['v551','v552','v553'] && (isAdmin() || isZio());
     }
 
+    match /natalPush2026/{uid} {
+      allow create, update: if self(uid)
+        && exists(/databases/$(database)/documents/eventos/amigo-secreto-2026/participantes/$(uid))
+        && (resource == null ? request.resource.data.keys().hasOnly(['token','updated']) : request.resource.data.diff(resource.data).affectedKeys().hasOnly(['token','updated']))
+        && request.resource.data.token is string && request.resource.data.token.size() > 30
+        && request.resource.data.token.size() < 4096 && request.resource.data.updated == request.time;
+      allow delete: if self(uid);
+    }
+
     // AMIGO SECRETO 2026
     match /eventos/amigo-secreto-2026 {
       allow get: if true;
