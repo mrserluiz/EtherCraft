@@ -71,6 +71,27 @@ export function watchIdentity(panel, uid, nick, lab=false) {
       command.className='guardian-code';
       command.textContent='/ativar '+identity.code;
       panel.append(command);
+      if(!lab){
+        const copy=document.createElement('button');
+        copy.type='button';
+        copy.className='profile-button guardian-copy';
+        copy.textContent='Copiar comando';
+        copy.onclick=async()=>{
+          try{
+            await navigator.clipboard.writeText(command.textContent);
+            copy.textContent='Copiado ✓';
+            setTimeout(()=>{copy.textContent='Copiar comando';},2500);
+          }catch{
+            const range=document.createRange();
+            range.selectNodeContents(command);
+            const selection=window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            copy.textContent='Seleção pronta para copiar';
+          }
+        };
+        panel.append(copy);
+      }
       button('Gerar novo código','issue');
       if(lab)button('Remover código de teste','reset');
       return;

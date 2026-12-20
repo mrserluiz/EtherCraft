@@ -1,4 +1,4 @@
-import {watchIdentity,watchReward} from './guardian-book.js?v=562';
+import {watchIdentity,watchReward} from './guardian-book.js?v=563';
 import { auth, db, firebaseConfigured, authPersistenceReady } from './firebase.js';
 import {
   onAuthStateChanged,
@@ -256,7 +256,9 @@ function watchMinecraftIdentity(uid) {
   const panel=document.createElement('div'),reward=document.createElement('div');
   panel.className='profile-verification';
   panel.setAttribute('aria-live','polite');
-  minecraftNameText.parentElement.after(panel,reward);
+  panel.classList.add('guardian-panel');
+  reward.className='guardian-reward';
+  document.querySelector('.profile-content').prepend(panel,reward);
   const a=watchIdentity(panel,uid,currentProfile?.minecraftNick||'');
   const b=watchReward(reward,uid);
   return ()=>{a();b();panel.remove();reward.remove();};

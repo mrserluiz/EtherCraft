@@ -69,7 +69,30 @@
 .guardian-code{display:block;user-select:all;overflow-wrap:anywhere;background:#201333;color:#ffe49b;padding:10px;border:1px solid #ebc16f;border-radius:6px;font:600 15px/1.45 monospace}
 @keyframes guardian-no{0%,70%,100%{transform:rotateY(-12deg)}16%,49%{transform:rotateY(30deg)}32%,63%{transform:rotateY(-32deg)}}
 @media(prefers-reduced-motion:reduce){.guardian-head{animation:none}}</style>
-</head>
+<style>
+.profile-page .profile-content{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:1rem}
+.profile-page .journey{margin:0}
+.profile-page .guardian-panel{min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;color:#ffe4aa}
+.guardian-panel>p{margin:0;flex-basis:100%}
+.guardian-panel .guardian-note{margin:0;width:100%;max-width:none;display:flex;align-items:center;gap:15px}
+.guardian-panel .guardian-speaker{flex-direction:column;gap:9px;padding:6px 9px;font-size:.8rem}
+.guardian-panel .guardian-talk{flex:1}
+.guardian-panel .guardian-talk:before{top:calc(50% - 12px);left:-10px;transform:rotate(-45deg)}
+.guardian-panel:has(.guardian-code){padding:1rem;background:#302443;border:1px solid #ae8854;border-radius:10px}
+.guardian-panel .guardian-code{flex:1 1 15rem;min-width:0;text-align:center}
+.guardian-panel .profile-button{width:auto;font-size:.85rem;min-height:42px}
+.guardian-panel .guardian-copy{background:#ffda96;color:#261632}
+.guardian-reward:not(:empty){padding:.75rem 1rem;color:#ffda96;background:#342346;border-radius:8px}
+.guardian-reward:empty{display:none}
+@media(max-width:760px){
+.profile-page .profile-card{grid-template-columns:minmax(0,1fr);padding:.85rem}
+.profile-page .profile-summary{padding:1.25rem .7rem;border-right:0}
+.profile-page .guardian-panel .profile-button{flex:1 1 auto}
+.guardian-panel .guardian-note{display:block}
+.guardian-panel .guardian-speaker{flex-direction:row;padding:4px 10px 14px;gap:14px}
+.guardian-panel .guardian-talk:before{top:-10px;left:23px;transform:rotate(45deg)}
+}
+</style></head>
 <body class="profile-page">
   <nav class="site-nav" aria-label="Navegação principal">
     <div class="nav-shell">
@@ -102,7 +125,7 @@
   <dialog id="avatar-dialog" class="avatar-dialog"><div class="avatar-dialog-inner"><h2>Escolher foto de perfil</h2><p class="avatar-dialog-intro">Escolha um avatar oficial do EtherCraft. Fotos personalizadas por URL não são permitidas.</p><section class="avatar-section"><h3>Avatares em pixel art</h3><div id="avatar-emoji-grid" class="avatar-grid"></div></section><section class="avatar-section"><h3>Fotos</h3><div id="avatar-photo-grid" class="avatar-grid"></div><p id="avatar-photo-empty" class="avatar-empty">As fotos oficiais em PNG serão adicionadas aqui futuramente.</p></section><button id="avatar-close" class="profile-button profile-primary avatar-close" type="button">Fechar e salvar</button></div></dialog>
   <footer class="site-footer"><div class="container footer-content"><p>&copy; 2026 EtherCraft. Todos os direitos reservados.</p></div></footer>
   <script src="../js/main.js?v=natal10" defer></script>
-  <script type="module" src="../js/profile.js?v=562"></script>
+  <script type="module" src="../js/profile.js?v=563"></script>
 <script src="../js/zio-guia.js?v=1"></script>
 </body>
 </html>
