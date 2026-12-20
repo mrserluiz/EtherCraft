@@ -57,6 +57,18 @@
       .profile-page .profile-main {padding-top:9rem}
     }
   </style>
+<style>.guardian-note{margin:16px auto 12px;max-width:32rem;text-align:left}
+.guardian-speaker{display:flex;align-items:center;gap:14px;padding:0 10px 13px;perspective:380px;color:#ffe19a}
+.guardian-head{position:relative;display:block;width:48px;height:48px;transform-style:preserve-3d;transform:rotateY(-12deg);animation:guardian-no 1.65s ease-in-out 2}
+.guardian-head i{position:absolute;inset:0;background-image:url(data:image/png;base64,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);background-size:384px 384px;background-position:-48px -48px;image-rendering:pixelated;backface-visibility:hidden;transform:translateZ(24px)}
+.guardian-head i:nth-child(2){transform:rotateY(90deg) translateZ(24px);background-position:-96px -48px;filter:brightness(.82)}
+.guardian-head i:nth-child(3){transform:rotateY(-90deg) translateZ(24px);background-position:0 -48px;filter:brightness(.82)}
+.guardian-head i:nth-child(4){background-position:-240px -48px;transform:translateZ(25px) scale(1.07)}
+.guardian-note .guardian-talk{position:relative;background:#fff3d6;color:#351a45!important;border:3px solid #281235;border-radius:12px;box-shadow:inset 0 -4px #e5cb9c,0 3px #1d1129;margin:0;padding:13px 14px 16px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.guardian-talk:before{content:'';position:absolute;left:23px;top:-10px;width:14px;height:14px;background:#fff3d6;border-top:3px solid #281235;border-left:3px solid #281235;transform:rotate(45deg)}
+.guardian-code{display:block;user-select:all;overflow-wrap:anywhere;background:#201333;color:#ffe49b;padding:10px;border:1px solid #ebc16f;border-radius:6px;font:600 15px/1.45 monospace}
+@keyframes guardian-no{0%,70%,100%{transform:rotateY(-12deg)}16%,49%{transform:rotateY(30deg)}32%,63%{transform:rotateY(-32deg)}}
+@media(prefers-reduced-motion:reduce){.guardian-head{animation:none}}</style>
 </head>
 <body class="profile-page">
   <nav class="site-nav" aria-label="Navegação principal">
@@ -90,7 +102,7 @@
   <dialog id="avatar-dialog" class="avatar-dialog"><div class="avatar-dialog-inner"><h2>Escolher foto de perfil</h2><p class="avatar-dialog-intro">Escolha um avatar oficial do EtherCraft. Fotos personalizadas por URL não são permitidas.</p><section class="avatar-section"><h3>Avatares em pixel art</h3><div id="avatar-emoji-grid" class="avatar-grid"></div></section><section class="avatar-section"><h3>Fotos</h3><div id="avatar-photo-grid" class="avatar-grid"></div><p id="avatar-photo-empty" class="avatar-empty">As fotos oficiais em PNG serão adicionadas aqui futuramente.</p></section><button id="avatar-close" class="profile-button profile-primary avatar-close" type="button">Fechar e salvar</button></div></dialog>
   <footer class="site-footer"><div class="container footer-content"><p>&copy; 2026 EtherCraft. Todos os direitos reservados.</p></div></footer>
   <script src="../js/main.js?v=natal10" defer></script>
-  <script type="module" src="../js/profile.js?v=561"></script>
+  <script type="module" src="../js/profile.js?v=562"></script>
 <script src="../js/zio-guia.js?v=1"></script>
 </body>
 </html>

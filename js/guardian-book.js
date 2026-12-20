@@ -1,7 +1,7 @@
 import {auth,db} from './firebase.js';
 import {doc,onSnapshot,setDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
 
-const unknown = 'Não vejo este nome no registro de aventureiros. Se você ainda não entrou nas terras Etherias, venha nos visitar e vamos registrar seu nome no Livro Guardião, e vamos te dar um código único para poder receber recompensas do nosso portal.';
+const unknown = 'Ainda não encontrei seu nome no Livro Guardião. Entre em EtherCraft e faça login com o nick do perfil. Assim que seu nome for registrado, o código aparecerá aqui.';
 const phases = {
   RESERVED:'Reservado', TREE:'Na árvore', CARRIED:'Caixa retirada', HOME:'Caixa colocada',
   QUEUED:'Entrega pendente · libere espaço e abra um baú', DELIVERED:'Equipamento entregue',
@@ -16,6 +16,16 @@ export function watchIdentity(panel, uid, nick, lab=false) {
   let identity,request,ready=false,loaded=false,stopped=false,failed=false,sending=false,auto=!lab;
   function line(text) {
     const p=document.createElement('p');
+    if(!lab && text===unknown){
+      const note=document.createElement('aside');
+      note.className='guardian-note';
+      note.innerHTML='<div class="guardian-speaker"><span class="guardian-head" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong>ZIO</strong></div>';
+      p.className='guardian-talk';
+      p.textContent=text;
+      note.append(p);
+      panel.append(note);
+      return;
+    }
     p.textContent=text;
     panel.append(p);
   }
@@ -56,8 +66,11 @@ export function watchIdentity(panel, uid, nick, lab=false) {
     }
     if(!nick){line('Informe o nome do Minecraft no seu perfil.');return;}
     if(identity?.nick===nick&&identity.state==='pending'){
-      line('Seu código precisa ser ativado em EtherCraft — '+identity.code);
-      line('No jogo, use /ativar '+identity.code+'. Use somente o código da sua própria conta.');
+      line('Seu código precisa ser ativado em EtherCraft. Use no jogo');
+      const command=document.createElement('code');
+      command.className='guardian-code';
+      command.textContent='/ativar '+identity.code;
+      panel.append(command);
       button('Gerar novo código','issue');
       if(lab)button('Remover código de teste','reset');
       return;

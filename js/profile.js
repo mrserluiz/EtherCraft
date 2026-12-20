@@ -1,4 +1,4 @@
-import {watchIdentity,watchReward} from './guardian-book.js?v=561';
+import {watchIdentity,watchReward} from './guardian-book.js?v=562';
 import { auth, db, firebaseConfigured, authPersistenceReady } from './firebase.js';
 import {
   onAuthStateChanged,
