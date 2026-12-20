@@ -122,8 +122,8 @@ service cloud.firestore {
     // AMIGO SECRETO 2026
     match /eventos/amigo-secreto-2026 {
       allow get: if true;
-      function inTime() { return request.time < timestamp.date(2026,12,25) + duration.value(176,'m'); }
-      function drawTime() { return request.time >= timestamp.date(2026,12,25) + duration.value(3,'h'); }
+      function inTime() { return request.time < timestamp.date(2026,12,25) + duration.value(175,'m'); }
+      function drawTime() { return !inTime(); }
       function incrementOnly() {
         let path = /databases/$(database)/documents/eventos/amigo-secreto-2026/participantes/$(request.auth.uid);
         return inTime() && resource.data.ativo && resource.data.fase == 'inscricoes'
@@ -132,7 +132,10 @@ service cloud.firestore {
           && request.resource.data.total <= 499 && !exists(path) && existsAfter(path);
       }
       allow create: if isAdmin() && !request.resource.data.get('sorteado',false);
-      allow update: if (isSignedIn() && incrementOnly()) || (isAdmin()
+      allow update: if (isZio() && drawTime() && resource.data.ativo && resource.data.total >= 4
+        && resource.data.fase in ['inscricoes','sorteio'] && !resource.data.get('sorteado',false)
+        && request.resource.data.sorteado == true && request.resource.data.fase == 'presentes'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sorteado','fase'])) || (isSignedIn() && incrementOnly()) || (isAdmin()
         && (!request.resource.data.get('sorteado',false) || (drawTime() && request.resource.data.total >= 4))
         && (!resource.data.get('sorteado',false) || request.resource.data.sorteado));
 
@@ -155,11 +158,12 @@ service cloud.firestore {
           && request.resource.data.nick == get(/databases/$(database)/documents/usuarios/$(uid)).data.minecraftNick
           && request.resource.data.finalizado == false
           && request.resource.data.inscritoEm == request.time;
-        allow update: if (isAdmin() && drawTime() && evento().total >= 4 && evento().fase == 'sorteio'
-          && !evento().get('sorteado',false) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sorteadoUid','sorteadoNick'])
+        allow update: if ((isZio() || isAdmin()) && drawTime() && evento().ativo && evento().total >= 4 && evento().fase in ['inscricoes','sorteio']
+          && request.resource.data.sorteadoUid is string && request.resource.data.sorteadoUid != uid
+          && !evento().get('sorteado',false) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sorteadoUid','sorteadoNick','reservaNatal'])
           && getAfter(/databases/$(database)/documents/eventos/amigo-secreto-2026).data.sorteado) || (
-          dono() && inTime() && evento().ativo == true && evento().fase == 'inscricoes'
-          && evento().total >= 4 && !evento().get('sorteado',false)
+          dono() && drawTime() && request.time < timestamp.date(2026,12,25) + duration.value(3,'h')
+          && evento().ativo && evento().fase == 'presentes' && evento().sorteado && resource.data.sorteadoUid is string
           && resource.data.finalizado == false
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['escolha','item','mensagem','finalizado'])
           && request.resource.data.finalizado == true
@@ -167,7 +171,7 @@ service cloud.firestore {
           && request.resource.data.item is string
           && request.resource.data.item.size() > 0 && request.resource.data.item.size() <= 64
           && request.resource.data.mensagem is string
-          && request.resource.data.mensagem.size() > 0 && request.resource.data.mensagem.size() <= 500
+          && request.resource.data.mensagem.size() > 0 && request.resource.data.mensagem.size() <= 120
         );
       }
     }
