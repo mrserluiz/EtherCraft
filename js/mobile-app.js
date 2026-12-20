@@ -36,7 +36,7 @@
  const host=document.createElement('div');host.style.textAlign='center';document.querySelector('.back-link').before(host);
  const status=document.createElement('p');
  status.setAttribute('role','status');
- let token='',uid='',ref,fs;
+ let ref,fs;
  const notify=button(host,'Avisar quando meu par estiver disponível',async()=>{
    notify.disabled=true;
    try{
@@ -45,33 +45,32 @@
      if(!reg)throw Error('Reabra o site para concluir a instalação.');
      const {app,auth,authPersistenceReady,db}=await import('./firebase.js');
      await authPersistenceReady;await auth.authStateReady();
-     if(!auth.currentUser)throw Error('Entre com a conta inscrita no evento.');
-     uid=auth.currentUser.uid;
+     if(!auth.currentUser){status.textContent='Entre com a conta inscrita no evento.';return;}
+     const uid=auth.currentUser.uid;
      const m=await import('https://www.gstatic.com/firebasejs/12.18.0/firebase-messaging.js');
      if(!await m.isSupported())throw Error('Este navegador não oferece suporte a avisos push.');
-     token=await m.getToken(m.getMessaging(app),{serviceWorkerRegistration:reg,vapidKey:'BExKvXVV9NgB4wWsXTMVq8fgEorchs2V-G8U2Z8flhLyEh-d4oarvvIF_LarT30mBtRCvNvtEbkOD6dGF17guEY'});
+     const token=await m.getToken(m.getMessaging(app),{serviceWorkerRegistration:reg,vapidKey:'BExKvXVV9NgB4wWsXTMVq8fgEorchs2V-G8U2Z8flhLyEh-d4oarvvIF_LarT30mBtRCvNvtEbkOD6dGF17guEY'});
      if(!token || auth.currentUser?.uid!==uid)throw Error('Tente novamente com a conta inscrita.');
-     copy.hidden=false;
+
      fs=await import('https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js');
      ref=fs.doc(db,'natalPush2026',uid);
      await fs.setDoc(ref,{token,updated:fs.serverTimestamp()},{merge:true});
      notify.hidden=true;off.hidden=false;
      status.textContent='Celular cadastrado. O envio automático está em validação.';
-   }catch(e){status.textContent=token?'Celular pronto para teste manual. Cadastro automático indisponível.':e.code?'Não foi possível cadastrar. Confira a permissão e a conexão.':e.message;}
+   }catch{
+     status.textContent=Notification.permission==='denied'?'Permita notificações nas configurações do navegador.':'Não foi possível cadastrar. Confira se você está inscrito e tente novamente.';
+   }
    finally{notify.disabled=false;}
- });
- const copy=button(host,'Copiar token de teste',async()=>{
-   try{await navigator.clipboard.writeText(token);status.textContent='Cole o token somente no console do Firebase. Não compartilhe.'}catch{status.textContent='Permita copiar no navegador.'}
  });
  const off=button(host,'Desativar avisos',async()=>{
    try{
     const m=await import('https://www.gstatic.com/firebasejs/12.18.0/firebase-messaging.js');
     const {app}=await import('./firebase.js');
     await m.deleteToken(m.getMessaging(app));await fs.deleteDoc(ref);
-    token='';off.hidden=copy.hidden=true;notify.hidden=false;status.textContent='Avisos desativados.';
+    off.hidden=true;notify.hidden=false;status.textContent='Avisos desativados.';
    }catch{status.textContent='Confira a permissão de notificações do navegador.'}
  });
- off.hidden=copy.hidden=true;host.append(status);
+ off.hidden=true;host.append(status);
  addEventListener('ether-alert',async e=>{
    if(Notification.permission!=='granted')return;
    const reg=await registration;
