@@ -83,7 +83,7 @@ service cloud.firestore {
         return isAdmin() && self(resource.data.uid)
           && resource.data.state in ['registered','drawn','pending','delivered','closed']
           && d.diff(resource.data).affectedKeys().hasOnly(['state'])
-          && d.state == 'reset_requested';
+          && d.state == 'cleaning';
       }
       allow get: if isAdmin() || isZio();
       allow create: if register();
