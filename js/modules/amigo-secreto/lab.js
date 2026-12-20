@@ -16,6 +16,12 @@ export function startLab(user,nick,show,note,card){
   const stopLink=watchIdentity(panel.querySelector('div'),uid,nick,true);
   const list=panel.querySelector('ol');
   const buttons=[...document.querySelectorAll('.choice')];
+  const reset=document.createElement('button');
+  reset.type='button';
+  reset.textContent='Reiniciar laboratório';
+  reset.hidden=true;
+  reset.style.cssText='margin-top:12px;border-color:#e7ba8c;background:#59304b;color:#fff4df';
+  panel.append(reset);
   const confirm=by('btn-confirmar');
   const register=by('btn-nome');
   function defaults(){
@@ -76,6 +82,14 @@ export function startLab(user,nick,show,note,card){
       tx.update(lab,{state:'pending',gifts});
     });
   };
+  reset.onclick=()=>{
+    if(!round||!['closed','pending','delivered','drawn','registered'].includes(phase))return;
+    if(!window.confirm('Reiniciar TODO o laboratório? Os presentes de teste serão invalidados e recolhidos pelo servidor. O evento oficial e seu vínculo de teste serão preservados.'))return;
+    void save((tx,d)=>{
+      if(d?.uid!==uid||d.run!==round||d.state!==phase)throw Error('Rodada alterada.');
+      tx.update(lab,{state:'reset_requested'});
+    });
+  };
   hide();
   const stop=onSnapshot(lab,{includeMetadataChanges:true},snap=>{
     if(stopped||snap.metadata.hasPendingWrites||snap.metadata.fromCache)return;
@@ -84,6 +98,8 @@ export function startLab(user,nick,show,note,card){
     if(d&&d.state!=='cleaned'&&d.uid!==uid){hide();note.textContent='Outro administrador está testando.';return;}
     if(round===d?.run&&phase==='drawn'&&d?.state==='drawn')return;
     round=d?.run;phase=d?.state;
+    reset.hidden=!d||['cleaned','cleaning','reset_requested'].includes(phase);
+    reset.disabled=busy;
     hide();items=[];review(d?.gifts||[]);
     by('input-nome').value=nick;
     if(!d||phase==='cleaned'){
@@ -93,6 +109,8 @@ export function startLab(user,nick,show,note,card){
     }else if(phase==='drawn'){
       by('resultado-sorteio').textContent='Zio';
       note.textContent='Sorteio concluído. Você e Zio trocarão três presentes.';show(2);
+    }else if(phase==='reset_requested'){
+      note.textContent='Reinício solicitado. Aguardando a ZioIA invalidar os presentes antigos e recolher as caixas de teste.';
     }else if(phase==='cleaning'){
       note.textContent='Recolhendo as caixas de teste. '+translateSummary(d.summary);
     }else{
