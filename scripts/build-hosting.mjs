@@ -9,7 +9,7 @@ for(const path of paths){
  if(!lstatSync(path).isFile()||path.split('/').some(p=>p.startsWith('.')))continue;
  let data=readFileSync(path);
  if(/\.(html|css|js|mjs|json|webmanifest|xml|txt)$/i.test(path)){
-   data=data.toString().replaceAll('https://mrserluiz.github.io/EtherCraft/','https://ethercraft.web.app/').replaceAll('/EtherCraft/','/');
+   data=data.toString().replaceAll('https://mrserluiz.github.io/EtherCraft/','https://ethercraftmc.web.app/').replaceAll('/EtherCraft/','/');
  }
  mkdirSync(dirname(out+'/'+path),{recursive:true});
  writeFileSync(out+'/'+path,data);

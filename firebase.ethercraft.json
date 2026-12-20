@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "ethercraft",
+    "site": "ethercraftmc",
     "public": "dist-ethercraft",
     "ignore": [
       "**/.*",
