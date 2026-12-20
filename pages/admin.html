@@ -73,13 +73,23 @@
       <div id="admin-message" class="admin-message" role="status" aria-live="polite">Verificando permissão administrativa...</div>
 
       <div id="admin-sections" hidden role="group" aria-label="Seções administrativas">
-        <button type="button" aria-controls="gestao" aria-pressed="true">Usuários e Zio</button>
-        <button type="button" aria-controls="amigo-admin" aria-pressed="false">Amigo Secreto</button>
+        <button type="button" aria-controls="gestao" aria-pressed="true">Usuários</button>
         <button type="button" aria-controls="ziolabs" aria-pressed="false">ZioLabs</button>
-        <button type="button" aria-controls="event-editor" aria-pressed="false">Eventos</button><button type="button" aria-controls="festas" aria-pressed="false">Decorações festivas</button>
+        <button type="button" aria-controls="eventos-area" aria-pressed="false">Eventos</button><button type="button" aria-controls="festas" aria-pressed="false">Decorações festivas</button>
       </div>
-      <section id="ziolabs" class="admin-card" hidden><h2>ZioLabs</h2><p>Laboratórios administrativos isolados dos eventos oficiais.</p><div style="padding:1rem;border:1px solid #9c83bd;border-radius:.7rem;margin-top:1rem"><h3>Eventos / Natal2026AmigoSecreto</h3><p>Rodada de homologação da ZioIA. Presentes e reinício de teste não alteram o evento oficial.</p><a class="admin-back" href="../admin/ZioLabs/Eventos-Natal2026AmigoSecreto/index.html">Abrir laboratório de Natal 2026</a></div></section>
-      <section id="event-editor" class="admin-card" hidden><h2>Gerenciar eventos e artigos</h2><p>Use &amp;k e &amp;r no título. As datas são informativas; a categoria controla a divulgação. O Amigo Secreto segue seu painel próprio.</p><div style="display:grid;gap:12px;margin:16px 0"><label>Evento <select data-event></select></label><label>Título<input data-field="titulo" type="text" maxlength="160"></label><label>Ícone (emoji ou símbolo)<input data-field="icone" type="text" maxlength="16"></label><label>Arquivo do banner na pasta banners/<input data-field="banner" type="text" maxlength="120"></label><label>Início<input data-field="inicio" type="date" ></label><label>Encerramento<input data-field="fim" type="date" ></label><label>Categoria<select data-field="categoria"><option value="automatico">Automático — Amigo Secreto</option><option value="breve">Em breve</option><option value="disponiveis">Disponíveis</option><option value="anteriores">Anteriores</option></select></label><label>Artigo completo<textarea data-field="texto" maxlength="12000" rows="10"></textarea></label><div data-preview><h3></h3><img hidden style="width:100%;aspect-ratio:3/1;object-fit:cover" alt=""><p style="white-space:pre-wrap"></p></div><button class="btn btn-primary" data-save disabled>Publicar evento</button><p data-status role="status"></p></div></section><section id="festas" class="admin-card" hidden>
+      <section id="ziolabs" class="admin-card" hidden><h2>ZioLabs</h2><p>Laboratórios administrativos isolados dos eventos oficiais.</p><div style="padding:1rem;border:1px solid #9c83bd;border-radius:.7rem;margin-top:1rem"><h3>Eventos / Natal2026AmigoSecreto</h3><p>Rodada de homologação da ZioIA. Presentes e reinício de teste não alteram o evento oficial.</p><a class="admin-back" href="../admin/ZioLabs/Eventos-Natal2026AmigoSecreto/index.html">Abrir laboratório de Natal 2026</a></div>
+      <section id="zio-admin" class="admin-card" hidden style="margin-top:1rem">
+        <h2>Biblioteca da Zio</h2>
+        <p>Importação reservada a administradores.</p>
+        <p><a href="../docs/zio/modelo-dialogos.md" download>Baixar modelo Markdown</a></p>
+        <label>Arquivo Markdown <input type="file" accept=".md,text/markdown"></label>
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto"></pre>
+        <button type="button" disabled>Importar diálogos</button>
+        <p data-zio-status role="status" aria-live="polite"></p>
+      </section></section>
+      <section id="eventos-area" hidden>
+      <div class="admin-card" style="margin-bottom:1rem"><h2>Eventos</h2><p>Gerencie cada evento em sua própria área, sem misturar os laboratórios de testes.</p><div id="eventos-subtabs" role="group" aria-label="Áreas de eventos" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem"><button type="button" data-event-section="event-editor" aria-pressed="true">Gerenciar eventos e artigos</button><button type="button" data-event-section="amigo-admin" aria-pressed="false">Amigo Secreto 2026</button></div></div>
+      <section id="event-editor" class="admin-card" hidden><h2>Gerenciar eventos e artigos</h2><p>Use &amp;k e &amp;r no título. As datas são informativas; a categoria controla a divulgação. O Amigo Secreto segue seu painel próprio.</p><div style="display:grid;gap:12px;margin:16px 0"><label>Evento <select data-event></select></label><label>Título<input data-field="titulo" type="text" maxlength="160"></label><label>Ícone (emoji ou símbolo)<input data-field="icone" type="text" maxlength="16"></label><label>Arquivo do banner na pasta banners/<input data-field="banner" type="text" maxlength="120"></label><label>Início<input data-field="inicio" type="date" ></label><label>Encerramento<input data-field="fim" type="date" ></label><label>Categoria<select data-field="categoria"><option value="automatico">Automático — Amigo Secreto</option><option value="breve">Em breve</option><option value="disponiveis">Disponíveis</option><option value="anteriores">Anteriores</option></select></label><label>Artigo completo<textarea data-field="texto" maxlength="12000" rows="10"></textarea></label><div data-preview><h3></h3><img hidden style="width:100%;aspect-ratio:3/1;object-fit:cover" alt=""><p style="white-space:pre-wrap"></p></div><button class="btn btn-primary" data-save disabled>Publicar evento</button><p data-status role="status"></p></div></section></div><section id="festas" class="admin-card" hidden>
         <h2>Natal</h2>
         <p>Esta escolha vale para todo o site. O modo automático exibe a decoração de 1º de dezembro de 2026 a 6 de janeiro de 2027, no horário de Brasília.</p>
         <div role="group" aria-label="Decoração de Natal">
@@ -121,15 +131,7 @@
         </div>
       </section>
 
-      <section id="zio-admin" class="admin-card" hidden style="margin-top:1rem">
-        <h2>Biblioteca da Zio</h2>
-        <p>Importação reservada a administradores.</p>
-        <p><a href="../docs/zio/modelo-dialogos.md" download>Baixar modelo Markdown</a></p>
-        <label>Arquivo Markdown <input type="file" accept=".md,text/markdown"></label>
-        <pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto"></pre>
-        <button type="button" disabled>Importar diálogos</button>
-        <p data-zio-status role="status" aria-live="polite"></p>
-      </section>
+
       </div>
       <a class="admin-back" href="perfil.html">← Voltar ao perfil</a>
     </div>
