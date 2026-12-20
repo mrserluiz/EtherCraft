@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ZioLabs / Eventos-Natal2026AmigoSecreto</title><style>body{font:16px system-ui;background:#201337;color:#fff4df;max-width:680px;margin:12vh auto;padding:24px}a{color:#f9db90}</style></head><body><h1>ZioLabs</h1><h2>Eventos / Natal2026AmigoSecreto</h2><p id="status">Verificando acesso administrativo…</p><p><a href="../../../pages/admin.html#ziolabs">Voltar à Área Administrativa</a></p><script type="module">
+import {auth,db,authPersistenceReady} from '../../../js/firebase.js';
+import {onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js';
+import {doc,getDocFromServer} from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
+const status=document.getElementById('status');
+await authPersistenceReady;
+onAuthStateChanged(auth,async user=>{
+  if(!user){status.textContent='Entre na sua conta para acessar o laboratório.';return;}
+  try{
+    const p=await getDocFromServer(doc(db,'usuarios',user.uid));
+    if(auth.currentUser?.uid!==user.uid)return;
+    if(p.data()?.role!=='admin'){status.textContent='Acesso exclusivo da administração.';return;}
+    location.replace('../../../js/modules/amigo-secreto/index.html?lab=56');
+  }catch(e){status.textContent='Não foi possível verificar o acesso administrativo: '+(e.code||e.message);}
+});
+</script></body></html>
