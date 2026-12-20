@@ -34,12 +34,93 @@ function roleLabel(role) {
   return role === 'admin' ? 'Admin' : 'Player';
 }
 
+const playerDialog = document.createElement('dialog');
+playerDialog.setAttribute('aria-labelledby','player-heading');
+playerDialog.innerHTML = `
+  <style>
+    #player-view{margin:auto;width:min(92vw,30rem);max-height:82dvh;overflow:auto;box-sizing:border-box;background:linear-gradient(145deg,#352050,#151028);color:#fff7ff;border:2px solid #d6af70;border-radius:18px;padding:1.25rem;overflow-wrap:anywhere}
+    #player-view::backdrop{background:#09051ccc}
+    #player-view h2{color:#ffe09b;margin:.65rem 0}
+    #player-view dt{color:#d4b6fd;font-size:.9em;margin-top:.85rem}
+    #player-view dd{margin:.2rem 0 0}
+    #player-view button,.view-player,#player-search{font:inherit;color:#fff;background:#442969;border:1px solid #bc94e7;border-radius:9px;padding:.55rem .75rem}
+    #player-view button,.view-player{cursor:pointer}
+    .view-player{display:block;margin-top:.4rem;font-size:.85em;white-space:nowrap}
+    .view-player:hover,#player-view button:hover{background:#673c93}
+    #player-search{width:100%;box-sizing:border-box;margin:.75rem 0;background:#17102c}
+    #player-search::placeholder{color:#d2c6e6}
+  </style>
+  <form method="dialog" style="text-align:right"><button>Fechar</button></form>
+  <h2 id="player-heading"></h2><dl></dl>`;
+playerDialog.id='player-view';
+document.body.append(playerDialog);
+const details=playerDialog.querySelector('dl');
+playerDialog.addEventListener('close',()=>{details.replaceChildren();playerDialog.querySelector('h2').textContent=''});
+const search=document.createElement('input');
+search.id='player-search';
+search.type='search';
+search.placeholder='Buscar por nick ou nome';
+search.setAttribute('aria-label',search.placeholder);
+usersCard.querySelector('table').parentElement.before(search);
+const normalizeName=value=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function filterPlayers(){
+  const term=normalizeName(search.value.trim());
+  let count=0;
+  for(const row of usersBody.rows){
+    row.hidden=!row.dataset.search.includes(term);
+    if(!row.hidden) count++;
+  }
+  userCount.textContent=count+(count===1?' usuário':' usuários');
+  usersEmpty.hidden=count>0;
+  usersEmpty.textContent=term?'Nenhum jogador encontrado.':'Nenhum usuário cadastrado.';
+}
+search.addEventListener('input',filterPlayers);
+
+async function viewPlayer(player){
+  const admin=auth.currentUser;
+  if(!admin || usersCard.hidden)return;
+  details.replaceChildren();
+  playerDialog.querySelector('h2').textContent=player.minecraftNick || player.nome || 'Jogador';
+  function field(label,value){
+    const dt=document.createElement('dt'),dd=document.createElement('dd');
+    dt.textContent=label;
+    dd.textContent=value || 'Não informado';
+    details.append(dt,dd);
+    return dd;
+  }
+  field('Nome',player.nome);
+  field('Minecraft',player.minecraftNick);
+  field('Função',roleLabel(player.role));
+  const xp=field('Experiência','Consultando…');
+  field('Cadastro',player.criadoEm?.toDate?.().toLocaleDateString('pt-BR'));
+  field('Discord',player.discordId);
+  const favorites=Array.isArray(player.favoritos)?player.favoritos:[];
+  field('Favoritos ('+favorites.length+')',favorites.map(item=>item?.title || 'Página do EtherCraft').join(' · ') || 'Nenhum favorito');
+  playerDialog.showModal();
+  try{
+    const data=(await getDocFromServer(doc(db,'minecraftProgress',player.id))).data();
+    if(auth.currentUser?.uid!==admin.uid || !xp.isConnected)return;
+    xp.textContent=Number.isSafeInteger(data?.level) && data.level>=0 && Number.isFinite(data.progress) && data.progress>=0 && data.progress<=1
+      ? 'Nível '+data.level+' · '+Math.floor(data.progress*100)+'% até o próximo nível'
+      : 'Aguardando sincronização';
+  }catch{xp.textContent='XP indisponível para consulta'}
+}
+
 function addUserRow(userData) {
   const row = document.createElement('tr');
 
   const minecraftCell = document.createElement('td');
   minecraftCell.className = 'minecraft-cell';
   minecraftCell.textContent = userData.minecraftNick || '—';
+
+  row.dataset.search=normalizeName([userData.minecraftNick,userData.nome].join(' '));
+  const view=document.createElement('button');
+  view.type='button';
+  view.className='view-player';
+  view.textContent='Ver perfil';
+  view.setAttribute('aria-label','Ver perfil de '+(userData.minecraftNick || userData.nome || 'jogador'));
+  view.onclick=()=>viewPlayer(userData);
+  minecraftCell.append(view);
 
   const nameCell = document.createElement('td');
   nameCell.textContent = userData.nome || 'Jogador';
@@ -55,25 +136,16 @@ function addUserRow(userData) {
   usersBody.appendChild(row);
 }
 
-async function loadUsers() {
+async function loadUsers(user) {
+  const snapshot=await getDocs(collection(db,'usuarios'));
+  if(auth.currentUser?.uid!==user.uid)return;
   usersBody.replaceChildren();
-
-  let snapshot;
-  try {
-    snapshot = await getDocs(query(collection(db, 'usuarios'), orderBy('minecraftNick')));
-  } catch (_) {
-    // Perfis antigos podem não ter o campo minecraftNick; nesse caso carregamos sem ordenação.
-    snapshot = await getDocs(collection(db, 'usuarios'));
-  }
-
   const users = snapshot.docs
-    .map(userDoc => ({ id: userDoc.id, ...userDoc.data() }))
+    .map(userDoc => ({ ...userDoc.data(), id: userDoc.id }))
     .sort((a, b) => String(a.minecraftNick || '').localeCompare(String(b.minecraftNick || ''), 'pt-BR', { sensitivity: 'base' }));
 
-  userCount.textContent = `${users.length} ${users.length === 1 ? 'usuário' : 'usuários'}`;
-  usersEmpty.hidden = users.length > 0;
-
   users.forEach(addUserRow);
+  filterPlayers();
   usersCard.hidden = false;
 }
 
@@ -130,7 +202,7 @@ function openFestive(user){
 }
 
 async function verifyAdmin(user) {
-  const profileSnapshot = await getDoc(doc(db, 'usuarios', user.uid));
+  const profileSnapshot = await getDocFromServer(doc(db, 'usuarios', user.uid));
   if (!profileSnapshot.exists()) return false;
   return profileSnapshot.data()?.role === 'admin';
 }
@@ -145,6 +217,8 @@ if (!firebaseConfigured || !auth || !db) {
     stopAmigo();
     stopEvents();
     closeZio();
+    playerDialog.close();
+    search.value='';
     usersCard.hidden = true;
     usersBody.replaceChildren();
     if (!user) {
@@ -162,7 +236,7 @@ if (!firebaseConfigured || !auth || !db) {
       openFestive(user);
       stopEvents=openEventEditor(user);
       stopAmigo=await adminPanel(user,document.getElementById('amigo-admin'));
-      await loadUsers();
+      await loadUsers(user);
       hideMessage();
       try { await openZio(user); } catch (error) { showMessage('Biblioteca da Zio indisponível: '+(error?.code || error?.message || 'erro'), 'error'); }
     } catch (error) {
