@@ -94,12 +94,20 @@ function openFestive(user){
     }
   }
   function select(id){
-    document.getElementById('event-editor').hidden=id!=='event-editor';regular.hidden=id!=='gestao';festive.hidden=id!=='festas';document.getElementById('amigo-admin').hidden=id!=='amigo-admin';document.getElementById('ziolabs').hidden=id!=='ziolabs';
+    document.getElementById('eventos-area').hidden=id!=='eventos-area';regular.hidden=id!=='gestao';festive.hidden=id!=='festas';document.getElementById('ziolabs').hidden=id!=='ziolabs';
     for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.getAttribute('aria-controls')===id));
   }
+  const eventTabs=[...document.querySelectorAll('#eventos-subtabs [data-event-section]')];
+  function selectEvent(id){
+    for(const target of ['event-editor','amigo-admin'])document.getElementById(target).hidden=target!==id;
+    for(const b of eventTabs)b.setAttribute('aria-pressed',String(b.dataset.eventSection===id));
+  }
+  for(const b of eventTabs)b.onclick=()=>selectEvent(b.dataset.eventSection);
+  selectEvent('event-editor');
   for(const b of tabs.children)b.onclick=()=>select(b.getAttribute('aria-controls'));
   tabs.hidden=false;
-  select(location.hash==='#event-editor'?'event-editor':location.hash==='#festas'?'festas':location.hash==='#ziolabs'?'ziolabs':'gestao');
+  select(location.hash==='#event-editor'||location.hash==='#amigo-admin'?'eventos-area':location.hash==='#festas'?'festas':location.hash==='#ziolabs'?'ziolabs':'gestao');
+  if(location.hash==='#amigo-admin')selectEvent('amigo-admin');
   update();
   const unsubscribe=onSnapshot(ref,{includeMetadataChanges:true},snap=>{
     if(closed||snap.metadata.hasPendingWrites)return;
