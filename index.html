@@ -141,6 +141,28 @@
         font-size:clamp(13px,3.85vw,16px);
       }
     }
+    .ether-socials {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 1vw, 14px);
+      height: 0;
+    }
+    .ether-socials a {
+      display: block;
+      width: clamp(48px, 5vw, 72px);
+      border-radius: 14%;
+      filter: drop-shadow(4px 5px 0 #10062299);
+    }
+    .ether-socials img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+    .ether-socials a:focus-visible { outline: 3px solid #ffe292; outline-offset: 4px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .ether-socials a { transition: transform .15s ease; }
+      .ether-socials a:hover { transform: translateY(-3px); }
+      .ether-socials a:active { transform: translateY(2px); }
+    }
   </style>
 <script defer src="js/mobile-app.js"></script></head>
 <body>
@@ -227,6 +249,13 @@
         </div>
       </div>
     </section>
+
+    <div class="ether-socials" role="group" aria-label="Redes sociais">
+      <a href="https://discord.gg/mU53eBZKyd" target="_blank" rel="noopener noreferrer" title="Discord"><img alt="Discord" width="32" height="32" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACEUExURS40ci40c1dl0mh++Gl/92t+/2iC85qv/tTc6dDb/9Hd/9ra/Njc99fb/9ra/tTd/9fc/9jc/9Tf/djd/dne/tvg/fD5//j4+vj5//X8///4/v35//r7/fz7+fz6//n8//389/z7///6/v37//3+8Pn///7/8//9///+////+v///QAAAGTfbZoAAAAsdFJOU/////////////////////////////////////////////////////////8Ax9YJjAAAAAlwSFlzAAAOwwAADsMBx2+oZAAAABZ0RVh0U29mdHdhcmUAUGFpbnQuTkVUIDUuMm6KpikAAACwZVhJZklJKgAIAAAABQAaAQUAAQAAAEoAAAAbAQUAAQAAAFIAAAAoAQMAAQAAAAIAAAAxAQIADgAAAFoAAABphwQAAQAAAGgAAAAAAAAAYAAAAAEAAABgAAAAAQAAAFBhaW50Lk5FVCA1LjIAAwAAkAcABAAAADAyMzABoAMAAQAAAAEAAAAFoAQAAQAAAJIAAAAAAAAAAgABAAIABAAAAFI5OAACAAcABAAAADAxMDAAAAAAkQUDaAAAAL1JREFUOE/Nk9kSwiAMRWvUoOJS6r4vqFX5//8zAaZ2tdO3nukAN/fQNwJjgj9QWyswogJbMj4XqKmZtglar7Za825xw6zwfL/2QmwOn/hUJpwvd3f3eoyLf+Dixotjt344JSPkSQTERABQCsAHIRCzgpROkNLGJkIfh2E4ncqxSoOEF7o9yhM1d4VSy8GC1pSACACjKJrRRlgJIC+4aZVAcPU7+WMjoZTWCNWKr2sEfp4d+gibE+yg9nUb8wULECR0UPF9fgAAAABJRU5ErkJggg=="></a>
+      <a href="https://chat.whatsapp.com/Lde65QvxUOU0pjY6Mk7fLk" target="_blank" rel="noopener noreferrer" title="WhatsApp"><img alt="WhatsApp" width="32" height="32" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAnUExURQBWAhl5Iil1ND1rOit3LSx8MyahNy6mOi+oPieyNTnNVf///wAAADWEgLwAAAANdFJOU////////////////wA96CKGAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAFnRFWHRTb2Z0d2FyZQBQYWludC5ORVQgNS4yboqmKQAAALBlWElmSUkqAAgAAAAFABoBBQABAAAASgAAABsBBQABAAAAUgAAACgBAwABAAAAAgAAADEBAgAOAAAAWgAAAGmHBAABAAAAaAAAAAAAAABgAAAAAQAAAGAAAAABAAAAUGFpbnQuTkVUIDUuMgADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAkgAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAACRBQNoAAAAj0lEQVQ4T6WT2xLCIAxEa9SYCv//veaypXZkhLTngSG7Z8gTS63LH7QdCobI+5eXiJdGV1ibgLoc8AjKUPC7hdJoSkr4ivXtM0Ks8UE5K/jVSQnMCGLFdmrIPCsopTA/7lYaMStH4fZE3xcsIhCTkhBC2SHyMC1gg4IwKbR4Z07o5IBoTjClD+qBcPF31/oBQ34YquHfqvIAAAAASUVORK5CYII="></a>
+      <a href="https://www.tiktok.com/@ethercraft.oficial?_r=1&amp;_t=ZS-9CNvYdTkGUG" target="_blank" rel="noopener noreferrer" title="TikTok"><img alt="TikTok" width="32" height="32" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAA5UExURRUVFyApLS06QHgeQj5DSVJWYFJWYeoSY+gVZPZCgf88jv1AgvlBiTG8txTH3UL3/3Xo6////wAAALfanq8AAAATdFJOU////////////////////////wCyfdwIAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAFnRFWHRTb2Z0d2FyZQBQYWludC5ORVQgNS4yboqmKQAAALBlWElmSUkqAAgAAAAFABoBBQABAAAASgAAABsBBQABAAAAUgAAACgBAwABAAAAAgAAADEBAgAOAAAAWgAAAGmHBAABAAAAaAAAAAAAAABgAAAAAQAAAGAAAAABAAAAUGFpbnQuTkVUIDUuMgADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAkgAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAACRBQNoAAAAqElEQVQ4T6XTQRKDIAxAUQlpS1sU4f6HbRJSBsYqVP9KkjcyLpxSmg6ibRdwiLf7NkRZcog6ayqgWQdKHwvpAj3lQoixIidBRU4C7wvZAe8dsFICnp6SkQAAea6ARAOAGvCaX03gJYMDkF+/BfkDCwBqFFDzzGvnGLiHjLgd4GTEtcBagGsgxmXJF8mI+wN8Sb6oNAaM0ZOV9MAZMwaY/E7XHXDx707pA86jFpXEmVVVAAAAAElFTkSuQmCC"></a>
+      <a href="https://www.instagram.com/ethercraft.oficial?avpt=MXV5bnFjbGNyNzBoZw" target="_blank" rel="noopener noreferrer" title="Instagram"><img alt="Instagram" width="32" height="32" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAA2UExURWcAAJUZDbcUAb0VUMUQV80cSuMfNdQrSNcyOeZCDfMxVv82UfQ0gfc9Yv9IZ+tgS////wAAAEZfh08AAAASdFJOU///////////////////////AOK/vxIAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAWdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjJuiqYpAAAAsGVYSWZJSSoACAAAAAUAGgEFAAEAAABKAAAAGwEFAAEAAABSAAAAKAEDAAEAAAACAAAAMQECAA4AAABaAAAAaYcEAAEAAABoAAAAAAAAAGAAAAABAAAAYAAAAAEAAABQYWludC5ORVQgNS4yAAMAAJAHAAQAAAAwMjMwAaADAAEAAAABAAAABaAEAAEAAACSAAAAAAAAAAIAAQACAAQAAABSOTgAAgAHAAQAAAAwMTAwAAAAAJEFA2gAAACcSURBVDhPpdPbDsIgEEXRgmVgBGH4/5+VUwjxUgV0PzRpzwo8dct5+1JZhwA5d3srhP1yjOgD2B9mOamTIUgJr7Z0bZlSJfPA2lgKPRGQFZBqOBffgzFAywBjjI2sAOYOvHcOpMxEIkTzgJnrFd7jSWgZMGuNUUTrXwEIOuZV0EkbMa+ASl4DmwNKgTyHkUipOQByXpsH4M+/O+c7T5chskYs3FsAAAAASUVORK5CYII="></a>
+    </div>
 
     <section class="section section-soft" id="como-jogar" aria-labelledby="como-jogar-title">
       <div class="container content-panel">
