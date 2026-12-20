@@ -1,4 +1,4 @@
-import {watchIdentity,watchReward} from './guardian-book.js?v=563';
+import {watchIdentity,watchReward} from './guardian-book.js?v=564';
 import { auth, db, firebaseConfigured, authPersistenceReady } from './firebase.js';
 import {
   onAuthStateChanged,
@@ -259,6 +259,19 @@ function watchMinecraftIdentity(uid) {
   panel.classList.add('guardian-panel');
   reward.className='guardian-reward';
   document.querySelector('.profile-content').prepend(panel,reward);
+  if(new URLSearchParams(location.search).get('previa')==='zio'){
+    const controls=document.createElement('div');
+    controls.className='guardian-panel';
+    controls.innerHTML='<p>Prévia do Livro Guardião · Código fictício</p><button type="button" class="profile-button">Aviso da Zio</button><button type="button" class="profile-button">Código</button><button type="button" class="profile-button">Verificado</button><a href="perfil.html">Sair da prévia</a>';
+    panel.before(controls);
+    const buttons=[...controls.querySelectorAll('button')];
+    buttons.forEach((b,i)=>b.onclick=()=>{
+      buttons.forEach(el=>{el.classList.toggle('guardian-copy',el===b);el.setAttribute('aria-pressed',String(el===b));});
+      watchIdentity(panel,uid,currentProfile?.minecraftNick,false,['waiting','pending','verified'][i]);
+    });
+    buttons[0].click();
+    return ()=>{controls.remove();panel.remove();reward.remove();};
+  }
   const a=watchIdentity(panel,uid,currentProfile?.minecraftNick||'');
   const b=watchReward(reward,uid);
   return ()=>{a();b();panel.remove();reward.remove();};

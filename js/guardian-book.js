@@ -10,7 +10,7 @@ const phases = {
 export function translateSummary(text='') {
   return text.replace(/\b[A-Z]+\b/g, word=>phases[word] || word);
 }
-export function watchIdentity(panel, uid, nick, lab=false) {
+export function watchIdentity(panel, uid, nick, lab=false, preview=null) {
   const base=lab?'minecraftIdentityLab':'minecraftIdentity';
   const requests=doc(db,base+'Requests',uid);
   let identity,request,ready=false,loaded=false,stopped=false,failed=false,sending=false,auto=!lab;
@@ -30,6 +30,7 @@ export function watchIdentity(panel, uid, nick, lab=false) {
     panel.append(p);
   }
   function button(label,action){
+    if(preview)return;
     const b=document.createElement('button');
     b.type='button';
     b.className='profile-button profile-secondary';
@@ -99,6 +100,13 @@ export function watchIdentity(panel, uid, nick, lab=false) {
     if(identity?.state==='unavailable'&&identity.nick===nick)line('Não foi possível vincular esse nome. Confira seu perfil ou fale com a equipe.');
     else if(auto&&(!identity||identity.nick!==nick)){auto=false;void send('issue');return;}
     button(lab?'Solicitar código de teste':'Solicitar código de ativação','issue');
+  }
+  if(preview){
+    auto=false;ready=loaded=true;nick=nick||'Aventureiro';
+    request=preview==='waiting'?{nick,state:'waiting'}:null;
+    identity={nick,state:preview,code:'EXEMPLO-2026',uuid:'demo'};
+    render();
+    return ()=>panel.replaceChildren();
   }
   const watch=(ref,apply)=>onSnapshot(ref,{includeMetadataChanges:true},snap=>{
     if(stopped||snap.metadata.hasPendingWrites||snap.metadata.fromCache)return;
