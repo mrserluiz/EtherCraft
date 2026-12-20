@@ -38,7 +38,7 @@
 .lab-info ol{padding-left:1.2rem}.lab-info ol:empty{display:none}.lab-info .is-verified{color:#a6ecbf}
 </style>
   <script defer src="../../../js/pixel-icons.js?v=1"></script>
-<link rel="manifest" href="../../../assets/icons/site.webmanifest"><script defer src="../../../js/mobile-app.js"></script></head>
+<link rel="manifest" href="../../../assets/icons/site.webmanifest"><script defer src="../../../js/mobile-app.js?v=3"></script></head>
 <body>
 
 <div class="snow" aria-hidden="true"></div>
@@ -135,36 +135,43 @@ const speeches=['','Confirme seu nick para participar da celebração!','O sorte
 function show(n){card.hidden=false;by('zio-event-speech').textContent=speeches[n];by('step-counter').hidden=false;by('step-counter').textContent='Etapa '+n+' de 6';document.querySelector('.progress').hidden=false;document.querySelectorAll('.step').forEach(el=>el.classList.toggle('step-active',el.id==='step-'+n));document.querySelectorAll('.progress span').forEach((el,i)=>el.classList.toggle('on',i<n));}
 const deadline=Date.parse('2026-12-24T23:55:00-03:00');
 const midnight=Date.parse('2026-12-25T00:00:00-03:00');
-const choosing=(c,p)=>c?.ativo && c.fase==='presentes' && c.sorteado && p?.sorteadoUid && Date.now()>=deadline && Date.now()<midnight;
+const choosing=(c,p)=>c?.ativo && c.total>=4 && ['inscricoes','sorteio','presentes'].includes(c.fase) && p?.sorteadoUid && p.parNatal==='jogador' && Date.now()<midnight;
+const nextGift=p=>p?.escolha2?3:p?.escolha?2:1;
 const open=c=>c?.ativo && c.fase==='inscricoes' && !c.sorteado && Date.now()<deadline;
 let writing=false,previous=null;
 function render(){if(laboratory||adminPreview)return;if(writing && user && ready && entryReady && entry && !entry.finalizado && choosing(config,entry))return;
 writing=false;
 card.hidden=true;by('step-counter').hidden=true;document.querySelector('.progress').hidden=true;if(!authReady||!ready){note.textContent='Consultando evento e sessão…';return;}if(!config.ativo||config.fase==='encerrado'){location.replace('../../../404.html?motivo='+(config.fase==='encerrado'?'encerrado':'evento'));return;}if(!user){note.replaceChildren(document.createTextNode('Entre na sua conta para participar. '));const a=document.createElement('a');a.href='../../../pages/login.html';a.textContent='Fazer login';note.append(a);return;}if(!profileReady||!entryReady){note.textContent='Carregando participação…';return;}if(!nick){note.textContent='Complete seu perfil com o nick do Minecraft.';return;}if(entry){
- const draw=!!entry.sorteadoUid && config.sorteado;
- if(!draw){
-   previous='wait';
-   note.textContent=open(config)?'Inscrição confirmada! Ainda estamos reunindo os nomes.':'Inscrição confirmada. Aguardando o sorteio.';
-   by('zio-event-speech').textContent='Volte em 24/12 às 23h55 (Brasília) para descobrir quem você tirou. Com pelo menos 4 inscritos, você terá até meia-noite para personalizar o presente. Se não escolher, eu sorteio um por você!';
-   return;
- }
- if(previous==='wait')window.dispatchEvent(new CustomEvent('ether-alert',{detail:'O sorteio saiu! Veja quem você tirou.'}));
+ if(entry.parNatal==='zio'){
+ note.textContent='Seu amigo secreto é a Zio!';
+ by('zio-event-speech').textContent='Você ficou sem par e eu mesma preparei 3 presentes pra você! Procure-os debaixo da árvore a partir de 25/12.';
+ return;}
+ if(!entry.sorteadoUid){
+ previous='wait';note.textContent='Inscrição confirmada!';if(Date.now()>=deadline && (config.total||0)<4){by('zio-event-speech').textContent='As inscrições terminaram sem atingir o mínimo de 4 jogadores. Aguarde a administração.';return;}
+ by('zio-event-speech').textContent=(config.total||0)<4?'Volte mais tarde! Ainda estamos reunindo os nomes. Com 4 inscritos, vamos formar os pares e liberar a escolha dos 3 presentes.':'Estou formando os pares! Assim que conhecer seu amigo secreto, escolha 3 presentes para ele. Se ficar sem par em 24/12 às 23h55, eu mesma vou te dar os 3 presentes.';
+ return;}
+ if(previous==='wait'&&choosing(config,entry))window.dispatchEvent(new CustomEvent('ether-alert',{detail:'Seu amigo secreto está disponível! Escolha os 3 presentes.'}));
  previous='draw';
  note.textContent='Você tirou '+entry.sorteadoNick+'!';
- if(entry.finalizado){show(6);by('zio-event-speech').textContent='Seu presente para '+entry.sorteadoNick+' está confirmado!';return;}
+ if(entry.finalizado){show(6);by('zio-event-speech').textContent='Seus 3 presentes para '+entry.sorteadoNick+' estão confirmados!';return;}
  if(choosing(config,entry)){
-   writing=true;show(4);
-   by('zio-event-speech').textContent='Escolha e confirme até meia-noite (Brasília). Se não der tempo, vou sortear um presente por você!';
+   writing=true;show(4);note.textContent+=' Presente '+nextGift(entry)+' de 3';
+   by('btn-confirmar').textContent=nextGift(entry)===3?'Confirmar terceiro presente':'Salvar e escolher o próximo';
+   by('zio-event-speech').textContent='Personalize os 3 presentes até a virada de 24 para 25/12 (Brasília). Eu sorteio os que faltarem!';
  }else by('zio-event-speech').textContent='Prazo encerrado. A Zio cuida do presente surpresa na árvore de Natal.';
  return;
 }
-if(config.fase==='encerrado'){note.textContent='Evento encerrado.';return;}if(open(config)&&!entry){note.textContent='Inscrições até 24/12 às 23h55 (Brasília). Sorteio em 25/12.';by('input-nome').value=nick;show(1);return;}note.textContent=entry?'Inscrição confirmada. Aguarde o sorteio.':'Inscrições encerradas.';}
+if(config.fase==='encerrado'){note.textContent='Evento encerrado.';return;}if(open(config)&&!entry){note.textContent='Inscrições até 24/12 às 23h55 (Brasília). Escolha 3 presentes quando seu par for revelado.';by('input-nome').value=nick;show(1);return;}note.textContent=entry?'Inscrição confirmada. Aguarde o sorteio.':'Inscrições encerradas.';}
 async function action(fn){if(busy)return;busy=true;try{await fn()}catch(e){note.textContent='Não foi possível concluir: '+(e.message||e.code)}finally{busy=false}}
 by('btn-nome').onclick=()=>action(async()=>{if(laboratory)return;if(adminPreview){by('resultado-sorteio').textContent='Aventureiro de teste';show(2);return;}const ref=doc(event,'participantes',user.uid);const register=count=>runTransaction(db,async tx=>{const c=(await tx.get(event)).data(),p=await tx.get(ref);if(!open(c)||p.exists()||c.total>=499)throw Error('Inscrição indisponível');if(count)tx.update(event,{total:(c.total??0)+1});tx.set(ref,{nick,finalizado:false,inscritoEm:serverTimestamp()});});try{await register(true)}catch(e){if(e.code!=='permission-denied'||config.total!=null)throw e;await register(false)}});
 by('btn-sortear').onclick=()=>show(3);by('btn-continuar-escolha').onclick=()=>show(4);
 document.querySelectorAll('.choice').forEach(el=>{el.onclick=()=>{selected=el.dataset.id;document.querySelectorAll('.choice').forEach(c=>{c.classList.toggle('active',c===el);c.setAttribute('aria-pressed',String(c===el))});by('btn-escolha').disabled=false;};});
 by('btn-escolha').onclick=()=>{if(selected){show(5);if(!laboratory&&!adminPreview)by('zio-event-speech').textContent='Escreva para '+entry.sorteadoNick+' e confirme antes da meia-noite (Brasília).'}};
-by('btn-confirmar').onclick=()=>action(async()=>{if(laboratory)return;const item=by('nome-item').value.trim(),mensagem=by('mensagem').value.trim();if(mensagem.length>120||/[\x00-\x1F\x7F]/.test(item))throw Error('Confira o nome e o limite de 120 caracteres.');if(!item||!mensagem||!selected)throw Error('Preencha todos os campos');if(adminPreview){show(6);return;}const ref=doc(event,'participantes',user.uid);await runTransaction(db,async tx=>{const c=(await tx.get(event)).data(),p=(await tx.get(ref)).data();if(!choosing(c,p)||p.finalizado)throw Error('Participação indisponível');tx.update(ref,{escolha:selected,item,mensagem,finalizado:true});});});
+by('btn-confirmar').onclick=()=>action(async()=>{if(laboratory)return;const item=by('nome-item').value.trim(),mensagem=by('mensagem').value.trim();if(mensagem.length>120||/[\x00-\x1F\x7F]/.test(item))throw Error('Confira o nome e o limite de 120 caracteres.');if(!item||!mensagem||!selected)throw Error('Preencha todos os campos');if(adminPreview){show(6);return;}const slot=nextGift(entry),choice=selected;const ref=doc(event,'participantes',user.uid);await runTransaction(db,async tx=>{const c=(await tx.get(event)).data(),p=(await tx.get(ref)).data();if(!choosing(c,p)||p.finalizado||nextGift(p)!==slot)throw Error('Participação indisponível');const k=slot===1?'':String(slot);
+ tx.update(ref,{['escolha'+k]:choice,['item'+k]:item,['mensagem'+k]:mensagem,finalizado:slot===3});});
+ selected=null;by('btn-escolha').disabled=true;
+ document.querySelectorAll('.choice').forEach(el=>{el.classList.remove('active');el.setAttribute('aria-pressed','false')});
+ by('nome-item').value=by('mensagem').value='';by('mensagem').oninput();writing=false;render();});
 document.querySelectorAll('.choice img').forEach(img=>{const fallback=()=>img.hidden=true;img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback();});
 if(!laboratory){
  const msg=by('mensagem'),counter=document.createElement('small');

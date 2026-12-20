@@ -34,7 +34,7 @@
  },7500);
  if(!supports || !document.querySelector('#zio-event-speech'))return;
  const host=document.createElement('div');host.style.textAlign='center';document.querySelector('.back-link').before(host);
- const notify=button(host,'Ativar avisos com o evento aberto',async()=>{
+ const notify=button(host,'Avisar quando meu par estiver disponível (página aberta)',async()=>{
    try{
      const result=await Notification.requestPermission();
      notify.textContent=result==='granted'&&await registration?'Avisos ativados com o evento aberto':'Avisos indisponíveis. Confira as permissões.';
