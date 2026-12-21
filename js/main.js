@@ -244,11 +244,15 @@ window.EtherCraftProfileData = {
 // Preferência global da Área Administrativa. Só baixa a arte quando ativa.
 (() => {
   const base=document.currentScript.src;
-  let mode='auto',loading=false;
+  let mode='auto',loading=false,enabled=false;
   function refresh(){
     const now=Date.now();
     const seasonal=now>=Date.parse('2026-12-01T00:00:00-03:00') && now<Date.parse('2027-01-07T00:00:00-03:00');
-    const active=mode==='on'||(mode==='auto'&&seasonal);
+    const active=enabled&&(mode==='on'||(mode==='auto'&&seasonal));
+    if(window.etherFestiveEnabled!==enabled){
+      window.etherFestiveEnabled=enabled;
+      window.dispatchEvent(new CustomEvent('ethercraft:festive-change',{detail:{enabled}}));
+    }
     window.etherNatalActive=active;
     if(window.etherNatal)window.etherNatal(active);
     else if(!active)window.dispatchEvent(new Event('ethercraft:season-ready'));
@@ -265,7 +269,9 @@ window.EtherCraftProfileData = {
     try{
       const [{db},fs]=await Promise.all([import(new URL('firebase.js',base).href),import('https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js')]);
       fs.onSnapshot(fs.doc(db,'wiki','festividades','entries','natal'),snap=>{
-        const value=snap.data()?.modo;
+        const data=snap.data();
+        enabled=data?.geral!==false;
+        const value=data?.modoNatal??data?.modo;
         mode=['auto','on','off'].includes(value)?value:'auto';
         refresh();
       },refresh);

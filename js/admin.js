@@ -10,7 +10,7 @@ import {
   getDoc,
   getDocs,
   query,
-  onSnapshot, setDoc, getDocFromServer, serverTimestamp,
+  onSnapshot, runTransaction, getDocFromServer, serverTimestamp,
   orderBy
 } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
 
@@ -182,8 +182,13 @@ function openFestive(user){
   const ref=doc(db,'wiki','festividades','entries','natal');
   const controls=[...festive.querySelectorAll('[data-mode]')];
   const status=festive.querySelector('[role=status]');
-  let closed=false,busy=false,ready=false,current='auto';
+  const master=festive.querySelector('#festive-master');
+  const modeOf=data=>['auto','on','off'].includes(data?.modoNatal)?data.modoNatal:data?.modo||'auto';
+  let closed=false,busy=false,ready=false,current='auto',enabled=true;
   function update(){
+    master.disabled=busy||!ready;
+    master.setAttribute('aria-checked',String(ready&&enabled));
+    master.querySelector('strong').textContent=!ready?'Consultando…':enabled?'Ligado':'Desligado';
     for(const b of controls){
       b.disabled=busy||!ready;
       b.setAttribute('aria-pressed',String(ready&&current===b.dataset.mode));
@@ -208,19 +213,29 @@ function openFestive(user){
   update();
   const unsubscribe=onSnapshot(ref,{includeMetadataChanges:true},snap=>{
     if(closed||snap.metadata.hasPendingWrites)return;
-    current=snap.data()?.modo||'auto';
+    enabled=snap.data()?.geral!==false;
+    current=modeOf(snap.data());
     ready=!snap.metadata.fromCache;
     status.textContent=ready?({auto:'Calendário automático em uso.',on:'Ativa até alteração manual.',off:'Desativada até alteração manual.'}[current]||'Escolha um modo.'):'Aguardando conexão…';
+    if(ready&&!enabled)status.textContent='Enfeites desligados em todo o site. A seleção acima será usada ao religar.';
     update();
   },()=>{ready=false;update();status.textContent='Falha ao consultar a decoração no Firebase.'});
-  stopFestive=()=>{closed=true;unsubscribe();tabs.hidden=true;select('gestao');controls.forEach(b=>{b.onclick=null;b.disabled=true})};
-  for(const b of controls)b.onclick=async()=>{
-    if(closed||busy||!ready||current===b.dataset.mode)return;
+  stopFestive=()=>{closed=true;unsubscribe();tabs.hidden=true;select('gestao');master.onclick=null;master.disabled=true;controls.forEach(b=>{b.onclick=null;b.disabled=true})};
+  for(const b of [master,...controls])b.onclick=async()=>{
+    if(closed||busy||!ready||(b!==master&&current===b.dataset.mode))return;
+    const target=!enabled;
     busy=true;update();status.textContent='Salvando…';
     try{
       const profile=await getDocFromServer(doc(db,'usuarios',user.uid));
       if(closed||auth.currentUser?.uid!==user.uid||profile.data()?.role!=='admin')throw Error();
-      await setDoc(ref,{modo:b.dataset.mode,atualizadoEm:serverTimestamp()},{merge:true});
+      await runTransaction(db,async tx=>{
+        const data=(await tx.get(ref)).data();
+        if(closed||auth.currentUser?.uid!==user.uid)throw Error();
+        const geral=b===master?target:data?.geral!==false;
+        const modoNatal=b===master?modeOf(data):b.dataset.mode;
+        // Mantém páginas antigas sincronizadas pelo campo modo.
+        tx.set(ref,{geral,modoNatal,modo:geral?modoNatal:'off',atualizadoEm:serverTimestamp()},{merge:true});
+      });
     }catch{if(!closed)status.textContent='Não foi possível salvar. Confira o acesso administrativo.'}
     finally{if(!closed){busy=false;update()}}
   };

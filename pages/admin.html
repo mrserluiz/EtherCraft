@@ -42,6 +42,13 @@
     #admin-sections{display:flex;gap:.55rem;flex-wrap:wrap;margin:1rem 0}
     #admin-sections button,#festas button,#eventos-subtabs button{font:inherit;color:#fff;background:#302046;border:1px solid #9c83bd;border-radius:.65rem;padding:.65rem .9rem;cursor:pointer;min-height:44px}
     #admin-sections button[aria-pressed=true],#festas button[aria-pressed=true],#eventos-subtabs button[aria-pressed=true]{background:#683488;color:#fff2ba;border-color:#f9d88a;box-shadow:inset 0 -3px #f9d88a}
+    .festive-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    #festas #festive-master{display:inline-flex;align-items:center;gap:.65rem;min-height:48px}
+    #festive-master span{display:flex;width:46px;background:#151127;padding:4px;border-radius:18px}
+    #festive-master span::before{content:"";width:18px;height:18px;border-radius:50%;background:#e4daf9}
+    #festive-master[aria-checked=true] span{justify-content:flex-end;background:#126049}
+    #festive-master[aria-checked=true] span::before{background:#aaffd7}
+    #festas hr{border:0;border-top:1px solid #977ab866;margin:1.3rem 0}
     #festas p{margin:.8rem 0}#festas button{margin:0 .25rem .4rem 0}
     #festas button:disabled{opacity:.65;cursor:wait}
       #cronogramas[hidden],#cronogramas [hidden]{display:none!important}
@@ -160,11 +167,16 @@
         <button type="button" disabled>Importar diálogos</button>
         <p data-zio-status role="status" aria-live="polite"></p>
       </section></section>
-      <section id="eventos-area" hidden>
-      <div class="admin-card" style="margin-bottom:1rem"><h2>Eventos</h2><p>Gerencie cada evento em sua própria área, sem misturar os laboratórios de testes.</p><div id="eventos-subtabs" role="group" aria-label="Áreas de eventos" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem"><button type="button" data-event-section="event-editor" aria-pressed="true">Gerenciar eventos e artigos</button><button type="button" data-event-section="amigo-admin" aria-pressed="false">Amigo Secreto 2026</button></div></div>
-      <section id="event-editor" class="admin-card" hidden><h2>Gerenciar eventos e artigos</h2><p>Use &amp;k e &amp;r no título. As datas são informativas; a categoria controla a divulgação. O Amigo Secreto segue seu painel próprio.</p><div style="display:grid;gap:12px;margin:16px 0"><label>Evento <select data-event></select></label><label>Título<input data-field="titulo" type="text" maxlength="160"></label><label>Ícone (emoji ou símbolo)<input data-field="icone" type="text" maxlength="16"></label><label>Arquivo do banner na pasta banners/<input data-field="banner" type="text" maxlength="120"></label><label>Início<input data-field="inicio" type="date" ></label><label>Encerramento<input data-field="fim" type="date" ></label><label>Categoria<select data-field="categoria"><option value="automatico">Automático — Amigo Secreto</option><option value="breve">Em breve</option><option value="disponiveis">Disponíveis</option><option value="anteriores">Anteriores</option></select></label><label>Artigo completo<textarea data-field="texto" maxlength="12000" rows="10"></textarea></label><div data-preview><h3></h3><img hidden style="width:100%;aspect-ratio:3/1;object-fit:cover" alt=""><p style="white-space:pre-wrap"></p></div><button class="btn btn-primary" data-save disabled>Publicar evento</button><p data-status role="status"></p></div></section><section id="festas" class="admin-card" hidden>
-        <h2>Natal</h2>
-        <p>Esta escolha vale para todo o site. O modo automático exibe a decoração de 1º de dezembro de 2026 a 6 de janeiro de 2027, no horário de Brasília.</p>
+      <section id="festas" class="admin-card" hidden>
+        <div class="festive-head">
+          <h2>Decorações festivas</h2>
+          <button id="festive-master" type="button" role="switch" aria-label="Decorações festivas em todo o site" aria-checked="false" disabled><span aria-hidden="true"></span><strong>Consultando…</strong></button>
+        </div>
+        <p>O interruptor geral controla os enfeites em todo o site. Ao desligar, os temas ficam pausados e suas configurações são mantidas.</p>
+        <hr>
+        <h3>Natal</h3>
+        <p>Neve, luzes, pinheiros, presentes, trenó e gorro da Zio.</p>
+        <p>O modo automático exibe a decoração de 1º de dezembro de 2026 a 6 de janeiro de 2027, no horário de Brasília.</p>
         <div role="group" aria-label="Decoração de Natal">
           <button type="button" data-mode="on" disabled>Ativar</button>
           <button type="button" data-mode="off" disabled>Desativar</button>
@@ -172,6 +184,9 @@
         </div>
         <p role="status" aria-live="polite">Consultando configuração…</p>
       </section>
+      <section id="eventos-area" hidden>
+      <div class="admin-card" style="margin-bottom:1rem"><h2>Eventos</h2><p>Gerencie cada evento em sua própria área, sem misturar os laboratórios de testes.</p><div id="eventos-subtabs" role="group" aria-label="Áreas de eventos" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem"><button type="button" data-event-section="event-editor" aria-pressed="true">Gerenciar eventos e artigos</button><button type="button" data-event-section="amigo-admin" aria-pressed="false">Amigo Secreto 2026</button></div></div>
+      <section id="event-editor" class="admin-card" hidden><h2>Gerenciar eventos e artigos</h2><p>Use &amp;k e &amp;r no título. As datas são informativas; a categoria controla a divulgação. O Amigo Secreto segue seu painel próprio.</p><div style="display:grid;gap:12px;margin:16px 0"><label>Evento <select data-event></select></label><label>Título<input data-field="titulo" type="text" maxlength="160"></label><label>Ícone (emoji ou símbolo)<input data-field="icone" type="text" maxlength="16"></label><label>Arquivo do banner na pasta banners/<input data-field="banner" type="text" maxlength="120"></label><label>Início<input data-field="inicio" type="date" ></label><label>Encerramento<input data-field="fim" type="date" ></label><label>Categoria<select data-field="categoria"><option value="automatico">Automático — Amigo Secreto</option><option value="breve">Em breve</option><option value="disponiveis">Disponíveis</option><option value="anteriores">Anteriores</option></select></label><label>Artigo completo<textarea data-field="texto" maxlength="12000" rows="10"></textarea></label><div data-preview><h3></h3><img hidden style="width:100%;aspect-ratio:3/1;object-fit:cover" alt=""><p style="white-space:pre-wrap"></p></div><button class="btn btn-primary" data-save disabled>Publicar evento</button><p data-status role="status"></p></div></section>
       <section id="amigo-admin" class="admin-card" hidden>
 <h2>Amigo Secreto 2026</h2><p>Salve a configuração para sincronizar os inscritos existentes. A ZioIA forma pares com 4 inscritos e mantém as inscrições até 24/12 às 23h55. Cada jogador escolhe 3 presentes. A Zio assume quem ficar sem par no fechamento (Brasília).</p><p data-status role="status">Aguardando conexão…</p>
 <div style="display:grid;gap:.8rem;margin:1rem 0">
@@ -211,7 +226,7 @@
   </main>
 
   <footer class="site-footer"><div class="container footer-content"><p>&copy; 2026 EtherCraft. Todos os direitos reservados.</p></div></footer>
-  <script src="../js/main.js?v=festas2" defer></script>
-  <script type="module" src="../js/admin.js?v=uuid1"></script>
+  <script src="../js/main.js?v=festas3" defer></script>
+  <script type="module" src="../js/admin.js?v=festas3"></script>
 </body>
 </html>
