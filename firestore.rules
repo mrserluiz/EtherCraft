@@ -108,8 +108,20 @@ service cloud.firestore {
       allow get, list: if isAdmin();
       allow create: if isAdmin() && validNewTask();
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done'])
-        && request.resource.data.done is bool;
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done','validatedBy','validatedAt'])
+        && request.resource.data.done is bool
+        && ((!request.resource.data.keys().hasAny(['validatedBy','validatedAt']))
+          || (resource.data.done == true && request.resource.data.done == true
+            && request.resource.data.validatedBy == request.auth.uid
+            && request.resource.data.validatedAt == request.time));
+    }
+
+    match /adminCofre/cronogramasV1 {
+      allow get: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['key'])
+        && request.resource.data.key is bytes
+        && request.resource.data.key.size() == 32;
     }
 
     match /usuarios/{userId} {

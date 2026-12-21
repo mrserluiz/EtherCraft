@@ -48,6 +48,17 @@
     #cronogramas .cronograma-table{min-width:0;table-layout:fixed}
     #cronogramas th:first-child,#cronogramas td:first-child{width:5rem;text-align:center}
     #cronogramas th:nth-child(2){width:32%}
+    #cronogramas [hidden]{display:none!important}
+    #cronogramas :is(button,select,textarea,form input){font:inherit;color:#fff6e2;background:#412660;border:1px solid #a889cd;border-radius:.55rem;padding:.65rem;max-width:100%;box-sizing:border-box}
+    #cronogramas form :is(input,textarea){display:block;width:100%;margin:.35rem 0 .8rem;background:#1b102e}
+    #cronogramas :is(button,summary){cursor:pointer}
+    #cronogramas button:hover{background:#613780}
+    #cronogramas button:disabled{opacity:.6}
+    #cronogramas details,#cronogramas form{padding:1rem;border:1px solid #9374b680;border-radius:.8rem;margin:1rem 0;overflow-wrap:anywhere}
+    #cronogramas summary{color:#ffdf94}
+    #cronogramas progress{accent-color:#84edba;max-width:100%}
+    #cronogramas td button{display:block;font-size:.8rem;margin-top:.5rem}
+    #cronogramas td small{display:block;color:#9cf4cb;margin-top:.45rem}
     #cronogramas th,#cronogramas td{overflow-wrap:anywhere;vertical-align:top}
     #cronogramas td:first-child{vertical-align:middle}
     #cronogramas input[type=checkbox]{width:1.45rem;height:1.45rem;accent-color:#af79ef;cursor:pointer}
@@ -97,6 +108,35 @@
           <p>Tarefas do EtherCraft. As marcações são compartilhadas entre administradores.</p></div>
           <span class="admin-count" data-cron-count></span>
         </div>
+        <div class="cron-tools" data-board hidden>
+          <button type="button" data-new>+ Tarefa ou meta</button>
+          <select aria-label="Filtrar tarefas" data-filter>
+            <option value="all">Todas</option><option value="todo">A fazer</option>
+            <option value="review">A validar</option><option value="validated">Validadas</option>
+          </select>
+          <progress data-progress aria-label="Progresso de validação" max="1" value="0"></progress>
+        </div>
+        <form data-create hidden>
+          <label>Meta ou categoria<input name="group" list="cron-goals" maxlength="50" required placeholder="Escolha ou digite uma meta"></label>
+          <datalist id="cron-goals"></datalist>
+          <label>Tarefa<input name="title" maxlength="120" required></label>
+          <label>Descrição e critério de conclusão<textarea name="description" maxlength="900" rows="3" required></textarea></label>
+          <button>Salvar tarefa</button>
+        </form>
+        <details data-safe hidden>
+          <summary>Arquivos protegidos</summary>
+          <p>Guarde somente o arquivo .ecvault no GitHub. Para abrir, selecione a cópia baixada. A leitura exige acesso administrativo e a chave original no Firestore.</p>
+          <div class="cron-tools">
+            <button type="button" data-export>Baixar backup criptografado</button>
+            <label>Abrir backup <input type="file" data-open accept=".ecvault"></label>
+          </div>
+          <div data-preview hidden>
+            <p data-summary></p>
+            <ol></ol>
+            <button data-restore type="button">Recuperar tarefas ausentes</button>
+            <button data-clear type="button">Fechar cópia</button>
+          </div>
+        </details>
         <p class="admin-message" data-cron-status role="status" aria-live="polite">Conectando…</p>
         <div class="cron-tools" data-cron-import hidden>
           <label for="cron-file">Arquivo da lista inicial (.json)</label>
@@ -172,6 +212,6 @@
 
   <footer class="site-footer"><div class="container footer-content"><p>&copy; 2026 EtherCraft. Todos os direitos reservados.</p></div></footer>
   <script src="../js/main.js?v=festas2" defer></script>
-  <script type="module" src="../js/admin.js?v=cronogramas1"></script>
+  <script type="module" src="../js/admin.js?v=cronogramas2"></script>
 </body>
 </html>
