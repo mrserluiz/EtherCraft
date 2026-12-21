@@ -26,6 +26,15 @@ service cloud.firestore {
         && d.nick == get(/databases/$(database)/documents/usuarios/$(uid)).data.minecraftNick
         && (d.action == 'issue' || (lab && d.action == 'reset'));
     }
+    // Sondas sem documentos: somente o predicado verdadeiro autoriza get vazio.
+    match /adminUuidStatus/{uid}/state/{status} {
+      function verified() {
+        let path = /databases/$(database)/documents/minecraftIdentity/$(uid);
+        return exists(path) && get(path).data.get('state', '') == 'verified';
+      }
+      allow get: if isAdmin() && resource == null
+        && ((status == 'verified' && verified()) || (status == 'waiting' && !verified()));
+    }
     match /minecraftIdentity/{uid} {
       allow get: if isZio() || self(uid);
       allow create, update: if isZio() && (request.resource.data.state != 'verified'

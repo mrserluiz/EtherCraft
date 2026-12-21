@@ -77,6 +77,26 @@ function filterPlayers(){
 }
 search.addEventListener('input',filterPlayers);
 
+// A regra permite o get de apenas um caminho vazio. Nenhum código é lido.
+async function renderUuidStatus(uid,adminUid,field){
+  const current=()=>field.isConnected && auth.currentUser?.uid===adminUid;
+  for(const status of ['verified','waiting']){
+    if(!current())return;
+    try{
+      const result=await getDocFromServer(doc(db,'adminUuidStatus',uid,'state',status));
+      if(!current())return;
+      if(result.exists())break;
+      const verified=status==='verified';
+      field.textContent=verified?'Verificado':'Aguardando';
+      field.style.color=verified?'#91f5ba':'#ffdb92';
+      return;
+    }catch(error){
+      if(error.code!=='permission-denied')break;
+    }
+  }
+  if(current())field.textContent='Indisponível';
+}
+
 async function viewPlayer(player){
   const admin=auth.currentUser;
   if(!admin || usersCard.hidden)return;
@@ -91,6 +111,8 @@ async function viewPlayer(player){
   }
   field('Nome',player.nome);
   field('Minecraft',player.minecraftNick);
+  const uuidStatus=field('UUID','Consultando…');
+  uuidStatus.setAttribute('role','status');
   field('Função',roleLabel(player.role));
   const xp=field('Experiência','Consultando…');
   field('Cadastro',player.criadoEm?.toDate?.().toLocaleDateString('pt-BR'));
@@ -98,6 +120,7 @@ async function viewPlayer(player){
   const favorites=Array.isArray(player.favoritos)?player.favoritos:[];
   field('Favoritos ('+favorites.length+')',favorites.map(item=>item?.title || 'Página do EtherCraft').join(' · ') || 'Nenhum favorito');
   playerDialog.showModal();
+  void renderUuidStatus(player.id,admin.uid,uuidStatus);
   try{
     const data=(await getDocFromServer(doc(db,'minecraftProgress',player.id))).data();
     if(auth.currentUser?.uid!==admin.uid || !xp.isConnected)return;
