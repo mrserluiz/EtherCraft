@@ -44,6 +44,20 @@
     #admin-sections button[aria-pressed=true],#festas button[aria-pressed=true],#eventos-subtabs button[aria-pressed=true]{background:#683488;color:#fff2ba;border-color:#f9d88a;box-shadow:inset 0 -3px #f9d88a}
     #festas p{margin:.8rem 0}#festas button{margin:0 .25rem .4rem 0}
     #festas button:disabled{opacity:.65;cursor:wait}
+      #cronogramas[hidden],#cronogramas [hidden]{display:none!important}
+    #cronogramas .cronograma-table{min-width:0;table-layout:fixed}
+    #cronogramas th:first-child,#cronogramas td:first-child{width:5rem;text-align:center}
+    #cronogramas th:nth-child(2){width:32%}
+    #cronogramas th,#cronogramas td{overflow-wrap:anywhere;vertical-align:top}
+    #cronogramas td:first-child{vertical-align:middle}
+    #cronogramas input[type=checkbox]{width:1.45rem;height:1.45rem;accent-color:#af79ef;cursor:pointer}
+    #cronogramas .cron-check{display:inline-grid;place-items:center;width:44px;height:44px;cursor:pointer}
+    #cronogramas tr[data-done=true] .cron-title{text-decoration:line-through}
+    #cronogramas .cron-group th{width:auto;text-align:left;padding:.65rem 1rem}
+    #cronogramas .cron-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:.75rem 0}
+    #cronogramas .cron-tools input{max-width:100%;font:inherit}
+    #cronogramas .cron-tools button{font:inherit;padding:.55rem .75rem;border-radius:.6rem;cursor:pointer}
+    @media(max-width:40rem){#cronogramas th,#cronogramas td{padding:.55rem .35rem}#cronogramas th:first-child,#cronogramas td:first-child{width:3.5rem}#cronogramas .cron-group th{width:auto}}
   </style>
   <script defer src="../js/pixel-icons.js?v=2"></script>
 <style>#event-editor input,#event-editor select,#event-editor textarea{display:block;width:100%;font:inherit;background:#302046;color:white;padding:.7rem;border:1px solid #9c83bd;border-radius:.5rem}#event-editor [data-preview]{padding:1rem;border:1px solid #9c83bd;border-radius:.7rem;overflow-wrap:anywhere}</style></head>
@@ -76,7 +90,26 @@
         <button type="button" aria-controls="gestao" aria-pressed="true">Usuários</button>
         <button type="button" aria-controls="ziolabs" aria-pressed="false">ZioLabs</button>
         <button type="button" aria-controls="eventos-area" aria-pressed="false">Eventos</button><button type="button" aria-controls="festas" aria-pressed="false">Decorações festivas</button>
+        <button type="button" aria-controls="cronogramas" aria-pressed="false">Cronogramas</button>
       </div>
+      <section id="cronogramas" class="admin-card" hidden aria-labelledby="cron-heading">
+        <div class="admin-card-head"><div><h2 id="cron-heading">Cronogramas</h2>
+          <p>Tarefas do EtherCraft. As marcações são compartilhadas entre administradores.</p></div>
+          <span class="admin-count" data-cron-count></span>
+        </div>
+        <p class="admin-message" data-cron-status role="status" aria-live="polite">Conectando…</p>
+        <div class="cron-tools" data-cron-import hidden>
+          <label for="cron-file">Arquivo da lista inicial (.json)</label>
+          <input id="cron-file" data-cron-file type="file" accept=".json,application/json">
+          <button type="button" data-cron-seed disabled>Importar tarefas</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table cronograma-table" aria-label="Tarefas do EtherCraft">
+            <thead><tr><th scope="col">Feito</th><th scope="col">Tarefa</th><th scope="col">Descrição</th></tr></thead>
+            <tbody data-cron-rows></tbody>
+          </table>
+        </div>
+      </section>
       <section id="ziolabs" class="admin-card" hidden><h2>ZioLabs</h2><p>Laboratórios administrativos isolados dos eventos oficiais.</p><div style="padding:1rem;border:1px solid #9c83bd;border-radius:.7rem;margin-top:1rem"><h3>Eventos / Natal2026AmigoSecreto</h3><p>Rodada de homologação da ZioIA. Presentes e reinício de teste não alteram o evento oficial.</p><a class="admin-back" href="../admin/ZioLabs/Eventos-Natal2026AmigoSecreto/index.html">Abrir laboratório de Natal 2026</a></div>
       <section id="zio-admin" class="admin-card" hidden style="margin-top:1rem">
         <h2>Biblioteca da Zio</h2>
@@ -139,6 +172,6 @@
 
   <footer class="site-footer"><div class="container footer-content"><p>&copy; 2026 EtherCraft. Todos os direitos reservados.</p></div></footer>
   <script src="../js/main.js?v=festas2" defer></script>
-  <script type="module" src="../js/admin.js?v=natal6"></script>
+  <script type="module" src="../js/admin.js?v=cronogramas1"></script>
 </body>
 </html>

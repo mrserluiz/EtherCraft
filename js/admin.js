@@ -1,3 +1,4 @@
+import {openCronogramas} from './admin-cronogramas.js?v=1';
 import {openEventEditor} from './eventos-editor.js?v=5';
 import {adminPanel} from './amigo-secreto-admin.js?v=5';
 import {openZio,closeZio} from './zio-admin.js?v=20261214-zio1';
@@ -152,7 +153,7 @@ async function loadUsers(user) {
 const tabs=document.getElementById('admin-sections');
 const festive=document.getElementById('festas');
 const regular=document.getElementById('gestao');
-let stopFestive=()=>{},stopAmigo=()=>{},stopEvents=()=>{};
+let stopFestive=()=>{},stopAmigo=()=>{},stopEvents=()=>{},stopCronogramas=()=>{};
 function openFestive(user){
   if(!tabs||auth.currentUser?.uid!==user.uid)return;
   const ref=doc(db,'wiki','festividades','entries','natal');
@@ -167,6 +168,7 @@ function openFestive(user){
   }
   function select(id){
     document.getElementById('eventos-area').hidden=id!=='eventos-area';regular.hidden=id!=='gestao';festive.hidden=id!=='festas';document.getElementById('ziolabs').hidden=id!=='ziolabs';
+    document.getElementById('cronogramas').hidden=id!=='cronogramas';
     for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.getAttribute('aria-controls')===id));
   }
   const eventTabs=[...document.querySelectorAll('#eventos-subtabs [data-event-section]')];
@@ -178,7 +180,7 @@ function openFestive(user){
   selectEvent('event-editor');
   for(const b of tabs.children)b.onclick=()=>select(b.getAttribute('aria-controls'));
   tabs.hidden=false;
-  select(location.hash==='#event-editor'||location.hash==='#amigo-admin'?'eventos-area':location.hash==='#festas'?'festas':location.hash==='#ziolabs'?'ziolabs':'gestao');
+  select(location.hash==='#event-editor'||location.hash==='#amigo-admin'?'eventos-area':location.hash==='#festas'?'festas':location.hash==='#ziolabs'?'ziolabs':location.hash==='#cronogramas'?'cronogramas':'gestao');
   if(location.hash==='#amigo-admin')selectEvent('amigo-admin');
   update();
   const unsubscribe=onSnapshot(ref,{includeMetadataChanges:true},snap=>{
@@ -216,6 +218,7 @@ if (!firebaseConfigured || !auth || !db) {
     stopFestive();
     stopAmigo();
     stopEvents();
+    stopCronogramas();
     closeZio();
     playerDialog.close();
     search.value='';
@@ -233,7 +236,9 @@ if (!firebaseConfigured || !auth || !db) {
         return;
       }
 
+      if(auth.currentUser?.uid!==user.uid)return;
       openFestive(user);
+      stopCronogramas=openCronogramas(user);
       stopEvents=openEventEditor(user);
       stopAmigo=await adminPanel(user,document.getElementById('amigo-admin'));
       await loadUsers(user);
