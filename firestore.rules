@@ -171,7 +171,7 @@ service cloud.firestore {
     // AMIGO SECRETO 2026
     match /eventos/amigo-secreto-2026 {
       allow get: if true;
-      function inTime() { return request.time < timestamp.date(2026,12,25) + duration.value(175,'m'); }
+      function inTime() { return request.time < timestamp.date(2026,12,25) + duration.value(2,'h'); }
       function drawTime() { return !inTime(); }
       function incrementOnly() {
         let path = /databases/$(database)/documents/eventos/amigo-secreto-2026/participantes/$(request.auth.uid);
@@ -181,11 +181,7 @@ service cloud.firestore {
           && request.resource.data.total <= 499 && !exists(path) && existsAfter(path);
       }
       allow create: if isAdmin() && !request.resource.data.get('sorteado',false);
-      allow update: if (isZio() && resource.data.ativo && resource.data.total >= 4
-        && resource.data.fase in ['inscricoes','sorteio'] && !resource.data.get('sorteado',false)
-        && ((drawTime() && request.resource.data.sorteado == true && request.resource.data.fase == 'presentes')
-          || (inTime() && !request.resource.data.get('sorteado',false) && request.resource.data.fase == 'inscricoes'))
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sorteado','fase','paresNatal'])) || (isSignedIn() && incrementOnly()) || (isAdmin()
+      allow update: if (isSignedIn() && incrementOnly()) || (isAdmin()
         && (!request.resource.data.get('sorteado',false) || (drawTime() && request.resource.data.total >= 4))
         && (!resource.data.get('sorteado',false) || request.resource.data.sorteado));
 
@@ -216,12 +212,7 @@ service cloud.firestore {
             && d[name] is string && d[name].size()>0 && d[name].size()<=64
             && d[msg] is string && d[msg].size()>0 && d[msg].size()<=120;
         }
-        allow update: if (isZio() && evento().ativo && evento().total >= 4
-          && !evento().get('sorteado',false) && !('sorteadoUid' in resource.data)
-          && request.resource.data.sorteadoUid is string
-          && ((request.resource.data.parNatal=='jogador' && request.resource.data.sorteadoUid!=uid)
-            || (drawTime() && request.resource.data.parNatal=='zio' && request.resource.data.sorteadoUid==uid))
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sorteadoUid','sorteadoNick','parNatal','reservaNatal','reservaNatal2','reservaNatal3'])) || (
+        allow update: if (
           dono() && request.time < timestamp.date(2026,12,25) + duration.value(3,'h')
           && evento().ativo && evento().fase in ['inscricoes','sorteio','presentes'] && evento().total>=4
           && resource.data.parNatal=='jogador' && resource.data.finalizado==false
