@@ -1,7 +1,7 @@
 import {randomInt} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 const keys='CAPACETE PEITORAL CALÇA BOTA ESPADA PICARETA LANÇA MARTELO PÁ ENXADA MACHADO'.split(' ');
-const close=Date.parse('2026-12-25T02:55:00Z');
+const close=Date.parse('2026-12-25T02:00:00Z');
 function shuffle(a){
   for(let i=a.length-1;i>0;i--){
     const j=randomInt(i+1);
