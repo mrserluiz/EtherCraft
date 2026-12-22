@@ -171,7 +171,7 @@ service cloud.firestore {
     // AMIGO SECRETO 2026
     match /eventos/amigo-secreto-2026 {
       allow get: if true;
-      function inTime() { return request.time < timestamp.date(2026,12,25) + duration.value(175,'m'); }
+      function inTime() { return request.time < timestamp.date(2026,12,25) + duration.value(2,'h'); }
       function drawTime() { return !inTime(); }
       function incrementOnly() {
         let path = /databases/$(database)/documents/eventos/amigo-secreto-2026/participantes/$(request.auth.uid);
