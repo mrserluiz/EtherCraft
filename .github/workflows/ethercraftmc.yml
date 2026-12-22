@@ -1,0 +1,35 @@
+name: Publicar EtherCraft no Firebase
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ethercraftmc-hosting
+  cancel-in-progress: false
+jobs:
+  hosting:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publicar somente ethercraftmc
+        env:
+          FIREBASE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_ETHERCRAFT_378C3 }}
+        run: |
+          set -eu
+          test -n "$FIREBASE_ACCOUNT" || { echo "::error::Configure FIREBASE_SERVICE_ACCOUNT_ETHERCRAFT_378C3"; exit 1; }
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/hosting.json"
+          umask 077
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          printf '%s' "$FIREBASE_ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          unset FIREBASE_ACCOUNT
+          node -e "if(require(process.env.GOOGLE_APPLICATION_CREDENTIALS).project_id !== 'ethercraft-378c3' || require('./firebase.ethercraft.json').hosting.site !== 'ethercraftmc') process.exit(1)"
+          bash scripts/publicar-ethercraft.sh
