@@ -133,7 +133,7 @@ const by=id=>document.getElementById(id), card=document.querySelector('.content-
 let config={},user=null,entry=null,nick='',selected=null,stop=()=>{},ready=false,profileReady=false,entryReady=false,busy=false,authReady=false,adminPreview=false,authSeq=0;
 const speeches=['','Confirme seu nick para participar da celebração!','O sorteio está pronto! Descubra quem vai receber seu presente.','Guarde este segredo, aventureiro!','Escolha um dos presentes exclusivos deste Natal.','Dê um nome especial ao presente e escreva sua mensagem.','Tudo pronto! Obrigada por participar do Natal EtherCraft.'];
 function show(n){card.hidden=false;by('zio-event-speech').textContent=speeches[n];by('step-counter').hidden=false;by('step-counter').textContent='Etapa '+n+' de 6';document.querySelector('.progress').hidden=false;document.querySelectorAll('.step').forEach(el=>el.classList.toggle('step-active',el.id==='step-'+n));document.querySelectorAll('.progress span').forEach((el,i)=>el.classList.toggle('on',i<n));}
-const deadline=Date.parse('2026-12-24T23:55:00-03:00');
+const deadline=Date.parse('2026-12-24T23:00:00-03:00');
 const midnight=Date.parse('2026-12-25T00:00:00-03:00');
 const choosing=(c,p)=>c?.ativo && c.total>=4 && ['inscricoes','sorteio','presentes'].includes(c.fase) && p?.sorteadoUid && p.parNatal==='jogador' && Date.now()<midnight;
 const nextGift=p=>p?.escolha2?3:p?.escolha?2:1;
@@ -148,7 +148,7 @@ card.hidden=true;by('step-counter').hidden=true;document.querySelector('.progres
  return;}
  if(!entry.sorteadoUid){
  previous='wait';note.textContent='Inscrição confirmada!';if(Date.now()>=deadline && (config.total||0)<4){by('zio-event-speech').textContent='As inscrições terminaram sem atingir o mínimo de 4 jogadores. Aguarde a administração.';return;}
- by('zio-event-speech').textContent=(config.total||0)<4?'Volte mais tarde! Ainda estamos reunindo os nomes. Com 4 inscritos, vamos formar os pares e liberar a escolha dos 3 presentes.':'Estou formando os pares! Assim que conhecer seu amigo secreto, escolha 3 presentes para ele. Se ficar sem par em 24/12 às 23h55, eu mesma vou te dar os 3 presentes.';
+ by('zio-event-speech').textContent=(config.total||0)<4?'Volte mais tarde! Ainda estamos reunindo os nomes. Com 4 inscritos, vamos formar os pares e liberar a escolha dos 3 presentes.':'O sorteio está em andamento! Assim que conhecer seu amigo secreto, escolha 3 presentes para ele. Se ficar sem par em 24/12 às 23h00, eu mesma vou te dar os 3 presentes.';
  return;}
  if(previous==='wait'&&choosing(config,entry))window.dispatchEvent(new CustomEvent('ether-alert',{detail:'Seu amigo secreto está disponível! Escolha os 3 presentes.'}));
  previous='draw';
@@ -157,11 +157,11 @@ card.hidden=true;by('step-counter').hidden=true;document.querySelector('.progres
  if(choosing(config,entry)){
    writing=true;show(4);note.textContent+=' Presente '+nextGift(entry)+' de 3';
    by('btn-confirmar').textContent=nextGift(entry)===3?'Confirmar terceiro presente':'Salvar e escolher o próximo';
-   by('zio-event-speech').textContent='Personalize os 3 presentes até a virada de 24 para 25/12 (Brasília). Eu sorteio os que faltarem!';
+   by('zio-event-speech').textContent='Personalize os 3 presentes até 25/12 às 00h00 (Brasília). O site completa as escolhas que faltarem!';
  }else by('zio-event-speech').textContent='Prazo encerrado. A Zio cuida do presente surpresa na árvore de Natal.';
  return;
 }
-if(config.fase==='encerrado'){note.textContent='Evento encerrado.';return;}if(open(config)&&!entry){note.textContent='Inscrições até 24/12 às 23h55 (Brasília). Escolha 3 presentes quando seu par for revelado.';by('input-nome').value=nick;show(1);return;}note.textContent=entry?'Inscrição confirmada. Aguarde o sorteio.':'Inscrições encerradas.';}
+if(config.fase==='encerrado'){note.textContent='Evento encerrado.';return;}if(open(config)&&!entry){note.textContent='Inscrições até 24/12 às 23h00 (Brasília). Escolha os 3 presentes até 25/12 às 00h00.';by('input-nome').value=nick;show(1);return;}note.textContent=entry?'Inscrição confirmada. Aguarde o sorteio.':'Inscrições encerradas.';}
 async function action(fn){if(busy)return;busy=true;try{await fn()}catch(e){note.textContent='Não foi possível concluir: '+(e.message||e.code)}finally{busy=false}}
 by('btn-nome').onclick=()=>action(async()=>{if(laboratory)return;if(adminPreview){by('resultado-sorteio').textContent='Aventureiro de teste';show(2);return;}const ref=doc(event,'participantes',user.uid);const register=count=>runTransaction(db,async tx=>{const c=(await tx.get(event)).data(),p=await tx.get(ref);if(!open(c)||p.exists()||c.total>=499)throw Error('Inscrição indisponível');if(count)tx.update(event,{total:(c.total??0)+1});tx.set(ref,{nick,finalizado:false,inscritoEm:serverTimestamp()});});try{await register(true)}catch(e){if(e.code!=='permission-denied'||config.total!=null)throw e;await register(false)}});
 by('btn-sortear').onclick=()=>show(3);by('btn-continuar-escolha').onclick=()=>show(4);
