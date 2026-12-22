@@ -1,0 +1,30 @@
+name: Amigo Secreto do site
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * 22-25 12 *'
+permissions:
+  contents: read
+  id-token: write
+concurrency: natal-ethercraft-2026
+jobs:
+  sorteio:
+    if: github.ref == 'refs/heads/main' && vars.NATAL_2026_ATIVO == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          test "$(date -u +%Y)" = 2026
+          node scripts/teste-sorteio.mjs
+          npm install --prefix scripts --ignore-scripts --no-save firebase-admin@13
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.NATAL_PROVIDER }}
+          service_account: ${{ vars.NATAL_CONTA }}
+      - run: node scripts/sorteio-natal.mjs
