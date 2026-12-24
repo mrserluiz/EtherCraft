@@ -1,6 +1,6 @@
 import {auth,db} from '../../firebase.js';
 import {watchIdentity,translateSummary} from '../../guardian-book.js?v=561';
-import {doc,onSnapshot,runTransaction} from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
+import {collection,getDocsFromServer,doc,onSnapshot,runTransaction} from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
 
 const names=['Estrela de Armênia','Luz da Noite de Natal','Relíquia da Zio'];
 const message='Que seu Natal seja repleto de aventuras e felicidades!';
@@ -22,6 +22,31 @@ export function startLab(user,nick,show,note,card){
   reset.hidden=true;
   reset.style.cssText='margin-top:12px;border-color:#e7ba8c;background:#59304b;color:#fff4df';
   panel.append(reset);
+  const batch=document.createElement('details');
+  batch.style.cssText='margin:14px 0;overflow-wrap:anywhere;text-align:left';
+  batch.innerHTML='<summary style="cursor:pointer">Simulação coletiva na árvore</summary><p>Prévia dos inscritos atuais. Cada jogador recebe três caixas de teste numeradas. Nenhum item vai para o inventário.</p><button type="button">Conferir lote</button><p role="status"></p><ol></ol><p>Com a versão coletiva da ZioIA instalada, entre como administrador no Minecraft e use <code>/zioia evento lote iniciar</code>. Clique com o botão direito para simular a retirada.</p><p>Consultar • <code>/zioia evento lote status</code><br>Remover o lote • <code>/zioia evento lote limpar</code></p><p>As caixas somem em até 10 minutos. A lista é uma prévia, pode mudar com novas inscrições e não confirma a entrega.</p>';
+  panel.append(batch);
+  const check=batch.querySelector('button'),report=batch.querySelector('p[role]'),roster=batch.querySelector('ol');
+  check.onclick=async()=>{
+    check.disabled=true;
+    roster.replaceChildren();
+    report.textContent='Conferindo inscrições…';
+    try{
+      const snap=await getDocsFromServer(collection(db,'eventos','amigo-secreto-2026','participantes'));
+      if(stopped||auth.currentUser?.uid!==uid)return;
+      const players=new Map(snap.docs.map(d=>[d.id,d.data()]));
+      const n=players.size;
+      const pending=[...players].filter(([id,r])=>!r.sorteadoUid||(id===r.sorteadoUid?r.parNatal!=='zio':players.get(r.sorteadoUid)?.sorteadoUid!==id)).length;
+      report.textContent=!n||n>24?'O laboratório aceita de 1 a 24 participantes.':pending?pending+' participante(s) sem par confirmado. Aguarde o sorteio.':n+' participantes · '+(3*n)+' caixas previstas · Picareta, espada e pá.';
+      if(n<=24&&!pending)for(const id of [...players.keys()].sort()){
+        const li=document.createElement('li');
+        li.textContent=players.get(id).nick||'Sem nick';
+        roster.append(li);
+      }
+    }catch{report.textContent='Não foi possível consultar as inscrições. Confira o acesso administrativo.';}
+    finally{check.disabled=false;}
+  };
+
   const confirm=by('btn-confirmar');
   const register=by('btn-nome');
   function defaults(){
