@@ -1,6 +1,6 @@
 import {openCronogramas} from './admin-cronogramas.js?v=2';
 import {openEventEditor} from './eventos-editor.js?v=5';
-import {adminPanel} from './amigo-secreto-admin.js?v=5';
+import {adminPanel} from './amigo-secreto-admin.js?v=24';
 import {openZio,closeZio} from './zio-admin.js?v=20261214-zio1';
 import { auth, db, firebaseConfigured, authPersistenceReady } from './firebase.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js';
