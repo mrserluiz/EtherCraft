@@ -8,7 +8,7 @@ export {auth,db,authPersistenceReady,onAuthStateChanged,doc,getDocFromServer,onS
 export async function adminPanel(user,root){
  const status=root.querySelector('[data-status]'), active=root.querySelector('[data-active]'), phase=root.querySelector('[data-phase]'), save=root.querySelector('[data-save]'), draw=root.querySelector('[data-draw]'), body=root.querySelector('tbody');
  let config={},ready=false,busy=false,closed=false,rows=[];
- const drawTime=Date.parse("2026-12-24T23:00:00-03:00");const update=()=>{save.disabled=!ready||busy;draw.disabled=!ready||busy||!config.ativo||config.fase!=='sorteio'||config.sorteado===true||Date.now()<drawTime||rows.length<4||rows.length>499;active.disabled=phase.disabled=!ready||busy;};
+ const drawTime=Date.parse("2026-12-24T23:00:00-03:00");const update=()=>{save.disabled=!ready||busy;draw.disabled=!ready||busy||!config.ativo||!['inscricoes','sorteio'].includes(config.fase)||config.sorteado===true||rows.length<4||rows.length>499;active.disabled=phase.disabled=!ready||busy;};
  const verify=async()=>{if(closed||auth.currentUser?.uid!==user.uid||(await getDocFromServer(doc(db,'usuarios',user.uid))).data()?.role!=='admin')throw Error('Sem permissão administrativa');};
  const report=e=>{status.textContent=e.message||String(e);};
  const a=onSnapshot(eventRef,{includeMetadataChanges:true},s=>{if(closed||s.metadata.hasPendingWrites)return;config=s.data()||{};ready=!s.metadata.fromCache;active.checked=config.ativo===true;phase.value=config.fase||'inscricoes';status.textContent=ready?'Configuração carregada.':'Aguardando conexão…';update();},e=>{ready=false;report(e);update();});
@@ -16,11 +16,38 @@ export async function adminPanel(user,root){
  save.onclick=async()=>{busy=true;update();try{await verify();const enabled=active.checked,next=phase.value;
 const count=(await getDocsFromServer(entries)).size;
 if(next==='sorteio'&&Date.now()<Date.parse('2026-12-24T23:00:00-03:00'))throw Error('Inscrições até 24/12 às 23h00 de Brasília.');await runTransaction(db,async tx=>{const s=await tx.get(eventRef),c=s.data()||{};if(c.sorteado&&['inscricoes','sorteio'].includes(next))throw Error('Sorteio já realizado; não reabra inscrições.');if(next==='presentes'&&!c.sorteado)throw Error('Realize o sorteio primeiro.');tx.set(eventRef,{total:Math.max(count,c.total||0),ativo:enabled,fase:next,atualizadoEm:serverTimestamp()},{merge:true});});status.textContent='Configuração salva.';}catch(e){report(e)}finally{busy=false;update()}};
- draw.hidden=true;draw.onclick=null;
+ draw.hidden=false;draw.textContent='Sortear pendentes';
+ const watch=document.createElement('label');
+ const automatic=document.createElement('input');automatic.type='checkbox';
+ watch.append(automatic,' Acompanhar novas inscrições e fechar às 23h enquanto este painel estiver aberto');
+ draw.after(watch);
+ async function pair(){
+   if(busy||closed||draw.disabled)return;
+   busy=true;update();
+   try{
+     await verify();
+     const {plan}=await import('./pares-natal.js?v=1');
+     const all=await getDocsFromServer(entries);
+     const count=await runTransaction(db,async tx=>{
+       const event=(await tx.get(eventRef)).data();
+       const docs=await Promise.all(all.docs.map(d=>tx.get(d.ref)));
+       const job=plan(event,new Map(docs.map(d=>[d.id,d.data()])),Date.now());
+       if(!job||closed)return 0;
+       for(const [id,data] of job.updates)tx.update(doc(entries,id),data);
+       tx.update(eventRef,job.event);
+       return job.updates.size;
+     });
+     status.textContent=count+' novos participantes sorteados. Pares anteriores preservados.';
+   }catch(e){report(e)}finally{busy=false;update()}
+ }
+ draw.onclick=pair;
+ const follow=setInterval(()=>{
+   if(automatic.checked && (Date.now()>=drawTime||rows.filter(d=>!d.data().sorteadoUid).length>=2))pair();
+ },15000);
  const link=document.createElement('a');
  link.className='btn btn-secondary';
  link.href=new URL('./modules/amigo-secreto/index.html?lab=56',import.meta.url).href;
  link.textContent='Abrir laboratório do Amigo Secreto';
  root.append(link);
- const timer=setInterval(update,10000);update();return ()=>{clearInterval(timer);link.remove();closed=true;a();b();save.onclick=draw.onclick=null;ready=false;update();body.replaceChildren();};
+ const timer=setInterval(update,10000);update();return ()=>{clearInterval(timer);clearInterval(follow);watch.remove();link.remove();closed=true;a();b();save.onclick=draw.onclick=null;ready=false;update();body.replaceChildren();};
 }
