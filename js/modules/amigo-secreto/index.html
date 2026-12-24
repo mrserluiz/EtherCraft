@@ -184,7 +184,7 @@ if(!laboratory)onSnapshot(event,{includeMetadataChanges:true},s=>{ready=!s.metad
 await authPersistenceReady;
 onAuthStateChanged(auth,async u=>{const seq=++authSeq;stop();previous=null;writing=false;adminPreview=false;authReady=false;user=u;entry=null;nick='';profileReady=entryReady=false;render();if(!u){authReady=true;if(laboratory)note.textContent='Entre com sua conta administrativa para acessar o laboratório.';render();return;}try{const p=await getDocFromServer(doc(db,'usuarios',u.uid));if(seq!==authSeq||auth.currentUser?.uid!==u.uid)return;nick=p.data()?.minecraftNick||'';profileReady=true;authReady=true;if(laboratory){
   if(p.data()?.role!=='admin'){note.textContent='Laboratório reservado à administração.';return;}
-  const {startLab}=await import('./lab.js?v=561');
+  const {startLab}=await import('./lab.js?v=571-lote');
   if(seq!==authSeq||auth.currentUser?.uid!==u.uid)return;
   stop=startLab(u,nick,show,note,card);
   return;
