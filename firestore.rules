@@ -185,7 +185,24 @@ service cloud.firestore {
         && (!request.resource.data.get('sorteado',false) || (drawTime() && request.resource.data.total >= 4))
         && (!resource.data.get('sorteado',false) || request.resource.data.sorteado));
 
+      // Duplicidades: a cópia integral e a saída da lista são inseparáveis.
+      match /arquivados/{uid} {
+        allow get, list: if isAdmin();
+        allow create: if isAdmin()
+          && request.resource.data.keys().hasOnly(['original','por','em'])
+          && request.resource.data.por == request.auth.uid
+          && request.resource.data.em == request.time
+          && request.resource.data.original == get(/databases/$(database)/documents/eventos/amigo-secreto-2026/participantes/$(uid)).data
+          && !existsAfter(/databases/$(database)/documents/eventos/amigo-secreto-2026/participantes/$(uid));
+      }
       match /participantes/{uid} {
+        allow delete: if isAdmin() && inTime()
+          && evento().ativo && evento().fase == 'inscricoes' && !evento().get('sorteado',false)
+          && resource.data.keys().hasOnly(['nick','finalizado','inscritoEm'])
+          && resource.data.finalizado == false
+          && !exists(/databases/$(database)/documents/eventos/amigo-secreto-2026/arquivados/$(uid))
+          && existsAfter(/databases/$(database)/documents/eventos/amigo-secreto-2026/arquivados/$(uid))
+          && getAfter(/databases/$(database)/documents/eventos/amigo-secreto-2026).data.total == evento().total - 1;
         function dono() {
           return isSignedIn() && request.auth.uid == uid;
         }
@@ -194,7 +211,7 @@ service cloud.firestore {
         }
         allow get: if dono() || isAdmin() || isZio();
         allow list: if isAdmin() || isZio();
-        allow create: if dono() && inTime() && !evento().get('sorteado',false)
+        allow create: if dono() && !exists(/databases/$(database)/documents/eventos/amigo-secreto-2026/arquivados/$(uid)) && inTime() && !evento().get('sorteado',false)
           && (evento().get('total',0) < 499 && getAfter(/databases/$(database)/documents/eventos/amigo-secreto-2026).data.total == evento().get('total',0)+1)
           && evento().ativo == true && evento().fase == 'inscricoes'
           && request.resource.data.keys().hasOnly(['nick','finalizado','inscritoEm'])
