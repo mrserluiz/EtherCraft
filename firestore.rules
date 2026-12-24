@@ -204,6 +204,20 @@ service cloud.firestore {
           && request.resource.data.nick == get(/databases/$(database)/documents/usuarios/$(uid)).data.minecraftNick
           && request.resource.data.finalizado == false
           && request.resource.data.inscritoEm == request.time;
+        function adminNatal() {
+          let d = request.resource.data;
+          let t = d.sorteadoUid;
+          return isAdmin() && evento().ativo && evento().total >= 4
+            && evento().fase in ['inscricoes','sorteio'] && !evento().get('sorteado',false)
+            && !('sorteadoUid' in resource.data) && resource.data.finalizado == false
+            && t is string && d.sorteadoNick is string
+            && d.diff(resource.data).affectedKeys().hasOnly(['sorteadoUid','sorteadoNick','parNatal','reservaNatal','reservaNatal2','reservaNatal3'])
+            && d.reservaNatal is string && d.reservaNatal2 is string && d.reservaNatal3 is string
+            && ((d.parNatal == 'jogador' && t != uid
+              && getAfter(/databases/$(database)/documents/eventos/amigo-secreto-2026/participantes/$(t)).data.sorteadoUid == uid)
+              || (drawTime() && d.parNatal == 'zio' && t == uid && d.sorteadoNick == 'Zio'));
+        }
+        allow update: if adminNatal();
         function giftSlot(key, name, msg, last) {
           let d = request.resource.data;
           return !(key in resource.data)
