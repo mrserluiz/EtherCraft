@@ -84,6 +84,7 @@
     const id=String(row.id||'');
     const title=foldSearch(row.titulo||row.nome||'');
     const hint=foldSearch([row.tipo,row.categoria,row.subtitulo,row.tema].join(' '));
+    if(type==='economia')return 'Mecânicas de Economia';
     if(row.grupo)return String(row.grupo);
     if(type==='receitas'){
       if(/sopa|ensopado|comida|panqueca|bolo/.test(title))return 'Culinária';
@@ -178,7 +179,7 @@
 
   const typeLabel = {
     receitas: 'receita', mobs: 'mob', encantamentos: 'encantamento',
-    dimensoes: 'dimensão', economia: 'conteúdo', mecanicas: 'mecânica'
+    dimensoes: 'dimensão', mitologia: 'artigo', economia: 'conteúdo', mecanicas: 'mecânica'
   }[type] || 'conteúdo';
 
   const categoryMeta = {
@@ -187,7 +188,8 @@
     mobs: { icon: '🐲', iconImage: 'assets/images/wiki/category-icons/bestiario.png', title: 'BESTIÁRIO', eyebrow: '', descriptionLines: ['Criaturas, chefes, características e recompensas', 'encontradas pelo mundo.'] },
     dimensoes: { icon: '🌌', iconImage: 'assets/images/wiki/category-icons/dimensoes.png', title: 'Dimensões', eyebrow: '', descriptionLines: ['Mundos especiais, portais, perigos', 'e recursos exclusivos.'] },
     encantamentos: { icon: '✨', iconImage: 'assets/images/wiki/category-icons/encantamentos.png', title: 'Encantamentos', eyebrow: '', descriptionLines: ['Efeitos especiais e os equipamentos', 'em que podem ser aplicados.'] },
-    economia: { icon: '💰', iconImage: 'assets/images/wiki/category-icons/economia.png', title: 'Economia', eyebrow: '', descriptionLines: ['Comércio, recompensas, moedas e circulação de recursos.'] }
+    mitologia: { icon: '📜', title: 'Mitologia', eyebrow: '', descriptionLines: ['Deuses, povos e lendas de EtherCraft.'] },
+    economia: { icon: '💰', iconImage: 'assets/images/wiki/category-icons/economia.png', title: 'Mecânicas de Economia', eyebrow: '', descriptionLines: ['Comércio, recompensas, moedas e circulação de recursos.'] }
   }[type] || { icon: '📖', title: 'Wiki', eyebrow: 'Categoria', description: 'Conteúdo oficial do EtherCraft.' };
 
   function getSitePrefix() {
@@ -1019,6 +1021,20 @@
     }
     editorTitle.textContent = id ? `Editar ${typeLabel}` : `Adicionar ${typeLabel}`;
     editorFields.innerHTML = fieldsFor(entry) + authorFields(entry);
+    if (type === 'mitologia') {
+      const groups = ["Primordiais","Deuses da Natureza","Deuses da Humanidade","Campeões Divinos","Valquírias","Povos Originários","Crônicas e Lendas","Cultos e Santuários","Relíquias Divinas"];
+      const label = document.createElement('label');
+      label.textContent = 'Divisão de Mitologia';
+      const select = document.createElement('select');
+      select.name = 'grupo';
+      select.required = true;
+      select.add(new Option('Selecione uma divisão', ''));
+      if (entry?.grupo && !groups.includes(entry.grupo)) groups.push(entry.grupo);
+      for (const group of groups) select.add(new Option(group, group));
+      select.value = entry?.grupo || '';
+      label.append(select);
+      editorFields.append(label);
+    }
     pendingUploads = 0;
     savingEntry = false;
     bindUploadFields();
@@ -1089,6 +1105,7 @@
     try {
       const data = new FormData(editorForm);
       const entry = formToEntry(data);
+      if (type === 'mitologia') entry.grupo = formValue(data, 'grupo');
       for (const field of ['tema', 'conselho', 'notaMargem']) entry[field] = formValue(data, field);
       await persistEntry(entry);
       const label = entry.nome || entry.titulo || 'Conteúdo';
