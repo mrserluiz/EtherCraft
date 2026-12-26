@@ -75,8 +75,11 @@
       if (!window.EtherCraftWikiStorage) await import('./wiki-firestore.js');
       api = await window.EtherCraftWikiStorage.ready;
     } catch {}
-    await Promise.all(cards.map(async card => {
-      const page = new URL(card.href).pathname.split('/').pop().replace('.html','');
+    await Promise.all(cards.flatMap(card => {
+      const sources = [card.href];
+      if (card.href.endsWith('/mecanicas.html')) sources.push(new URL('economia.html',card.href).href);
+      return sources.map(async href => {
+      const page = new URL(href).pathname.split('/').pop().replace('.html','');
       const type = page === 'bestiario' ? 'mobs' : page;
       let rows = [];
       if (api) try {
@@ -93,13 +96,14 @@
         rows = await (await fetch('../data/wiki/'+type+'.json',{cache:'no-store'})).json();
       } catch { return; }
       if (!Array.isArray(rows)) return;
-      articles.set(card,rows.flatMap(row => {
+      articles.set(card,(articles.get(card)||[]).concat(rows.flatMap(row => {
         const name = row?.nome || row?.titulo;
         if (!name || !row.id || /de exemplo$/i.test(name)) return [];
-        return [{name,href:card.href+'#'+encodeURIComponent(row.id),
-          terms:normalize(searchTerms(row))}];
-      }));
+        return [{name,href:href+'#'+encodeURIComponent(row.id),
+          terms:normalize([searchTerms(row),row.grupo].join(" "))}];
+      })));
       updateCards();
+      });
     }));
   }
   function updateCards() {
