@@ -195,6 +195,15 @@ function openFestive(user){
     }
   }
   function select(id){
+    const social=document.getElementById('redes');
+    social.hidden=id!=='redes';
+    if(!social.hidden && !social.childElementCount){
+      social.textContent='Carregando demonstração…';
+      import('./social-demo.js').then(({mount})=>{
+        if(!closed && auth.currentUser?.uid===user.uid && !social.childElementCount)
+          mount(social,user.displayName || user.uid);
+      }).catch(()=>{if(!closed) social.textContent='Não foi possível abrir a demonstração.'});
+    }
     document.getElementById('eventos-area').hidden=id!=='eventos-area';regular.hidden=id!=='gestao';festive.hidden=id!=='festas';document.getElementById('ziolabs').hidden=id!=='ziolabs';
     document.getElementById('cronogramas').hidden=id!=='cronogramas';
     for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.getAttribute('aria-controls')===id));
@@ -208,7 +217,7 @@ function openFestive(user){
   selectEvent('event-editor');
   for(const b of tabs.children)b.onclick=()=>select(b.getAttribute('aria-controls'));
   tabs.hidden=false;
-  select(location.hash==='#event-editor'||location.hash==='#amigo-admin'?'eventos-area':location.hash==='#festas'?'festas':location.hash==='#ziolabs'?'ziolabs':location.hash==='#cronogramas'?'cronogramas':'gestao');
+  select(location.hash==='#redes'?'redes':location.hash==='#event-editor'||location.hash==='#amigo-admin'?'eventos-area':location.hash==='#festas'?'festas':location.hash==='#ziolabs'?'ziolabs':location.hash==='#cronogramas'?'cronogramas':'gestao');
   if(location.hash==='#amigo-admin')selectEvent('amigo-admin');
   update();
   const unsubscribe=onSnapshot(ref,{includeMetadataChanges:true},snap=>{
@@ -254,6 +263,9 @@ if (!firebaseConfigured || !auth || !db) {
 
   onAuthStateChanged(auth, async (user) => {
     stopFestive();
+    const social=document.getElementById('redes');
+    social.hidden=true;
+    social.replaceChildren();
     stopAmigo();
     stopEvents();
     stopCronogramas();
