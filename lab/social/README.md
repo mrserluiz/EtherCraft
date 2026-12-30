@@ -1,7 +1,22 @@
 # Redes Sociais · Instagram @ethercraft.oficial
 30/12/2026 · Desenvolvimento isolado · Sem autorização para produção
 
-## Desenvolvimento
+## V0.2 • 30/12/2026
+
+O ponto de entrada do novo Worker é lab/social/api.mjs. O arquivo worker.mjs permanece apenas como teste de contrato da V0.1. A aba continua em modo local até configurar a origem do Worker em js/social-demo.js. Não há envio real. A conexão da interface ao Worker foi testada com rede e DOM simulados.
+
+    node lab/social/api-test.mjs
+
+O teste substitui a origem apenas em memória. Usa chaves efêmeras e intercepta as requisições para simular Google, Firestore e Meta. Abrange sessão inválida, perfil comum, integridade da revisão, conflito durante revogação, tentativa dupla, recuperação da revisão, conta divergente e fluxo integrado. Não comprova a configuração IAM, validação real de tokens, limites de CPU, concorrência do Firestore real ou layout.
+
+### Preparação de homologação
+
+1. Revisar isolamento, custo e permissões antes de configurar a infraestrutura. Não executar deploy pelo fluxo do Hosting. No Worker Free separado, definir MODE como lab e SITE_ORIGIN como a origem HTTPS exata do painel de testes, sem barra final. Usar apenas origem controlada. Inserir FIREBASE_KEY, SERVICE_EMAIL e SERVICE_KEY (PKCS8 em PEM) diretamente nos segredos do Worker. Usar identidade de serviço dedicada e restrita. A REST API com credencial de serviço usa IAM e ignora regras de cliente. Avaliar o alcance sobre o banco compartilhado antes de conceder acesso. Não conceder papel Editor ou Owner. Bloquear implantação se o isolamento for insuficiente.
+2. Verificar com emulador que clientes não podem ler ou gravar socialLabAccess, socialLabAudit, socialLabDrafts nem socialLabReservations. Nenhuma regra foi alterada. Para cada UID de teste autorizado, o responsável mantém socialLabAccess/{uid} com booleanos active, read, save, approve, simulate e account. Exigir active e read mais a operação específica. Revogar com active=false. A conexão confere a sessão com accounts:lookup e verifica o perfil com o token do usuário. A transação relê cargo e concessão no servidor.
+3. Só no build de homologação, preencher a constante WORKER com a origem HTTPS conferida, nunca por query string. Confirmar CORS, Content-Length, CPU e falhas de autenticação. Selecionar JPEG fictício. O painel envia legenda e hash da foto, sem bytes da imagem. A mesma foto e legenda identificam a mesma revisão. Para recuperar o estado ou aprovar em outro dispositivo, selecionar o mesmo JPEG e legenda e clicar em Consultar revisão. Alterar conteúdo produz outra revisão. Na simulação um administrador com ambas as permissões pode aprovar o próprio rascunho. A auditoria usa horário do servidor e UID. Falhas anteriores à identificação do usuário não geram evento no Firestore. O histórico visível ainda é local.
+4. O botão de leitura da conta exige account e ALLOW_ACCOUNT_READ=yes. Só habilitar após autorização do titular e configuração de IG_TOKEN e IG_USER_ID como segredos no Worker. [Consulta oficial](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/get-started) restrita a user_id e username. A conta esperada é fixa. Não há callback OAuth implementado, renovação automática ou rota de publicação. Desabilitar logs de credenciais e remover segredos de teste ao terminar. Nenhum token no GitHub, Firestore ou chat.
+
+### Histórico da V0.1
 Na cópia da branch, abrir pages/admin.html#redes com o login individual de administrador já existente. A demonstração usa uma imagem JPEG local de até 5 MiB (limite escolhido para o protótipo), uma legenda, um rascunho por vez e histórico volátil. Editar cancela a aprovação. A troca de perfil é fictícia. Recarregar descarta tudo. Não há conexão entre a interface e o Worker nesta fase. A entrada padrão do Worker responde 503.
 
 Executar na raiz com Node 24
