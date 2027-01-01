@@ -3,7 +3,7 @@
 ## Identificação
 
 - **Nome:** Toupeira das Neves
-- **Nome interno/ID:** a definir
+- **Nome interno/ID:** `snow_mole`
 - **Categoria:** criatura pacífica
 - **Origem:** a definir
 - **Status:** planejamento
