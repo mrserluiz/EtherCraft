@@ -65,6 +65,17 @@
 
 As respostas serão registradas aqui em ordem, preservando as decisões aprovadas.
 
+
+### Resposta 2 — Habitat
+
+Os pinguins aparecerão em:
+
+- praias congeladas;
+- lagos congelados;
+- oceanos congelados.
+
+O spawn deverá priorizar regiões com água e gelo, permitindo que eles nadem e deslizem naturalmente.
+
 ## Pendências
 
 - [ ] Definir conceito final
