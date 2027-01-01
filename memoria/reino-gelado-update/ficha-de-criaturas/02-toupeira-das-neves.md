@@ -143,6 +143,13 @@ Jogadores poderão atacar a Toupeira das Neves normalmente. Ela não será invul
 - O único mob que terá hostilidade específica contra ela será o Esqueleto Errante.
 - Não terá ataque próprio; sua defesa será fugir e retornar ao habitat.
 
+
+### Resposta 13 — Esqueleto Errante
+
+- O Esqueleto Errante atacará a Toupeira normalmente quando estiver ao alcance.
+- A Toupeira poderá escapar entrando na neve fofa.
+- O Esqueleto Errante não terá capacidade especial de persegui-la ou atacá-la enquanto estiver escondida dentro do bloco.
+
 ## Pendências
 
 - [ ] Definir conceito final
