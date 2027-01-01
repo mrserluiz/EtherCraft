@@ -129,6 +129,14 @@ O spawn deverá priorizar regiões com água e gelo, permitindo que eles nadem e
 - Poderá nadar e deslizar desde pequeno.
 - Crescerá no tempo padrão dos filhotes do Minecraft.
 
+
+### Resposta 10 — Defesa do grupo
+
+- Todo o grupo próximo poderá reagir quando um ovo, filhote ou membro do grupo for atacado.
+- Os pinguins não ameaçarão nem atacarão jogadores sem motivo.
+- A agressividade será ativada apenas após ataque direto ou quebra de ovo presenciada.
+- Depois de alguns segundos, o grupo retornará ao comportamento pacífico.
+
 ## Pendências
 
 - [ ] Definir conceito final
