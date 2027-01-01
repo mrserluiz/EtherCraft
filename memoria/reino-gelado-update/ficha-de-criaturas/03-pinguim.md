@@ -189,6 +189,14 @@ O modelo será validado assim que for recebido. Antes disso, nenhuma alteração
 
 Após a análise, decidiremos se será usado exatamente como recebido ou se precisará de ajustes.
 
+
+### Resposta 17 — Relação com o jogador
+
+- Sem interação, os pinguins normalmente ignorarão os jogadores.
+- Poderão se aproximar por curiosidade.
+- Seguirão jogadores que estejam segurando peixe.
+- Não fugirão automaticamente apenas pela aproximação do jogador.
+
 ## Pendências
 
 - [ ] Definir conceito final
