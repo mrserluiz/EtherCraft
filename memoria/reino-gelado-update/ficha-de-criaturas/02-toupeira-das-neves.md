@@ -291,6 +291,13 @@ O resgate não terá uma animação exclusiva. A criatura reutilizará as anima�
 - Também poderá deixar couro de coelho renomeado para **Couro Nevado**.
 - A Bola de Gelo da 26.4 permanece como drop planejado.
 
+
+### Resposta 30 — Chances dos drops
+
+- **Peixe:** 80%.
+- **Couro Nevado:** 60%.
+- **Bola de Gelo da 26.4:** 30%.
+
 ## Pendências
 
 - [ ] Definir conceito final
