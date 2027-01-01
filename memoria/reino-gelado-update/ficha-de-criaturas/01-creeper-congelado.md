@@ -145,6 +145,13 @@ A compatibilidade será definida por testes, e não apenas por suposição técn
 - A implementação reutilizará esse sistema, alterando a cor, a aparência e o efeito para representar congelamento.
 - O efeito deverá funcionar de forma temporária e permanecer concentrado no local da explosão.
 
+
+### Resposta 12 — Imunidade das criaturas geladas
+
+- Criaturas naturalmente geladas continuam recebendo o dano normal da explosão.
+- Elas não recebem o efeito de congelamento, lentidão ou qualquer efeito secundário da nuvem.
+- A imunidade se aplica somente ao congelamento, não ao dano físico da explosão.
+
 ## Pendências
 
 - [ ] Definir nome interno/ID
