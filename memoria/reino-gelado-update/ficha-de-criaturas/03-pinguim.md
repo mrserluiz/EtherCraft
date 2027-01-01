@@ -175,6 +175,20 @@ Todos serão itens vanilla existentes, sem criação de materiais novos para os 
 - **Bolas de neve:** 50%.
 - **Penas:** 80%.
 
+
+### Resposta 16 — Validação do modelo comunitário
+
+O modelo será validado assim que for recebido. Antes disso, nenhuma alteração será definida. Serão avaliados:
+
+- textura;
+- escala;
+- pivôs;
+- animações;
+- compatibilidade com BetterModel;
+- compatibilidade Java/Bedrock/Geyser.
+
+Após a análise, decidiremos se será usado exatamente como recebido ou se precisará de ajustes.
+
 ## Pendências
 
 - [ ] Definir conceito final
