@@ -76,6 +76,12 @@ Os pinguins aparecerão em:
 
 O spawn deverá priorizar regiões com água e gelo, permitindo que eles nadem e deslizem naturalmente.
 
+
+### Resposta 3 — Tamanho dos grupos
+
+- Os pinguins nascerão em grupos de 3 a 6 indivíduos.
+- O sistema deverá controlar a densidade de spawn para evitar superpopulação e impacto de desempenho/lag.
+
 ## Pendências
 
 - [ ] Definir conceito final
