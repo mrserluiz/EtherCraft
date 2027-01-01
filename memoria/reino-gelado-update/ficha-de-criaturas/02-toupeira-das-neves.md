@@ -75,6 +75,16 @@ As respostas serão registradas aqui em ordem, preservando as decisões aprovada
 - Poderá ser atraída para fora da neve usando peixe.
 - O jogador poderá localizá-la pelo som enquanto ela estiver dentro da neve fofa.
 
+
+### Resposta 3 — Superfície, condução e terreno
+
+- Se não houver um bloco sólido seguro imediatamente acima, a Toupeira procurará automaticamente o bloco sólido mais próximo.
+- Enquanto procura ou quando necessário, poderá permanecer na superfície da neve fofa com o jogador.
+- Um novo item será planejado: vara de pesca combinada com um peixe.
+- Com esse item, o jogador poderá controlar a Toupeira por cima da neve fofa, usando uma mecânica semelhante à condução de um barco.
+- A Toupeira não gosta de andar em terra.
+- Em terra, sua velocidade cairá drasticamente, pois suas patas são adaptadas à neve e não ao solo comum, de forma semelhante às limitações de uma tartaruga fora de seu ambiente.
+
 ## Pendências
 
 - [ ] Definir conceito final
