@@ -78,6 +78,13 @@
 - Criaturas naturalmente geladas do Reino Gelado serão imunes.
 - Não haverá transformação de água, neve ou outros blocos próximos.
 
+
+### Resposta 3 — Intensidade da explosão
+
+- A explosão terá força e dano equivalentes aos do creeper normal.
+- O Creeper Congelado não terá uma explosão apenas de congelamento.
+- O resultado será: dano normal da explosão + efeito de congelamento.
+
 ## Pendências
 
 - [ ] Definir nome interno/ID
