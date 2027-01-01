@@ -157,6 +157,17 @@ As opções de som permanecem abertas para validação:
 
 A decisão final será tomada após estudos e testes sonoros.
 
+
+### Resposta 13 — Drops
+
+O Pinguim adulto poderá deixar:
+
+- peixe;
+- bolas de neve;
+- penas.
+
+Todos serão itens vanilla existentes, sem criação de materiais novos para os drops.
+
 ## Pendências
 
 - [ ] Definir conceito final
