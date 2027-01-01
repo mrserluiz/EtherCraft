@@ -123,6 +123,13 @@ A Toupeira das Neves poderá se reproduzir usando peixe vanilla como alimento de
 - A escolha final ficará sujeita a estudos e testes de sons.
 - Não será criado áudio novo nesta etapa.
 
+
+### Resposta 10 — Vida e proteção
+
+- A Toupeira terá mais vida do que um coelho, por exercer uma função de resgate.
+- Será protegida contra sufocamento e danos causados pela neve fofa.
+- Não poderá morrer naturalmente dentro do próprio habitat.
+
 ## Pendências
 
 - [ ] Definir conceito final
