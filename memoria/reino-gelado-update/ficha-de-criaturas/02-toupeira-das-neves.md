@@ -298,6 +298,11 @@ O resgate não terá uma animação exclusiva. A criatura reutilizará as anima�
 - **Couro Nevado:** 60%.
 - **Bola de Gelo da 26.4:** 30%.
 
+
+### Resposta 31 — Função do Couro Nevado
+
+O **Couro Nevado** terá exatamente as mesmas funções do couro de coelho vanilla. A alteração será apenas de nome e identidade visual.
+
 ## Pendências
 
 - [ ] Definir conceito final
