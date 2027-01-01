@@ -213,6 +213,16 @@ A Toupeira das Neves nascerá naturalmente dentro de blocos de neve fofa. Ela n�
 - Mesmo sem domesticação completa, o jogador poderá montá-la e atravessar áreas de neve fofa.
 - A montaria funcionará de maneira semelhante a um barco ou ao lavagante do Nether.
 
+
+### Resposta 21 — Controle da montaria
+
+O controle será igual ao de um porco ou lavagante:
+
+- o jogador monta na Toupeira;
+- utiliza a vara de pesca combinada com peixe;
+- direciona a criatura pela ferramenta de controle;
+- a Toupeira atravessa a neve fofa como uma montaria adaptada ao ambiente.
+
 ## Pendências
 
 - [ ] Definir conceito final
