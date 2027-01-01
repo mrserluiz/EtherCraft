@@ -107,6 +107,14 @@ O Creeper Congelado manterá integralmente os atributos do creeper normal:
 
 As diferenças ficam restritas à aparência, aos chifres, aos drops adicionais e ao efeito de congelamento após a explosão.
 
+
+### Resposta 7 — Modelo e textura
+
+- Será criado um modelo novo no Blockbench.
+- O modelo manterá o formato, a silhueta e as proporções reconhecíveis do creeper normal.
+- Os chifres serão elementos modelados próprios.
+- A textura e os detalhes de neve/pelos serão desenvolvidos especificamente para o EtherCraft.
+
 ## Pendências
 
 - [ ] Definir nome interno/ID
