@@ -248,6 +248,11 @@ O controle será igual ao de um porco ou lavagante:
 - Esse filhote perderá exclusivamente o dano por permanecer fora da neve fofa.
 - Os demais filhotes continuarão sofrendo dano fora da neve e dependerão dela para sobreviver.
 
+
+### Resposta 25 — Pedras de gelo
+
+As pedras de gelo serão representadas por um item vanilla existente. Não será criado um item novo pelo CraftEngine para essa função.
+
 ## Pendências
 
 - [ ] Definir conceito final
