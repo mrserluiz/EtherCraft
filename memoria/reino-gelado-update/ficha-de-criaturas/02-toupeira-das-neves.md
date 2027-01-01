@@ -85,6 +85,11 @@ As respostas serão registradas aqui em ordem, preservando as decisões aprovada
 - A Toupeira não gosta de andar em terra.
 - Em terra, sua velocidade cairá drasticamente, pois suas patas são adaptadas à neve e não ao solo comum, de forma semelhante às limitações de uma tartaruga fora de seu ambiente.
 
+
+### Resposta 4 — Item de controle
+
+A condução será feita com uma vara de pesca combinada com um peixe vanilla existente. Não será criado um peixe novo apenas para essa função.
+
 ## Pendências
 
 - [ ] Definir conceito final
