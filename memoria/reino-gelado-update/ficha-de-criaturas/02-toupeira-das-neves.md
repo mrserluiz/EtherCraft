@@ -284,6 +284,13 @@ O resgate não terá uma animação exclusiva. A criatura reutilizará as anima�
 - Poderá deixar a **Bola de Gelo da 26.4** como drop.
 - Peixe não será drop, mantendo sua função exclusiva de atração, reprodução e controle.
 
+
+### Correção — Drops adicionais
+
+- Peixe será um drop da Toupeira das Neves.
+- Também poderá deixar couro de coelho renomeado para **Couro Nevado**.
+- A Bola de Gelo da 26.4 permanece como drop planejado.
+
 ## Pendências
 
 - [ ] Definir conceito final
