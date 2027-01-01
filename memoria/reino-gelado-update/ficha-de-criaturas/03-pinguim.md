@@ -3,7 +3,7 @@
 ## Identificação
 
 - **Nome:** Pinguim
-- **Nome interno/ID:** a definir
+- **Nome interno/ID:** `penguin`
 - **Categoria:** criatura pacífica
 - **Origem:** modelo comunitário oferecido à comunidade, com créditos preservados
 - **Status:** planejamento
