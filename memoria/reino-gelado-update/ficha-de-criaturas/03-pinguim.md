@@ -168,6 +168,13 @@ O Pinguim adulto poderá deixar:
 
 Todos serão itens vanilla existentes, sem criação de materiais novos para os drops.
 
+
+### Resposta 14 — Chances dos drops
+
+- **Peixe:** 80%.
+- **Bolas de neve:** 50%.
+- **Penas:** 80%.
+
 ## Pendências
 
 - [ ] Definir conceito final
