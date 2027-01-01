@@ -137,6 +137,14 @@ O spawn deverá priorizar regiões com água e gelo, permitindo que eles nadem e
 - A agressividade será ativada apenas após ataque direto ou quebra de ovo presenciada.
 - Depois de alguns segundos, o grupo retornará ao comportamento pacífico.
 
+
+### Resposta 11 — Mobs hostis
+
+- Fugirão deslizando pelo gelo quando ameaçados.
+- Poderão entrar na água e nadar para longe.
+- Protegerão ovos e filhotes contra mobs que se aproximarem.
+- Ignorarão mobs hostis que estejam distantes e não representem perigo imediato.
+
 ## Pendências
 
 - [ ] Definir conceito final
