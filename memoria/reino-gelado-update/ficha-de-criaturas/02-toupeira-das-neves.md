@@ -135,6 +135,14 @@ A Toupeira das Neves poderá se reproduzir usando peixe vanilla como alimento de
 
 Jogadores poderão atacar a Toupeira das Neves normalmente. Ela não será invulnerável contra dano de jogadores; sua proteção se limita aos perigos naturais da neve fofa.
 
+
+### Resposta 12 — Defesa e relação com mobs
+
+- Quando ameaçada, a Toupeira fugirá para dentro da neve fofa.
+- Permanecerá pacífica e ignorará a presença dos demais mobs hostis.
+- O único mob que terá hostilidade específica contra ela será o Esqueleto Errante.
+- Não terá ataque próprio; sua defesa será fugir e retornar ao habitat.
+
 ## Pendências
 
 - [ ] Definir conceito final
