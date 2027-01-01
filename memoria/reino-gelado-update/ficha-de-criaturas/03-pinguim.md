@@ -82,6 +82,13 @@ O spawn deverá priorizar regiões com água e gelo, permitindo que eles nadem e
 - Os pinguins nascerão em grupos de 3 a 6 indivíduos.
 - O sistema deverá controlar a densidade de spawn para evitar superpopulação e impacto de desempenho/lag.
 
+
+### Resposta 4 — Natação e mergulho
+
+- Os pinguins nadarão muito mais rápido que o jogador.
+- Poderão mergulhar e permanecer algum tempo debaixo d’água.
+- Após o mergulho, retornarão automaticamente para uma área de gelo ou superfície adequada.
+
 ## Pendências
 
 - [ ] Definir conceito final
