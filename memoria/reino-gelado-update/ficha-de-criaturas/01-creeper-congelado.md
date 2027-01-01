@@ -177,6 +177,18 @@ A nuvem funcionará como a baforada do Dragão Ender:
 
 O dano contínuo da nuvem congelante será igual ao dano da baforada do Dragão Ender. Esse valor será usado como referência inicial e poderá ser validado durante os testes de balanceamento.
 
+
+### Resposta 17 — Forma e comportamento visual
+
+A nuvem funcionará exatamente como a baforada do Dragão Ender, incluindo:
+
+- comportamento visual equivalente;
+- partículas animadas;
+- permanência concentrada na área da explosão;
+- aplicação contínua enquanto o alvo permanecer dentro da nuvem.
+
+A implementação deverá alterar a aparência para uma versão congelante, mantendo a lógica-base da baforada.
+
 ## Pendências
 
 - [ ] Definir nome interno/ID
