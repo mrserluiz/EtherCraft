@@ -137,6 +137,14 @@ Será utilizada uma abordagem híbrida:
 
 A compatibilidade será definida por testes, e não apenas por suposição técnica.
 
+
+### Resposta 11 — Nuvem de congelamento
+
+- A nuvem deverá descer até a superfície mais próxima, não permanecendo suspensa no ar.
+- O funcionamento será baseado na mecânica da baforada do Dragão Ender.
+- A implementação reutilizará esse sistema, alterando a cor, a aparência e o efeito para representar congelamento.
+- O efeito deverá funcionar de forma temporária e permanecer concentrado no local da explosão.
+
 ## Pendências
 
 - [ ] Definir nome interno/ID
