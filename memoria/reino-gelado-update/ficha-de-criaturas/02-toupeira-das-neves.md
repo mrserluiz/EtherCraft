@@ -258,6 +258,13 @@ As Bolas de Gelo da 26.4 serão representadas por um item vanilla existente. Nã
 
 O item usado nos filhotes será a **Bola de Gelo (Ice Ball)**, adicionada na versão 26.4. Ela será reutilizada como item vanilla para acelerar o crescimento e proteger filhotes fora da neve fofa, sem criar um item novo no CraftEngine.
 
+
+### Resposta 27 — Som dentro da neve
+
+- O som da Toupeira será ouvido apenas a curta distância.
+- O som poderá variar conforme a profundidade da neve fofa em que ela estiver.
+- A variação ajudará a indicar a proximidade da criatura sem revelar sua localização de muito longe.
+
 ## Pendências
 
 - [ ] Definir conceito final
