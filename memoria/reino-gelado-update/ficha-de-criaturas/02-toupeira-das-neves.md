@@ -4,30 +4,30 @@
 
 - **Nome:** Toupeira das Neves
 - **Nome interno/ID:** a definir
-- **Categoria:** a definir
+- **Categoria:** criatura pacífica
 - **Origem:** a definir
 - **Status:** planejamento
 
 ## Biomas e habitat
 
 - **Dimensão:** Frost Realm
-- **Bioma principal:** a definir
+- **Bioma principal:** biomas gelados com neve fofa
 - **Biomas secundários:** a definir
-- **Condições de spawn:** a definir
+- **Condições de spawn:** dentro ou associada a blocos de neve fofa
 - **Estruturas associadas:** a definir
 
 ## Conceito visual
 
-- **Descrição:** a definir
+- **Descrição:** pequena, branca, do tamanho aproximado de um coelho, com pelos, garras e focinho desenvolvido para viver sob a neve.
 - **Referência visual:** a definir
 - **Variações:** a definir
-- **Tamanho:** a definir
+- **Tamanho:** aproximadamente do tamanho de um coelho
 
 ## Comportamento
 
-- **Temperamento:** a definir
-- **Movimentação:** a definir
-- **Interações:** a definir
+- **Temperamento:** pacífica
+- **Movimentação:** permanece e se desloca dentro de blocos de neve fofa; evita ficar exposta na superfície
+- **Interações:** auxilia jogadores que caem em neve fofa, atuando como criatura de resgate
 - **Animações:** a definir
 
 ## Combate
@@ -50,6 +50,16 @@
 - **Texturas Java/Bedrock:** a definir
 - **Compatibilidade Geyser:** a definir
 - **Plugin/datapack responsável:** a definir
+
+### Resposta 1 — Conceito e função
+
+- Será pequena, aproximadamente do tamanho de um coelho.
+- Terá coloração branca.
+- Possuirá pelos, garras e focinho.
+- Será pacífica.
+- Viverá dentro de blocos de neve fofa.
+- Sua função será ajudar a salvar jogadores que caírem na neve fofa.
+- Não deverá permanecer fora da neve fofa por muito tempo.
 
 ## Questionário e decisões
 
