@@ -125,6 +125,18 @@ O Creeper Congelado manterá exatamente as animações do creeper normal. Não t
 
 O Creeper Congelado poderá surgir naturalmente em todos os biomas gelados do Frost Realm. Os nomes oficiais desses biomas serão vinculados à ficha quando forem confirmados no gerador da dimensão.
 
+
+### Resposta 10 — Compatibilidade Bedrock/Geyser
+
+Será utilizada uma abordagem híbrida:
+
+- tentar manter o modelo customizado completo no Java e no Bedrock;
+- preparar uma versão simplificada caso o modelo completo apresente problemas;
+- reduzir ou adaptar efeitos visuais somente quando necessário;
+- validar o comportamento real no Bedrock/Geyser antes de fechar a implementação.
+
+A compatibilidade será definida por testes, e não apenas por suposição técnica.
+
 ## Pendências
 
 - [ ] Definir nome interno/ID
