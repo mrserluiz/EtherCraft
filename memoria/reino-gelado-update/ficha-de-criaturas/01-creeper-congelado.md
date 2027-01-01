@@ -162,6 +162,16 @@ A nuvem de congelamento permanecerá ativa por **5 segundos**.
 
 A nuvem de congelamento terá o mesmo raio da explosão do creeper original. O Creeper Congelado não terá uma área de efeito maior que a explosão normal.
 
+
+### Resposta 15 — Aplicação contínua
+
+A nuvem funcionará como a baforada do Dragão Ender:
+
+- enquanto o jogador ou mob permanecer dentro da nuvem, continuará recebendo o efeito e o dano contínuo;
+- ao sair da área, o efeito deixa de ser reaplicado e desaparece naturalmente;
+- o congelamento não será aplicado apenas uma vez;
+- criaturas geladas permanecem imunes ao efeito de congelamento, mas recebem o dano normal da explosão inicial.
+
 ## Pendências
 
 - [ ] Definir nome interno/ID
