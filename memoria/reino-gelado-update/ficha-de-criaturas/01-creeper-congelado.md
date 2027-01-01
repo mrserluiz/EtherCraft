@@ -157,6 +157,11 @@ A compatibilidade será definida por testes, e não apenas por suposição técn
 
 A nuvem de congelamento permanecerá ativa por **5 segundos**.
 
+
+### Resposta 14 — Raio da nuvem
+
+A nuvem de congelamento terá o mesmo raio da explosão do creeper original. O Creeper Congelado não terá uma área de efeito maior que a explosão normal.
+
 ## Pendências
 
 - [ ] Definir nome interno/ID
