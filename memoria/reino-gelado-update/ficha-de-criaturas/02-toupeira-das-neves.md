@@ -223,6 +223,14 @@ O controle será igual ao de um porco ou lavagante:
 - direciona a criatura pela ferramenta de controle;
 - a Toupeira atravessa a neve fofa como uma montaria adaptada ao ambiente.
 
+
+### Resposta 22 — Velocidade e profundidade da montaria
+
+- A Toupeira será mais rápida que um barco enquanto estiver sendo montada.
+- A montaria funcionará somente acima da neve fofa.
+- Ela não mergulhará na neve junto com o jogador.
+- O comportamento será semelhante ao do lavagante nesse aspecto: permanece na superfície durante a condução.
+
 ## Pendências
 
 - [ ] Definir conceito final
