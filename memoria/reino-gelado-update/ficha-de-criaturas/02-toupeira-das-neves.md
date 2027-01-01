@@ -96,6 +96,13 @@ A condução será feita com uma vara de pesca combinada com um peixe vanilla ex
 - Durante o resgate automático, a Toupeira soltará o jogador assim que alcançar um bloco sólido seguro.
 - Quando estiver sendo controlada com a vara de pesca e o peixe, o jogador poderá desmontar manualmente.
 
+
+### Resposta 6 — Detecção e domesticação funcional
+
+- A Toupeira detectará automaticamente qualquer jogador próximo que esteja na neve fofa.
+- Após receber um peixe, ficará disponível para montaria.
+- O jogador poderá montá-la e controlá-la usando a vara de pesca combinada com o peixe, que será um novo item de controle.
+
 ## Pendências
 
 - [ ] Definir conceito final
