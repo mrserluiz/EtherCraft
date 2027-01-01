@@ -104,6 +104,16 @@ O spawn deverá priorizar regiões com água e gelo, permitindo que eles nadem e
 - O peixe também será usado para reprodução.
 - O peixe poderá atrair pinguins selvagens.
 
+
+### Resposta 7 — Reprodução e proteção do ovo
+
+- Dois pinguins alimentados com peixe poderão se reproduzir.
+- A reprodução gerará um ovo.
+- Os pinguins permanecerão sobre o ovo para protegê-lo.
+- A hitbox dos pinguins atravessará o ovo, permitindo que fiquem posicionados sobre ele.
+- Jogadores e monstros poderão colidir com o ovo e quebrá-lo, seguindo uma lógica semelhante à dos ovos de tartaruga.
+- Pinguins que presenciarem um jogador quebrando o ovo ficarão agressivos contra esse jogador.
+
 ## Pendências
 
 - [ ] Definir conceito final
