@@ -150,6 +150,15 @@ Jogadores poderão atacar a Toupeira das Neves normalmente. Ela não será invul
 - A Toupeira poderá escapar entrando na neve fofa.
 - O Esqueleto Errante não terá capacidade especial de persegui-la ou atacá-la enquanto estiver escondida dentro do bloco.
 
+
+### Resposta 14 — Filhotes e cuidado materno
+
+- Filhotes gerados na superfície procurarão a neve fofa junto com a mãe.
+- Permanecerão algum tempo acompanhando a mãe e crescerão dentro da neve fofa.
+- Filhotes criados fora da neve fofa sofrerão dano gradual e morrerão se não forem levados ao habitat adequado.
+- A mãe ficará brava e demonstrará preocupação, mas não atacará o jogador.
+- Enquanto o filhote estiver fora da neve, a mãe andará de um lado para o outro de forma inquieta e emitirá rosnados.
+
 ## Pendências
 
 - [ ] Definir conceito final
