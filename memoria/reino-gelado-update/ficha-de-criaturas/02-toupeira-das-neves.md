@@ -65,6 +65,16 @@
 
 As respostas serão registradas aqui em ordem, preservando as decisões aprovadas.
 
+
+### Resposta 2 — Mecânica de resgate
+
+- Ao detectar um jogador preso na neve fofa, a Toupeira irá até ele.
+- Ela pegará o jogador e o colocará temporariamente em um slot/hitbox de montaria exclusivo, ativado somente durante o resgate.
+- Em seguida, levará o jogador até a superfície e o colocará sobre um bloco sólido.
+- Depois de concluir o resgate, retornará para dentro da neve fofa.
+- Poderá ser atraída para fora da neve usando peixe.
+- O jogador poderá localizá-la pelo som enquanto ela estiver dentro da neve fofa.
+
 ## Pendências
 
 - [ ] Definir conceito final
