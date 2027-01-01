@@ -90,6 +90,12 @@ As respostas serão registradas aqui em ordem, preservando as decisões aprovada
 
 A condução será feita com uma vara de pesca combinada com um peixe vanilla existente. Não será criado um peixe novo apenas para essa função.
 
+
+### Resposta 5 — Soltura do jogador
+
+- Durante o resgate automático, a Toupeira soltará o jogador assim que alcançar um bloco sólido seguro.
+- Quando estiver sendo controlada com a vara de pesca e o peixe, o jogador poderá desmontar manualmente.
+
 ## Pendências
 
 - [ ] Definir conceito final
