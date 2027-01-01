@@ -115,6 +115,14 @@ A condução será feita com uma vara de pesca combinada com um peixe vanilla ex
 
 A Toupeira das Neves poderá se reproduzir usando peixe vanilla como alimento de reprodução.
 
+
+### Resposta 9 — Sons
+
+- Serão reutilizados sons de animais já existentes no jogo.
+- Sons de coelho ou de outro animal vanilla poderão ser combinados e ter o pitch ajustado.
+- A escolha final ficará sujeita a estudos e testes de sons.
+- Não será criado áudio novo nesta etapa.
+
 ## Pendências
 
 - [ ] Definir conceito final
