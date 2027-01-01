@@ -277,6 +277,13 @@ A Toupeira terá:
 
 O resgate não terá uma animação exclusiva. A criatura reutilizará as animações de natação e caminhada, enquanto o jogador será colocado simplesmente sobre as costas da Toupeira.
 
+
+### Resposta 29 — Drops
+
+- A Toupeira não terá drops comuns ou materiais derivados do corpo.
+- Poderá deixar a **Bola de Gelo da 26.4** como drop.
+- Peixe não será drop, mantendo sua função exclusiva de atração, reprodução e controle.
+
 ## Pendências
 
 - [ ] Definir conceito final
