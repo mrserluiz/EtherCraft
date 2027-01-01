@@ -303,6 +303,21 @@ O resgate não terá uma animação exclusiva. A criatura reutilizará as anima�
 
 O **Couro Nevado** terá exatamente as mesmas funções do couro de coelho vanilla. A alteração será apenas de nome e identidade visual.
 
+
+### Resposta 33 — Compatibilidade Java/Bedrock
+
+A Toupeira será validada completamente nas duas plataformas antes da finalização, incluindo:
+
+- modelo e textura;
+- travessia da neve fofa;
+- resgate de jogadores;
+- montaria e controle com vara de peixe;
+- sons;
+- comportamento dos filhotes;
+- drops e itens relacionados.
+
+A ficha só será marcada como finalizada depois dos testes Java e Bedrock/Geyser.
+
 ## Pendências
 
 - [ ] Definir conceito final
