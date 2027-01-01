@@ -197,6 +197,11 @@ Após a análise, decidiremos se será usado exatamente como recebido ou se prec
 - Seguirão jogadores que estejam segurando peixe.
 - Não fugirão automaticamente apenas pela aproximação do jogador.
 
+
+### Resposta 18 — Comportamento do modelo
+
+A interação com peixe ficará pendente até recebermos o modelo comunitário. Primeiro será validado o comportamento já incluído nele; depois decidiremos se o peixe servirá para alimentação, atração, reprodução ou confiança.
+
 ## Pendências
 
 - [ ] Definir conceito final
