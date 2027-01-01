@@ -114,6 +114,13 @@ O spawn deverá priorizar regiões com água e gelo, permitindo que eles nadem e
 - Jogadores e monstros poderão colidir com o ovo e quebrá-lo, seguindo uma lógica semelhante à dos ovos de tartaruga.
 - Pinguins que presenciarem um jogador quebrando o ovo ficarão agressivos contra esse jogador.
 
+
+### Resposta 8 — Chocagem do ovo
+
+- O ovo chocará após um tempo normal, seguindo uma lógica semelhante à do ovo de tartaruga.
+- A incubação será mais rápida quando o ovo estiver sobre gelo.
+- O tipo de gelo e o multiplicador de velocidade serão definidos nos testes.
+
 ## Pendências
 
 - [ ] Definir conceito final
