@@ -103,6 +103,13 @@ A condução será feita com uma vara de pesca combinada com um peixe vanilla ex
 - Após receber um peixe, ficará disponível para montaria.
 - O jogador poderá montá-la e controlá-la usando a vara de pesca combinada com o peixe, que será um novo item de controle.
 
+
+### Resposta 7 — Comportamento fora da neve
+
+- Fora da neve fofa, a Toupeira ficará extremamente lenta.
+- Ela tentará retornar sozinha ao bloco de neve fofa mais próximo.
+- Não receberá dano apenas por estar fora da neve.
+
 ## Pendências
 
 - [ ] Definir conceito final
