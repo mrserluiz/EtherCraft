@@ -68,6 +68,16 @@
 - Ao explodir, além de destruir blocos, aplicará congelamento no local.
 - O congelamento será inspirado na baforada do Dragão Ender e desaparecerá depois de alguns segundos.
 
+
+### Resposta 2 — Funcionamento do congelamento
+
+- A explosão terá efeito visual de congelamento.
+- Criará uma nuvem de baforada congelante no local.
+- Aplicará o efeito de congelamento já existente na versão 26.4.
+- Jogadores e mobs normais dentro da área serão afetados.
+- Criaturas naturalmente geladas do Reino Gelado serão imunes.
+- Não haverá transformação de água, neve ou outros blocos próximos.
+
 ## Pendências
 
 - [ ] Definir nome interno/ID
