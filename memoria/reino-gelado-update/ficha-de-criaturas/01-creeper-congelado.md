@@ -199,6 +199,11 @@ A nuvem congelante terá coloração **branco-azulada**, combinando branco de ne
 
 O Creeper Congelado usará exatamente os mesmos sons do creeper normal, sem sons adicionais de vento, gelo ou estalos.
 
+
+### Resposta 20 — Nome do efeito
+
+Será utilizado o nome oficial do efeito de congelamento já existente na versão 26.4. Não será criado um efeito duplicado ou com nome personalizado.
+
 ## Pendências
 
 - [ ] Definir nome interno/ID
