@@ -235,8 +235,8 @@ O controle será igual ao de um porco ou lavagante:
 ### Resposta 23 — Alimentação e crescimento
 
 - O peixe vanilla servirá para reprodução, controle da montaria e atração de Toupeiras selvagens.
-- Pedras de gelo poderão ser dadas aos filhotes para acelerar o crescimento.
-- As pedras de gelo também impedirão que o filhote morra enquanto estiver fora da neve fofa.
+- Bolas de Gelo da 26.4 poderão ser dadas aos filhotes para acelerar o crescimento.
+- As Bolas de Gelo da 26.4 também impedirão que o filhote morra enquanto estiver fora da neve fofa.
 - Um dente-de-leão dourado dado a um filhote fará com que ele seja considerado adulto imediatamente.
 - Após usar o dente-de-leão dourado, o filhote manterá o modelo visual de bebê até que a atualização visual de crescimento seja aplicada.
 
@@ -251,7 +251,12 @@ O controle será igual ao de um porco ou lavagante:
 
 ### Resposta 25 — Pedras de gelo
 
-As pedras de gelo serão representadas por um item vanilla existente. Não será criado um item novo pelo CraftEngine para essa função.
+As Bolas de Gelo da 26.4 serão representadas por um item vanilla existente. Não será criado um item novo pelo CraftEngine para essa função.
+
+
+### Correção — Item oficial da versão 26.4
+
+O item usado nos filhotes será a **Bola de Gelo (Ice Ball)**, adicionada na versão 26.4. Ela será reutilizada como item vanilla para acelerar o crescimento e proteger filhotes fora da neve fofa, sem criar um item novo no CraftEngine.
 
 ## Pendências
 
