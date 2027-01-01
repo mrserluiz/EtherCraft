@@ -20,7 +20,7 @@ assert.equal(send.disabled,false);
 fields.textarea.oninput();
 assert.equal(send.disabled,true);
 save.onclick();approve.onclick();
-const revoked=fields['[type=checkbox]'];
+const revoked=fields['details [type=checkbox]'];
 revoked.checked=true;revoked.onchange();
 assert.ok(buttons.every(b=>b.disabled));
 revoked.checked=false;revoked.onchange();

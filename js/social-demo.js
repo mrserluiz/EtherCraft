@@ -1,5 +1,4 @@
-// Preencher apenas no build de homologação, após conferir o domínio do Worker.
-const WORKER = '';
+const WORKER = 'https://ethercraft-social-lab.mrserluiz.workers.dev';
 export async function requestLab(user,action,input){
   if(!WORKER || new URL(WORKER).protocol!=='https:' || new URL(WORKER).origin!==WORKER)throw Error('Indisponível');
   const response=await fetch(WORKER+'/'+action,{
@@ -15,11 +14,26 @@ export async function requestLab(user,action,input){
 async function digest(buffer){
   return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer)),n=>n.toString(16).padStart(2,'0')).join('');
 }
-export function mount(root, user, call=WORKER ? (op,data)=>requestLab(user,op,data) : null) {
+export function mount(root, user, call=user?.getIdToken ? (op,data)=>requestLab(user,op,data) : null) {
   root.innerHTML = `
-    <small>INSTAGRAM · ${call?'HOMOLOGAÇÃO SIMULADA':'SIMULAÇÃO LOCAL'}</small>
+    <small>INSTAGRAM · ${call?'HOMOLOGAÇÃO · ENVIO SIMULADO':'SIMULAÇÃO LOCAL'}</small>
     <h2>@ethercraft.oficial</h2>
-    <p>Conta desconectada. Use apenas exemplos. ${call?'O laboratório guarda a legenda e a identificação da imagem. A foto permanece neste dispositivo.':'Dados descartados ao recarregar. Worker desconectado.'}</p>
+    <p>Nenhuma publicação será enviada. ${call?'O laboratório guarda a legenda e a identificação da imagem. A foto permanece neste dispositivo.':'Dados descartados ao recarregar. Worker desconectado.'}</p>
+    <button data-account hidden>Verificar perfil no Instagram</button>
+    <p data-profile aria-live="polite">Perfil ainda não verificado.</p>
+    <fieldset data-admin hidden>
+      <legend>Acesso individual ao laboratório</legend>
+      <label>UID Firebase de outro administrador <input data-uid maxlength="128" autocomplete="off"></label>
+      <p>A leitura de rascunhos é incluída ao salvar. Salvar substitui as permissões anteriores.</p>
+      <label><input type="checkbox" data-right="account"> Consultar Instagram</label>
+      <label><input type="checkbox" data-right="save"> Salvar rascunhos</label>
+      <label><input type="checkbox" data-right="approve"> Aprovar</label>
+      <label><input type="checkbox" data-right="simulate"> Simular publicação</label>
+      <button data-op="inspect">Consultar acesso</button>
+      <button data-op="grant">Salvar permissões</button>
+      <button data-op="revoke">Revogar acesso</button>
+      <p data-result aria-live="polite"></p>
+    </fieldset>
     <div class="rs-grid">
       <article>
         <h3>Nova imagem</h3>
@@ -37,7 +51,7 @@ export function mount(root, user, call=WORKER ? (op,data)=>requestLab(user,op,da
         <output></output>
       </article>
     </div>
-    <button data-account hidden>Conferir conta na Meta</button>
+
     <button data-resume hidden>Consultar revisão</button>
     <details><summary>Testar permissões fictícias</summary>
       <label>Perfil <select><option>Administrador</option><option>Redator</option><option>Jogador</option></select></label>
@@ -46,7 +60,7 @@ export function mount(root, user, call=WORKER ? (op,data)=>requestLab(user,op,da
     <h3>Histórico da simulação</h3><ol></ol>`;
   const find = selector => root.querySelector(selector);
   const image=find('img'), file=find('[type=file]'), caption=find('textarea');
-  const role=find('select'), revoked=find('[type=checkbox]'), notice=find('[role=status]');
+  const role=find('select'), revoked=find('details [type=checkbox]'), notice=find('[role=status]');
   const buttons=[...root.querySelectorAll('[data-action]')];
   const phases=['Em edição','Rascunho','Aprovada','Publicação simulada'];
   const account=find('[data-account]');
@@ -64,6 +78,8 @@ export function mount(root, user, call=WORKER ? (op,data)=>requestLab(user,op,da
   }
   function refresh(){
     const denied=busy || !connected || (!call && (revoked.checked || role.selectedIndex===2));
+    find('[data-admin]').hidden=!call || !connected || !rights.includes('manage');
+    find('[data-admin]').disabled=busy;
     account.hidden=!call || !rights.includes('account');
     account.disabled=busy || loading || !connected;
     resume.disabled=loading || busy || (!ready && connected);
@@ -123,7 +139,11 @@ export function mount(root, user, call=WORKER ? (op,data)=>requestLab(user,op,da
         if(!root.contains(image))return;
         rights=result.rights;
         connected=true;
-        if(index===-2 && result.verified===true)message='Conta confirmada pela Meta · @ethercraft.oficial';
+        if(index===-2 && result.verified===true){
+          message='Conta confirmada pela Meta · @ethercraft.oficial';
+          find('[data-profile]').textContent=message+' · '+new Date().toLocaleString('pt-BR')+
+            (result.accountInfo.mediaCount==null?'':' · '+result.accountInfo.mediaCount+' publicações');
+        }
         if(index===-1)phase=({draft:1,approved:2,simulated:3})[result.phase]||0;
       }
       if(index>=0){
@@ -132,6 +152,7 @@ export function mount(root, user, call=WORKER ? (op,data)=>requestLab(user,op,da
       record(label,'Concluído');
     }catch(error){
       if(!root.contains(image))return;
+      find('[data-profile]').textContent='Verificação indisponível.';
       connected=error.status===409;
       message=connected?'Revisão já registrada ou alterada. Consulte a revisão antes de continuar.':
         [401,403].includes(error.status)?'Acesso negado.':'Laboratório indisponível. Nenhum reenvio automático.';
@@ -142,6 +163,30 @@ export function mount(root, user, call=WORKER ? (op,data)=>requestLab(user,op,da
     }
   }
   buttons.forEach((b,i)=>b.onclick=()=>run(i));
+  if(call){
+    const target=find('[data-uid]'), result=find('[data-result]');
+    const checks=()=>[...root.querySelectorAll('[data-right]')];
+    target.oninput=()=>{result.textContent='';for(const c of checks())c.checked=false};
+    for(const b of root.querySelectorAll('[data-op]'))b.onclick=async()=>{
+      if(busy||!connected||!rights.includes('manage'))return;
+      const uid=target.value.trim(), op=b.dataset.op;
+      if(!/^[a-zA-Z0-9_-]{1,128}$/.test(uid)||uid===user.uid){
+        result.textContent='Informe o UID de outro administrador.';return;
+      }
+      const selected=['read',...checks().filter(c=>c.checked).map(c=>c.dataset.right)];
+      busy=true;refresh();
+      try{
+        const data=await call(op,{uid,rights:selected});
+        if(!root.contains(image))return;
+        for(const c of checks())c.checked=data.access.includes(c.dataset.right);
+        result.textContent=data.access.includes('read')?'Leitura ativa. Confira as opções marcadas.':'Sem acesso ativo.';
+        record(b.textContent+' · '+uid,'Concluído');
+      }catch(e){
+        result.textContent='Operação não confirmada. Consulte o acesso novamente.';
+        record(b.textContent,'Falha');
+      }finally{busy=false;refresh()}
+    };
+  }
   account.onclick=()=>run(-2);
   resume.onclick=()=>run(-1);
   refresh();

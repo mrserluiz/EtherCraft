@@ -199,7 +199,7 @@ function openFestive(user){
     social.hidden=id!=='redes';
     if(!social.hidden && !social.childElementCount){
       social.textContent='Carregando demonstração…';
-      import('./social-demo.js?v=2').then(({mount})=>{
+      import('./social-demo.js?v=3').then(({mount})=>{
         if(!closed && auth.currentUser?.uid===user.uid && !social.childElementCount)
           mount(social,user);
       }).catch(()=>{if(!closed) social.textContent='Não foi possível abrir a demonstração.'});

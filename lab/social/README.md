@@ -1,3 +1,11 @@
+# V0.3 • Registro M031 • 31/12/2026
+
+Desenvolvimento isolado. A aba Redes Sociais aponta para ethercraft-social-lab.mrserluiz.workers.dev. O titular com SOCIAL_OWNER_UID e concessão active, read e manage pode consultar, substituir ou revogar permissões por UID. O Worker exige o perfil admin e relê as concessões em transação. A revogação desativa novas operações. O histórico persistente fica em socialLabAudit, e a lista na tela cobre apenas a sessão. Foto permanece local.
+
+Homologação. Convite aceito. O painel da Meta exige login unificado para este app. Configuração EtherCraft Leitura Permanente 2478255459580323, usuário do sistema, Nunca, apenas instagram_basic. Preservada configuração de 60 dias. A configuração não emite token. Autorizar exclusivamente o ativo oficial no portfólio. A rota account usa Graph Facebook por ID do ativo, conferir versão e compatibilidade na homologação. Sem callback OAuth implementado. Provisionar IG_TOKEN exclusivamente como segredo no Worker, IG_USER_ID e ALLOW_ACCOUNT_READ=yes somente após verificar isolamento e origem conforme abaixo. Não registrar credenciais ou respostas brutas. Verificar revogação na Meta e rotação operacional.
+
+Testes locais aprovados com DOM, Meta e Google simulados, incluindo negação, revogação, concessão, escopo inválido, conflito, perfil divergente e duplicidade. Faltam testes reais, validação das regras e implantação do Worker atualizado. Produção e envio real bloqueados. As instruções antigas sobre Instagram Login direto e WORKER vazio ficam substituídas pelo fluxo acima.
+
 # Redes Sociais · Instagram @ethercraft.oficial
 30/12/2026 · Desenvolvimento isolado · Sem autorização para produção
 

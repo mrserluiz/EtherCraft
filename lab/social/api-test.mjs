@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import worker,{revision} from './api.mjs';
 import {readFile} from 'node:fs/promises';
 const source=await readFile(new URL('../../js/social-demo.js',import.meta.url),'utf8');
-const {mount}=await import('data:text/javascript;base64,'+Buffer.from(source.replace("const WORKER = '';", "const WORKER = 'https://lab.invalid';")).toString('base64'));
+const {mount}=await import('data:text/javascript;base64,'+Buffer.from(source.replace('https://ethercraft-social-lab.mrserluiz.workers.dev','https://lab.invalid')).toString('base64'));
 const origin='https://test.invalid',project='ethercraft-378c3';
 const keys=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,
   publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
@@ -22,9 +22,9 @@ const grant=booleanValue=>put('socialLabAccess/editor',Object.fromEntries(
 role('admin');grant(true);
 globalThis.fetch=async(url,init)=>{
   const data=typeof init.body==='string'?JSON.parse(init.body):{};
-  if(url==='https://graph.instagram.com/v27.0/me?fields=user_id,username'){
+  if(url.startsWith('https://graph.facebook.com/v27.0/')){
     assert.equal(init.headers.Authorization,'Bearer mock-only');
-    return Response.json({username:'ethercraft.oficial',user_id:'123'});
+    return Response.json({username:'ethercraft.oficial',id:'123',media_count:12});
   }
   if(url.startsWith('https://identitytoolkit.googleapis.com/')){
     assert.equal(data.idToken,token);
@@ -73,6 +73,18 @@ env.IG_USER_ID='123';
 const account=await (await send('account')).json();
 assert.equal(account.verified,true);
 assert.ok(!JSON.stringify(account).includes('mock-only'));
+assert.equal(account.accountInfo.mediaCount,12);
+const target={uid:'second',rights:['read','account']};
+assert.equal((await send('grant',target)).status,403);
+env.SOCIAL_OWNER_UID='editor';
+docs.get(base+'socialLabAccess/editor').fields.manage={booleanValue:true};
+assert.equal((await send('grant',target)).status,403);
+put('usuarios/second',{role:{stringValue:'admin'}});
+assert.equal((await send('grant',{...target,rights:['read','manage']})).status,400);
+assert.equal((await send('grant',target)).status,200);
+assert.deepEqual((await (await send('inspect',target)).json()).access,target.rights);
+assert.equal((await send('revoke',target)).status,200);
+assert.deepEqual((await (await send('inspect',target)).json()).access,[]);
 const photo='a'.repeat(64),caption='Frost',id=await revision(photo,caption),body={revision:id};
 assert.equal((await send('save',{...body,photo,caption:'changed'})).status,400);
 assert.equal((await send('save',{...body,photo,caption})).status,200);
@@ -86,7 +98,7 @@ assert.equal((await (await send('read',body)).json()).phase,'simulated');
 const fields={},buttons=[{},{},{}];
 globalThis.document={createElement:()=>({})};
 globalThis.FileReader=class{readAsDataURL(){this.result='data:image/jpeg;base64,/9j/';this.onload()}};
-const root={querySelector:key=>fields[key]??={},querySelectorAll:()=>buttons,contains:()=>true};
+const root={querySelector:key=>fields[key]??={},querySelectorAll:key=>key==='[data-action]'?buttons:[],contains:()=>true};
 root.querySelector('ol').prepend=()=>{};
 const google=globalThis.fetch;
 globalThis.fetch=(url,init)=>{

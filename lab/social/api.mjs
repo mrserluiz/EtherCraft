@@ -86,11 +86,11 @@ const audit=(uid,action,id,result)=>({
 
 async function account(env){
   if(env.ALLOW_ACCOUNT_READ!=='yes' || !env.IG_TOKEN || !/^[0-9]+$/.test(env.IG_USER_ID||''))fail(503);
-  const data=await json('https://graph.instagram.com/v27.0/me?fields=user_id,username',{
+  const data=await json('https://graph.facebook.com/v27.0/'+env.IG_USER_ID+'?fields=id,username,media_count',{
     headers:{Authorization:'Bearer '+env.IG_TOKEN}
   });
-  if(String(data.user_id)!==env.IG_USER_ID || data.username!=='ethercraft.oficial')fail(403);
-  return true;
+  if(String(data.id)!==env.IG_USER_ID || data.username!=='ethercraft.oficial')fail(403);
+  return {username:data.username,mediaCount:Number.isSafeInteger(data.media_count)?data.media_count:null};
 }
 export async function operation(db,uid,action,input,env){
   let id='';
@@ -100,18 +100,43 @@ export async function operation(db,uid,action,input,env){
     await db.begin();
     const profile=await db.get('usuarios/'+uid);
     const grant=await db.get('socialLabAccess/'+uid);
+    const manager=env.SOCIAL_OWNER_UID===uid && grant?.fields?.manage?.booleanValue===true;
+    const managing=['inspect','grant','revoke'].includes(action);
     if(read(profile,'role')!=='admin' || grant?.fields?.active?.booleanValue!==true ||
-      grant.fields.read?.booleanValue!==true || grant.fields[action]?.booleanValue!==true)fail(403);
+      grant.fields.read?.booleanValue!==true || (managing?!manager:grant.fields[action]?.booleanValue!==true))fail(403);
     const rights=['save','approve','simulate','account'].filter(k=>grant.fields[k]?.booleanValue===true);
     if(env.ALLOW_ACCOUNT_READ!=='yes' && rights.includes('account'))rights.splice(rights.indexOf('account'),1);
     const writes=[];
+    if(manager)rights.push('manage');
+    let access;
+    if(managing){
+      const target=input?.uid;
+      if(typeof target!=='string'||!/^[a-zA-Z0-9_-]{1,128}$/.test(target)||target===uid)fail(400);
+      id=target;
+      const path='socialLabAccess/'+target;
+      const old=await db.get(path);
+      const flags=['read','account','save','approve','simulate'];
+      const values=old?.fields||{};
+      access=flags.filter(k=>values.active?.booleanValue===true && values[k]?.booleanValue===true);
+      if(action!=='inspect'){
+        const allow=action==='grant';
+        if(allow && read(await db.get('usuarios/'+target),'role')!=='admin')fail(403);
+        if(allow && (!Array.isArray(input.rights)||!input.rights.includes('read')||
+            input.rights.some(k=>!flags.includes(k))))fail(400);
+        access=allow?flags.filter(k=>input.rights.includes(k)):[];
+        const fields={active:{booleanValue:allow}};
+        for(const k of flags)fields[k]={booleanValue:access.includes(k)};
+        writes.push({update:{name:base+'/'+path,fields},currentDocument:old?{updateTime:old.updateTime}:{exists:false}});
+        id+=':'+access.join(',');
+      }
+    }
     let phase='';
     if(action==='read' && typeof input?.revision==='string' && /^[a-f0-9]{64}$/.test(input.revision)){
       id=input.revision;
       phase=read(await db.get('socialLabDrafts/'+id),'phase')||'';
     }
-    const verified=action==='account' ? await account(env) : false;
-    if(action!=='read' && action!=='account'){
+    const accountInfo=action==='account' ? await account(env) : false;
+    if(!managing && action!=='read' && action!=='account'){
       if(!/^[a-f0-9]{64}$/.test(input?.revision||'') || typeof input.revision!=='string')fail(400);
       id=input.revision;
       const path='socialLabDrafts/'+id;
@@ -129,7 +154,7 @@ export async function operation(db,uid,action,input,env){
       }
     }
     await db.commit([...writes,audit(uid,action,id,200)]);
-    return {demo:true,username:'ethercraft.oficial',rights,id,phase,verified};
+    return {demo:true,username:'ethercraft.oficial',rights,id,phase,verified:!!accountInfo,accountInfo,access};
   }catch(error){
     await db.rollback();
     await db.commit([audit(uid,action,id,error.status||503)]);
@@ -149,7 +174,7 @@ export default {
   if(request.method==='OPTIONS')return new Response(null,{status:204,headers});
   try{
     const action=new URL(request.url).pathname.slice(1);
-    if(request.method!=='POST'||!['read','save','approve','simulate','account'].includes(action))fail(404);
+    if(request.method!=='POST'||!['read','save','approve','simulate','account','inspect','grant','revoke'].includes(action))fail(404);
     if(env.MODE!=='lab'||!env.FIREBASE_KEY||!env.SERVICE_EMAIL||!env.SERVICE_KEY)fail(503);
     const token=/^Bearer ([\w.-]+)$/.exec(request.headers.get('Authorization')||'')?.[1];
     if(!token)fail(401);
