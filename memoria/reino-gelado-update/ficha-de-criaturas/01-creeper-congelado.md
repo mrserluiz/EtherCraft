@@ -85,6 +85,16 @@
 - O Creeper Congelado não terá uma explosão apenas de congelamento.
 - O resultado será: dano normal da explosão + efeito de congelamento.
 
+
+### Resposta 4 — Drops
+
+- **Pólvora:** 100%, mantendo o drop do creeper normal.
+- **Fragmento de gelo / bolas de neve:** 50%.
+- **Pelo congelado:** descartado; não será utilizado.
+- **Chifre:** 15%, usando o mesmo chifre das cabras para permitir reutilização.
+- **Item exclusivo:** não terá.
+- **Novas bolas de gelo da versão 26.4:** 25%.
+
 ## Pendências
 
 - [ ] Definir nome interno/ID
