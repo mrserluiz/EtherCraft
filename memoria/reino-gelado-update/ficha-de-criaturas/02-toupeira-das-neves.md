@@ -187,6 +187,15 @@ Jogadores poderão atacar a Toupeira das Neves normalmente. Ela não será invul
 
 A Toupeira das Neves nascerá naturalmente dentro de blocos de neve fofa. Ela não dependerá de ninhos ou estruturas especiais para aparecer.
 
+
+### Resposta 18 — Densidade e movimentação na neve
+
+- O tamanho dos grupos será dinâmico, variando de 1 a 5 Toupeiras.
+- A quantidade dependerá do volume e da continuidade dos blocos de neve fofa disponíveis.
+- Áreas maiores e conectadas poderão sustentar grupos maiores.
+- As Toupeiras poderão nadar e realizar escavações através da neve fofa.
+- O spawn deverá considerar o espaço de neve disponível para evitar superpopulação.
+
 ## Pendências
 
 - [ ] Definir conceito final
