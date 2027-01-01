@@ -152,6 +152,11 @@ A compatibilidade será definida por testes, e não apenas por suposição técn
 - Elas não recebem o efeito de congelamento, lentidão ou qualquer efeito secundário da nuvem.
 - A imunidade se aplica somente ao congelamento, não ao dano físico da explosão.
 
+
+### Resposta 13 — Duração da nuvem
+
+A nuvem de congelamento permanecerá ativa por **5 segundos**.
+
 ## Pendências
 
 - [ ] Definir nome interno/ID
