@@ -194,6 +194,11 @@ A implementação deverá alterar a aparência para uma versão congelante, mant
 
 A nuvem congelante terá coloração **branco-azulada**, combinando branco de neve com tons azulados de gelo.
 
+
+### Resposta 19 — Sons
+
+O Creeper Congelado usará exatamente os mesmos sons do creeper normal, sem sons adicionais de vento, gelo ou estalos.
+
 ## Pendências
 
 - [ ] Definir nome interno/ID
