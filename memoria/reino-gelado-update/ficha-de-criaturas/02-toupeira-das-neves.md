@@ -265,6 +265,18 @@ O item usado nos filhotes será a **Bola de Gelo (Ice Ball)**, adicionada na ver
 - O som poderá variar conforme a profundidade da neve fofa em que ela estiver.
 - A variação ajudará a indicar a proximidade da criatura sem revelar sua localização de muito longe.
 
+
+### Resposta 28 — Animações
+
+A Toupeira terá:
+
+- animação de andar;
+- animação de nadar/escavar pela neve;
+- animação parada;
+- animação de montaria.
+
+O resgate não terá uma animação exclusiva. A criatura reutilizará as animações de natação e caminhada, enquanto o jogador será colocado simplesmente sobre as costas da Toupeira.
+
 ## Pendências
 
 - [ ] Definir conceito final
