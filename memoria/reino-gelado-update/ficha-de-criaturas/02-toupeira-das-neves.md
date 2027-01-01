@@ -110,6 +110,11 @@ A condução será feita com uma vara de pesca combinada com um peixe vanilla ex
 - Ela tentará retornar sozinha ao bloco de neve fofa mais próximo.
 - Não receberá dano apenas por estar fora da neve.
 
+
+### Resposta 8 — Reprodução
+
+A Toupeira das Neves poderá se reproduzir usando peixe vanilla como alimento de reprodução.
+
 ## Pendências
 
 - [ ] Definir conceito final
