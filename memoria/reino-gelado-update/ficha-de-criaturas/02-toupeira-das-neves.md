@@ -231,6 +231,15 @@ O controle será igual ao de um porco ou lavagante:
 - Ela não mergulhará na neve junto com o jogador.
 - O comportamento será semelhante ao do lavagante nesse aspecto: permanece na superfície durante a condução.
 
+
+### Resposta 23 — Alimentação e crescimento
+
+- O peixe vanilla servirá para reprodução, controle da montaria e atração de Toupeiras selvagens.
+- Pedras de gelo poderão ser dadas aos filhotes para acelerar o crescimento.
+- As pedras de gelo também impedirão que o filhote morra enquanto estiver fora da neve fofa.
+- Um dente-de-leão dourado dado a um filhote fará com que ele seja considerado adulto imediatamente.
+- Após usar o dente-de-leão dourado, o filhote manterá o modelo visual de bebê até que a atualização visual de crescimento seja aplicada.
+
 ## Pendências
 
 - [ ] Definir conceito final
