@@ -196,6 +196,13 @@ A Toupeira das Neves nascerá naturalmente dentro de blocos de neve fofa. Ela n�
 - As Toupeiras poderão nadar e realizar escavações através da neve fofa.
 - O spawn deverá considerar o espaço de neve disponível para evitar superpopulação.
 
+
+### Resposta 19 — Travessia da neve
+
+- A Toupeira atravessará e nadará pela neve fofa sem alterar ou remover os blocos.
+- Essa capacidade será exclusiva da criatura.
+- Jogadores continuarão sujeitos à mecânica normal da neve fofa e não poderão atravessá-la dessa forma.
+
 ## Pendências
 
 - [ ] Definir conceito final
