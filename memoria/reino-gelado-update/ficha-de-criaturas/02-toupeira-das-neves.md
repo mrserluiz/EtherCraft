@@ -159,6 +159,13 @@ Jogadores poderão atacar a Toupeira das Neves normalmente. Ela não será invul
 - A mãe ficará brava e demonstrará preocupação, mas não atacará o jogador.
 - Enquanto o filhote estiver fora da neve, a mãe andará de um lado para o outro de forma inquieta e emitirá rosnados.
 
+
+### Resposta 15 — Aparência do filhote
+
+- O filhote será uma versão menor da Toupeira adulta.
+- Terá coloração mais clara.
+- Terá poucos pelos em comparação com a forma adulta.
+
 ## Pendências
 
 - [ ] Definir conceito final
