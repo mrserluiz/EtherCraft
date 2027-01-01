@@ -189,6 +189,11 @@ A nuvem funcionará exatamente como a baforada do Dragão Ender, incluindo:
 
 A implementação deverá alterar a aparência para uma versão congelante, mantendo a lógica-base da baforada.
 
+
+### Resposta 18 — Cor da nuvem
+
+A nuvem congelante terá coloração **branco-azulada**, combinando branco de neve com tons azulados de gelo.
+
 ## Pendências
 
 - [ ] Definir nome interno/ID
