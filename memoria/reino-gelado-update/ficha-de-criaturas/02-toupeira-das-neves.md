@@ -162,9 +162,18 @@ Jogadores poderão atacar a Toupeira das Neves normalmente. Ela não será invul
 
 ### Resposta 15 — Aparência do filhote
 
-- O filhote será uma versão menor da Toupeira adulta.
+- O filhote será mais fofo e terá um modelo próprio, seguindo a lógica visual de bebês do Minecraft.
+- Será uma versão menor da Toupeira adulta.
 - Terá coloração mais clara.
 - Terá poucos pelos em comparação com a forma adulta.
+
+
+### Resposta 16 — Crescimento e sobrevivência
+
+- O filhote crescerá no tempo padrão de filhotes do Minecraft.
+- Terá um modelo próprio durante a fase de filhote.
+- Precisará permanecer dentro da neve fofa para sobreviver, pois necessita estar gelado.
+- Fora da neve fofa, sofrerá dano gradual conforme definido na mecânica dos filhotes.
 
 ## Pendências
 
