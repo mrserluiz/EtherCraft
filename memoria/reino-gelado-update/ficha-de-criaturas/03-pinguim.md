@@ -97,6 +97,13 @@ O spawn deverá priorizar regiões com água e gelo, permitindo que eles nadem e
 - Também será usado para fugir rapidamente quando forem ameaçados.
 - A velocidade e a distância do deslizamento serão validadas durante os testes.
 
+
+### Resposta 6 — Alimentação
+
+- Os pinguins se alimentarão de peixes vanilla.
+- O peixe também será usado para reprodução.
+- O peixe poderá atrair pinguins selvagens.
+
 ## Pendências
 
 - [ ] Definir conceito final
