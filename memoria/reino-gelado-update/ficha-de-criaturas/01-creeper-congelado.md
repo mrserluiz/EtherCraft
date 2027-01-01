@@ -120,6 +120,11 @@ As diferenças ficam restritas à aparência, aos chifres, aos drops adicionais 
 
 O Creeper Congelado manterá exatamente as animações do creeper normal. Não terá animações extras para pelos, neve ou chifres.
 
+
+### Resposta 9 — Biomas de spawn
+
+O Creeper Congelado poderá surgir naturalmente em todos os biomas gelados do Frost Realm. Os nomes oficiais desses biomas serão vinculados à ficha quando forem confirmados no gerador da dimensão.
+
 ## Pendências
 
 - [ ] Definir nome interno/ID
