@@ -145,6 +145,18 @@ O spawn deverá priorizar regiões com água e gelo, permitindo que eles nadem e
 - Protegerão ovos e filhotes contra mobs que se aproximarem.
 - Ignorarão mobs hostis que estejam distantes e não representem perigo imediato.
 
+
+### Resposta 12 — Sons
+
+As opções de som permanecem abertas para validação:
+
+- reutilizar sons vanilla de animais;
+- usar sons de criaturas aquáticas com pitch alterado;
+- combinar sons existentes para criar identidade própria;
+- usar áudio do modelo comunitário, caso tenha sido fornecido e seja compatível com a licença.
+
+A decisão final será tomada após estudos e testes sonoros.
+
 ## Pendências
 
 - [ ] Definir conceito final
