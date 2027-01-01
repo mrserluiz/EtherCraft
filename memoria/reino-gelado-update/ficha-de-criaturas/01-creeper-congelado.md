@@ -95,6 +95,18 @@
 - **Item exclusivo:** não terá.
 - **Novas bolas de gelo da versão 26.4:** 25%.
 
+
+### Resposta 6 — Atributos
+
+O Creeper Congelado manterá integralmente os atributos do creeper normal:
+
+- mesma vida;
+- mesmo dano;
+- mesma velocidade;
+- mesma dificuldade e comportamento de ameaça.
+
+As diferenças ficam restritas à aparência, aos chifres, aos drops adicionais e ao efeito de congelamento após a explosão.
+
 ## Pendências
 
 - [ ] Definir nome interno/ID
