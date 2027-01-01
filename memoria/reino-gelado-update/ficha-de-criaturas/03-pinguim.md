@@ -89,6 +89,14 @@ O spawn deverá priorizar regiões com água e gelo, permitindo que eles nadem e
 - Poderão mergulhar e permanecer algum tempo debaixo d’água.
 - Após o mergulho, retornarão automaticamente para uma área de gelo ou superfície adequada.
 
+
+### Resposta 5 — Deslizamento no gelo
+
+- Os pinguins deslizarão naturalmente sobre gelo e gelo compacto.
+- O deslizamento será usado como comportamento de brincadeira.
+- Também será usado para fugir rapidamente quando forem ameaçados.
+- A velocidade e a distância do deslizamento serão validadas durante os testes.
+
 ## Pendências
 
 - [ ] Definir conceito final
