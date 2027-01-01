@@ -4,8 +4,8 @@
 
 - **Nome:** Pinguim
 - **Nome interno/ID:** a definir
-- **Categoria:** a definir
-- **Origem:** a definir
+- **Categoria:** criatura pacífica
+- **Origem:** modelo comunitário oferecido à comunidade, com créditos preservados
 - **Status:** planejamento
 
 ## Biomas e habitat
@@ -13,21 +13,21 @@
 - **Dimensão:** Frost Realm
 - **Bioma principal:** a definir
 - **Biomas secundários:** a definir
-- **Condições de spawn:** a definir
+- **Condições de spawn:** a definir; deverá considerar áreas geladas adequadas para grupos
 - **Estruturas associadas:** a definir
 
 ## Conceito visual
 
 - **Descrição:** a definir
-- **Referência visual:** a definir
+- **Referência visual:** modelo comunitário de pinguim, utilizado com créditos
 - **Variações:** a definir
 - **Tamanho:** a definir
 
 ## Comportamento
 
-- **Temperamento:** a definir
-- **Movimentação:** a definir
-- **Interações:** a definir
+- **Temperamento:** pacífico
+- **Movimentação:** nada e desliza no gelo
+- **Interações:** vive em grupos; função especial ainda a definir
 - **Animações:** a definir
 
 ## Combate
@@ -50,6 +50,16 @@
 - **Texturas Java/Bedrock:** a definir
 - **Compatibilidade Geyser:** a definir
 - **Plugin/datapack responsável:** a definir
+
+### Resposta 1 — Conceito e mecânicas-base
+
+- Será uma criatura pacífica.
+- Viverá em grupos.
+- Poderá nadar.
+- Poderá deslizar no gelo.
+- Sua função especial ainda será definida.
+- O modelo comunitário oferecido como presente para a comunidade será utilizado, com os devidos créditos.
+- Suas mecânicas serão aproveitadas e adaptadas conforme a compatibilidade com o EtherCraft.
 
 ## Questionário e decisões
 
