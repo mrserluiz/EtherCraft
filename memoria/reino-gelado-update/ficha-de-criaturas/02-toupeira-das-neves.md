@@ -130,6 +130,11 @@ A Toupeira das Neves poderá se reproduzir usando peixe vanilla como alimento de
 - Será protegida contra sufocamento e danos causados pela neve fofa.
 - Não poderá morrer naturalmente dentro do próprio habitat.
 
+
+### Resposta 11 — Dano de jogadores
+
+Jogadores poderão atacar a Toupeira das Neves normalmente. Ela não será invulnerável contra dano de jogadores; sua proteção se limita aos perigos naturais da neve fofa.
+
 ## Pendências
 
 - [ ] Definir conceito final
