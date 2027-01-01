@@ -182,6 +182,11 @@ Jogadores poderão atacar a Toupeira das Neves normalmente. Ela não será invul
 - A Toupeira adulta terá resistência suficiente para sobreviver fora da neve.
 - Mesmo adulta, continuará extremamente lenta em terra e tentará retornar ao habitat.
 
+
+### Resposta 17 — Spawn natural
+
+A Toupeira das Neves nascerá naturalmente dentro de blocos de neve fofa. Ela não dependerá de ninhos ou estruturas especiais para aparecer.
+
 ## Pendências
 
 - [ ] Definir conceito final
