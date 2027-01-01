@@ -4,61 +4,76 @@
 
 - **Nome:** Creeper Congelado
 - **Nome interno/ID:** a definir
-- **Categoria:** a definir
-- **Origem:** a definir
-- **Status:** planejamento
+- **Categoria:** hostil
+- **Origem:** criatura própria do EtherCraft
+- **Status:** planejamento conceitual
 
 ## Biomas e habitat
 
 - **Dimensão:** Frost Realm
-- **Bioma principal:** a definir
+- **Bioma principal:** mesmo ambiente de spawn do creeper original; nome oficial do bioma ainda a definir
 - **Biomas secundários:** a definir
-- **Condições de spawn:** a definir
-- **Estruturas associadas:** a definir
+- **Condições de spawn:** aparecerá normalmente nos locais onde o creeper original poderia surgir
+- **Estruturas associadas:** nenhuma definida
 
 ## Conceito visual
 
-- **Descrição:** a definir
-- **Referência visual:** a definir
+- **Descrição:** corpo com aparência de neve, mas com textura que lembra pelos, semelhante às cabras. Mantém o formato tradicional do creeper.
+- **Elementos distintivos:** possui chifres nas laterais do corpo.
+- **Referência visual:** creeper tradicional combinado com neve e características de cabra.
 - **Variações:** a definir
-- **Tamanho:** a definir
+- **Tamanho:** semelhante ao creeper original
 
 ## Comportamento
 
-- **Temperamento:** a definir
-- **Movimentação:** a definir
+- **Temperamento:** hostil
+- **Movimentação:** semelhante à do creeper original
 - **Interações:** a definir
-- **Animações:** a definir
+- **Animações:** animação de aproximação e explosão adaptadas ao congelamento
 
 ## Combate
 
 - **Vida:** a definir
-- **Dano:** a definir
-- **Ataques e habilidades:** a definir
+- **Dano direto da explosão:** a definir
+- **Ataque principal:** explosão semelhante à do creeper original
+- **Efeito adicional:** ao explodir, cria no local uma área temporária de congelamento, inspirada na baforada do Dragão Ender
+- **Duração do congelamento:** alguns segundos; valor exato a definir
+- **Área de efeito:** a definir
+- **Blocos:** a explosão destrói blocos como a explosão normal, conforme a configuração definida
 - **Resistências e fraquezas:** a definir
 
 ## Recompensas
 
 - **Drops comuns:** a definir
 - **Drops raros:** a definir
-- **Loot de dungeon:** a definir
+- **Loot de dungeon:** não definido
 
 ## Implementação
 
 - **BetterModel:** a definir
-- **Modelo base:** a definir
-- **Texturas Java/Bedrock:** a definir
-- **Compatibilidade Geyser:** a definir
+- **Modelo base:** Creeper
+- **Texturas Java/Bedrock:** a criar
+- **Compatibilidade Geyser:** validar efeito visual e área de congelamento no Bedrock
 - **Plugin/datapack responsável:** a definir
+- **Efeito de congelamento:** avaliar uso de baforada do Dragão Ender ou sistema próprio temporário
 
 ## Questionário e decisões
 
-As respostas serão registradas aqui em ordem, preservando as decisões aprovadas.
+### Resposta 1 — Conceito visual, spawn e explosão
+
+- O corpo lembrará neve, mas terá aparência de pelos, semelhante às cabras.
+- O formato continuará sendo o do creeper normal.
+- Terá chifres nas laterais do corpo.
+- Surgirá normalmente nos locais onde o creeper original aparece.
+- Ao explodir, além de destruir blocos, aplicará congelamento no local.
+- O congelamento será inspirado na baforada do Dragão Ender e desaparecerá depois de alguns segundos.
 
 ## Pendências
 
-- [ ] Definir conceito final
-- [ ] Definir bioma
-- [ ] Definir comportamento
+- [ ] Definir nome interno/ID
+- [ ] Confirmar biomas oficiais
+- [ ] Definir vida e dano
+- [ ] Definir raio e duração do congelamento
 - [ ] Definir drops
-- [ ] Validar implementação
+- [ ] Criar modelo e textura
+- [ ] Validar efeito no Java e Bedrock
