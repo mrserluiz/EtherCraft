@@ -240,6 +240,14 @@ O controle será igual ao de um porco ou lavagante:
 - Um dente-de-leão dourado dado a um filhote fará com que ele seja considerado adulto imediatamente.
 - Após usar o dente-de-leão dourado, o filhote manterá o modelo visual de bebê até que a atualização visual de crescimento seja aplicada.
 
+
+### Correção — Dente-de-leão dourado
+
+- O filhote que receber dente-de-leão dourado será considerado adulto pela lógica do jogo.
+- O modelo de bebê permanecerá permanentemente, mesmo com o estado adulto.
+- Esse filhote perderá exclusivamente o dano por permanecer fora da neve fofa.
+- Os demais filhotes continuarão sofrendo dano fora da neve e dependerão dela para sobreviver.
+
 ## Pendências
 
 - [ ] Definir conceito final
