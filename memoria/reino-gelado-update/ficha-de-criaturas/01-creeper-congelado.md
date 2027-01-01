@@ -115,6 +115,11 @@ As diferenças ficam restritas à aparência, aos chifres, aos drops adicionais 
 - Os chifres serão elementos modelados próprios.
 - A textura e os detalhes de neve/pelos serão desenvolvidos especificamente para o EtherCraft.
 
+
+### Resposta 8 — Animações
+
+O Creeper Congelado manterá exatamente as animações do creeper normal. Não terá animações extras para pelos, neve ou chifres.
+
 ## Pendências
 
 - [ ] Definir nome interno/ID
