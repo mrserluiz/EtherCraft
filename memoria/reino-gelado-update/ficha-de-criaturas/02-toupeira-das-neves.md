@@ -175,6 +175,13 @@ Jogadores poderão atacar a Toupeira das Neves normalmente. Ela não será invul
 - Precisará permanecer dentro da neve fofa para sobreviver, pois necessita estar gelado.
 - Fora da neve fofa, sofrerá dano gradual conforme definido na mecânica dos filhotes.
 
+
+### Correção — Resistência fora da neve
+
+- Apenas os filhotes sofrerão dano gradual quando estiverem fora da neve fofa.
+- A Toupeira adulta terá resistência suficiente para sobreviver fora da neve.
+- Mesmo adulta, continuará extremamente lenta em terra e tentará retornar ao habitat.
+
 ## Pendências
 
 - [ ] Definir conceito final
