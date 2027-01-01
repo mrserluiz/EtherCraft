@@ -121,6 +121,14 @@ O spawn deverá priorizar regiões com água e gelo, permitindo que eles nadem e
 - A incubação será mais rápida quando o ovo estiver sobre gelo.
 - O tipo de gelo e o multiplicador de velocidade serão definidos nos testes.
 
+
+### Resposta 9 — Filhote
+
+- O filhote seguirá os pais.
+- Será protegido pelo grupo.
+- Poderá nadar e deslizar desde pequeno.
+- Crescerá no tempo padrão dos filhotes do Minecraft.
+
 ## Pendências
 
 - [ ] Definir conceito final
