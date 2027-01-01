@@ -203,6 +203,16 @@ A Toupeira das Neves nascerá naturalmente dentro de blocos de neve fofa. Ela n�
 - Essa capacidade será exclusiva da criatura.
 - Jogadores continuarão sujeitos à mecânica normal da neve fofa e não poderão atravessá-la dessa forma.
 
+
+### Resposta 20 — Visibilidade e semi-domesticação
+
+- A Toupeira permanecerá dentro da neve fofa, mas poderá ser vista por um jogador que entre nesse bloco.
+- Ao detectar um jogador preso, tentará removê-lo da neve por instinto de resgate.
+- Poderá ser atraída com peixe e receber uma forma de semi-domesticação funcional.
+- Não será domesticada naturalmente como um animal tradicional.
+- Mesmo sem domesticação completa, o jogador poderá montá-la e atravessar áreas de neve fofa.
+- A montaria funcionará de maneira semelhante a um barco ou ao lavagante do Nether.
+
 ## Pendências
 
 - [ ] Definir conceito final
