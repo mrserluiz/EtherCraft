@@ -172,6 +172,11 @@ A nuvem funcionará como a baforada do Dragão Ender:
 - o congelamento não será aplicado apenas uma vez;
 - criaturas geladas permanecem imunes ao efeito de congelamento, mas recebem o dano normal da explosão inicial.
 
+
+### Resposta 16 — Dano contínuo
+
+O dano contínuo da nuvem congelante será igual ao dano da baforada do Dragão Ender. Esse valor será usado como referência inicial e poderá ser validado durante os testes de balanceamento.
+
 ## Pendências
 
 - [ ] Definir nome interno/ID
