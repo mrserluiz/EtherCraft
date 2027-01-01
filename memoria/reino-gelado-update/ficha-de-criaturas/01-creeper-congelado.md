@@ -3,7 +3,7 @@
 ## Identificação
 
 - **Nome:** Creeper Congelado
-- **Nome interno/ID:** a definir
+- **Nome interno/ID:** `frozen_creeper`
 - **Categoria:** hostil
 - **Origem:** criatura própria do EtherCraft
 - **Status:** planejamento conceitual
